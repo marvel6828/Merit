@@ -1,13 +1,13 @@
 # DTOs & Types Reference
 
-Complete reference for all Data Transfer Objects (DTOs), payload types, and response models exported by `@brain-storm/sdk`.
+Complete reference for all Data Transfer Objects (DTOs), payload types, and response models exported by `@merit/sdk`.
 
 ---
 
 ## Table of Contents
 
 - [Client Options & Config](#client-options--config)
-  - [`BrainStormClientOptions`](#brainstormclientoptions)
+  - [`MeritClientOptions`](#meritclientoptions)
   - [`HttpAdapter`](#httpadapter)
 - [Authentication Models](#authentication-models)
   - [`LoginDto`](#logindto)
@@ -34,10 +34,10 @@ Complete reference for all Data Transfer Objects (DTOs), payload types, and resp
 
 ## Client Options & Config
 
-### `BrainStormClientOptions`
+### `MeritClientOptions`
 
 ```typescript
-export interface BrainStormClientOptions {
+export interface MeritClientOptions {
   baseURL: string;
   token?: string;
 }

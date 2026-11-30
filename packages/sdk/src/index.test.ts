@@ -1,7 +1,7 @@
-import { BrainStormClient } from './index';
+import { MeritClient } from './index';
 
 /**
- * Unit tests for the Brain-Storm SDK's HTTP-adapter behaviour and all five
+ * Unit tests for the Merit SDK's HTTP-adapter behaviour and all five
  * resource clients.
  *
  * `packages/sdk` is deliberately dependency-free (see the module doc comment
@@ -40,9 +40,9 @@ function lastCall() {
   return { url: call[0] as string, options: call[1] as RequestInit };
 }
 
-describe('BrainStormClient construction', () => {
+describe('MeritClient construction', () => {
   it('exposes all five resource namespaces', () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     expect(client.auth).toBeDefined();
     expect(client.courses).toBeDefined();
     expect(client.progress).toBeDefined();
@@ -53,7 +53,7 @@ describe('BrainStormClient construction', () => {
 
 describe('baseURL assembly', () => {
   it('prefixes requests with baseURL + versioned path, with no double /v1 and no missing slash', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     fetchMock.mockResolvedValueOnce(fakeOkResponse({ data: [], total: 0, page: 1, limit: 20 }));
 
     await client.courses.list();
@@ -65,7 +65,7 @@ describe('baseURL assembly', () => {
 
 describe('client.auth', () => {
   it('register() POSTs to /v1/auth/register with the DTO body and returns the parsed response', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const dto = { email: 'new@example.com', password: 'hunter2' };
     const responseBody = { access_token: 'access-1', refresh_token: 'refresh-1' };
     fetchMock.mockResolvedValueOnce(fakeOkResponse(responseBody));
@@ -80,7 +80,7 @@ describe('client.auth', () => {
   });
 
   it('login() POSTs to /v1/auth/login with the DTO body', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const dto = { email: 'user@example.com', password: 'secret' };
     const responseBody = { access_token: 'access-2', refresh_token: 'refresh-2' };
     fetchMock.mockResolvedValueOnce(fakeOkResponse(responseBody));
@@ -95,7 +95,7 @@ describe('client.auth', () => {
   });
 
   it('logout() POSTs to /v1/auth/logout with { refresh_token }', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     fetchMock.mockResolvedValueOnce(fakeOkResponse(undefined));
 
     await client.auth.logout('my-refresh-token');
@@ -109,7 +109,7 @@ describe('client.auth', () => {
 
 describe('client.courses', () => {
   it('list() with no params GETs /v1/courses with no query string', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const responseBody = { data: [], total: 0, page: 1, limit: 20 };
     fetchMock.mockResolvedValueOnce(fakeOkResponse(responseBody));
 
@@ -122,7 +122,7 @@ describe('client.courses', () => {
   });
 
   it('list(params) builds a query string: numbers are stringified and undefined fields are dropped', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     fetchMock.mockResolvedValueOnce(fakeOkResponse({ data: [], total: 0, page: 2, limit: 20 }));
 
     await client.courses.list({ search: 'blockchain', page: 2, limit: undefined });
@@ -133,7 +133,7 @@ describe('client.courses', () => {
   });
 
   it('list(params) stringifies purely numeric params correctly', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     fetchMock.mockResolvedValueOnce(fakeOkResponse({ data: [], total: 0, page: 3, limit: 10 }));
 
     await client.courses.list({ page: 3, limit: 10 });
@@ -143,7 +143,7 @@ describe('client.courses', () => {
   });
 
   it('get(id) GETs /v1/courses/:id', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const course = {
       id: 'course-1',
       title: 'Intro',
@@ -164,7 +164,7 @@ describe('client.courses', () => {
   });
 
   it('create(dto) POSTs to /v1/courses', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const dto = { title: 'New course', description: 'desc' };
     const created = {
       id: 'course-2',
@@ -186,7 +186,7 @@ describe('client.courses', () => {
   });
 
   it('update(id, dto) PATCHes /v1/courses/:id', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const dto = { title: 'Updated title' };
     const updated = {
       id: 'course-3',
@@ -209,7 +209,7 @@ describe('client.courses', () => {
   });
 
   it('remove(id) DELETEs /v1/courses/:id', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     fetchMock.mockResolvedValueOnce(fakeOkResponse(undefined));
 
     await client.courses.remove('course-4');
@@ -222,7 +222,7 @@ describe('client.courses', () => {
 
 describe('client.progress', () => {
   it('record(dto) POSTs to /v1/progress', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const dto = { courseId: 'course-1', progressPct: 75 };
     const stored = {
       id: 'p-1',
@@ -243,7 +243,7 @@ describe('client.progress', () => {
   });
 
   it('getMyCourseProgress(id) GETs /v1/progress/my/:id', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const progress = {
       id: 'p-2',
       userId: 'u-1',
@@ -264,7 +264,7 @@ describe('client.progress', () => {
 
 describe('client.users', () => {
   it('getProfile(id) GETs /v1/users/:id', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const user = {
       id: 'u-1',
       email: 'u@example.com',
@@ -283,7 +283,7 @@ describe('client.users', () => {
   });
 
   it('updateProfile(id, dto) PATCHes /v1/users/:id', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const dto = { username: 'newname', bio: 'hi' };
     const updated = {
       id: 'u-1',
@@ -307,7 +307,7 @@ describe('client.users', () => {
 
 describe('client.stellar', () => {
   it('getBalance(publicKey) GETs /v1/stellar/balance/:publicKey', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const balances = { balances: [{ asset_type: 'native', balance: '100.0000000' }] };
     fetchMock.mockResolvedValueOnce(fakeOkResponse(balances));
 
@@ -322,7 +322,7 @@ describe('client.stellar', () => {
 
 describe('headers and bearer token', () => {
   it('always sends Content-Type: application/json', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     fetchMock.mockResolvedValueOnce(fakeOkResponse({ data: [], total: 0, page: 1, limit: 20 }));
 
     await client.courses.list();
@@ -333,7 +333,7 @@ describe('headers and bearer token', () => {
   });
 
   it('does not send an Authorization header before setToken() is called', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     fetchMock.mockResolvedValueOnce(fakeOkResponse({ data: [], total: 0, page: 1, limit: 20 }));
 
     await client.courses.list();
@@ -344,7 +344,7 @@ describe('headers and bearer token', () => {
   });
 
   it('sends Authorization: Bearer <token> once setToken() has been called', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     client.setToken('jwt-abc');
     fetchMock.mockResolvedValueOnce(fakeOkResponse({ data: [], total: 0, page: 1, limit: 20 }));
 
@@ -356,7 +356,7 @@ describe('headers and bearer token', () => {
   });
 
   it('sends Authorization: Bearer <token> when the token is passed via constructor options', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL, token: 'ctor-token' });
+    const client = new MeritClient({ baseURL: BASE_URL, token: 'ctor-token' });
     fetchMock.mockResolvedValueOnce(fakeOkResponse({ data: [], total: 0, page: 1, limit: 20 }));
 
     await client.courses.list();
@@ -367,7 +367,7 @@ describe('headers and bearer token', () => {
   });
 
   it('setToken() updates the token used by every resource namespace, not just one', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     client.setToken('shared-token');
 
     fetchMock.mockResolvedValueOnce(fakeOkResponse(undefined));
@@ -384,7 +384,7 @@ describe('headers and bearer token', () => {
 
 describe('error handling', () => {
   it('throws an Error whose message is ApiError.message, with statusCode/error assigned onto it, for a JSON error body', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const apiError = { statusCode: 404, message: 'Course not found', error: 'Not Found' };
     fetchMock.mockResolvedValueOnce(
       fakeErrorResponse(404, 'Not Found', jest.fn().mockResolvedValue(apiError))
@@ -403,7 +403,7 @@ describe('error handling', () => {
   });
 
   it('falls back to {statusCode, message: statusText} when the error body is not valid JSON, and still throws', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     fetchMock.mockResolvedValueOnce(
       fakeErrorResponse(
         500,
@@ -424,7 +424,7 @@ describe('error handling', () => {
   });
 
   it('resolves with the parsed JSON body, unmodified, on a successful response', async () => {
-    const client = new BrainStormClient({ baseURL: BASE_URL });
+    const client = new MeritClient({ baseURL: BASE_URL });
     const body = {
       id: 'u-1',
       email: 'u@example.com',

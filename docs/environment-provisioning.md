@@ -1,6 +1,6 @@
 # Automated Environment Provisioning
 
-This document describes the automated environment provisioning system for Brain-Storm.
+This document describes the automated environment provisioning system for Merit.
 
 ## Overview
 
@@ -185,7 +185,7 @@ aws cloudwatch list-metrics \
 
 # Check alarm status
 aws cloudwatch describe-alarms \
-  --alarm-names brain-storm-dev-cpu
+  --alarm-names merit-dev-cpu
 ```
 
 ## Related Documentation

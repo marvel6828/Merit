@@ -74,19 +74,19 @@ Then visit: http://localhost:2333
 1. Check pod status:
 
 ```bash
-kubectl get pods -l app=brain-storm-backend
+kubectl get pods -l app=merit-backend
 ```
 
 2. Check logs:
 
 ```bash
-kubectl logs -l app=brain-storm-backend --tail=100
+kubectl logs -l app=merit-backend --tail=100
 ```
 
 3. Restart deployment:
 
 ```bash
-kubectl rollout restart deployment/brain-storm-backend
+kubectl rollout restart deployment/merit-backend
 ```
 
 ### If Database Connection is Lost

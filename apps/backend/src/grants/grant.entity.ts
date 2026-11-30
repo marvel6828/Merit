@@ -5,9 +5,9 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import type { GrantStatus } from '@brain-storm/types';
+import type { GrantStatus } from '@merit/types';
 
-export type { GrantStatus } from '@brain-storm/types';
+export type { GrantStatus } from '@merit/types';
 
 @Entity('grants')
 export class Grant {

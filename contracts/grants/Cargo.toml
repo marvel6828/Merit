@@ -1,11 +1,11 @@
 [package]
-name = "brain-storm-grants"
+name = "merit-grants"
 version = "0.1.0"
 edition = "2021"
 
 [dependencies]
 soroban-sdk = "21.7"
-brain-storm-shared = { path = "../shared", default-features = false }
+merit-shared = { path = "../shared", default-features = false }
 
 [dev-dependencies]
 soroban-sdk = { version = "21.7", features = ["testutils"] }

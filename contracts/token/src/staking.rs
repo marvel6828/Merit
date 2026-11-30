@@ -3,8 +3,8 @@
 //! Adds delegation and undelegation flows with epoch-based reward accrual,
 //! rounding-safe arithmetic, optional slashing hooks, and comprehensive events.
 use soroban_sdk::{contracttype, Address, Env, Symbol, Vec, symbol_short};
-use brain_storm_shared::constants::{BASIS_POINTS_DENOMINATOR, PRECISION_SCALE_12};
-use brain_storm_shared::access;
+use merit_shared::constants::{BASIS_POINTS_DENOMINATOR, PRECISION_SCALE_12};
+use merit_shared::access;
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Brain-Storm implements automated and manual secret rotation to minimize exposure from compromised credentials.
+Merit implements automated and manual secret rotation to minimize exposure from compromised credentials.
 
 ## API Key Rotation
 
@@ -53,14 +53,14 @@ Stellar keys (`STELLAR_SECRET_KEY`) should be rotated by:
 ## SMTP Password Rotation
 
 1. Generate a new SMTP credential in your mail provider.
-2. Update the secret: `aws secretsmanager update-secret --secret-id /{env}/brain-storm/smtp-password --secret-string '<new-password>'`
+2. Update the secret: `aws secretsmanager update-secret --secret-id /{env}/merit/smtp-password --secret-string '<new-password>'`
 3. Restart the backend service to pick up the new value.
 4. Verify email delivery by triggering a test notification.
 
 ## Admin API Key Rotation
 
 1. Generate a new key: `openssl rand -hex 32`
-2. Update the secret: `aws secretsmanager update-secret --secret-id /{env}/brain-storm/admin-api-key --secret-string '<new-key>'`
+2. Update the secret: `aws secretsmanager update-secret --secret-id /{env}/merit/admin-api-key --secret-string '<new-key>'`
 3. Update any external integrations that use the admin API key.
 4. Restart the backend.
 5. Invalidate the old key in the `api_keys` table if it was also stored there.

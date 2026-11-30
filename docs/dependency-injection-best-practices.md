@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines best practices for using dependency injection in Brain-Storm.
+This document outlines best practices for using dependency injection in Merit.
 
 ## 1. Constructor Injection
 

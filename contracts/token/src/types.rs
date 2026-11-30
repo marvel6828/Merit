@@ -2,7 +2,7 @@
 //!
 //! Split out of `lib.rs` (issue #1324).
 
-use brain_storm_shared::errors::SharedError;
+use merit_shared::errors::SharedError;
 use soroban_sdk::{contracterror, contracttype, Address, String};
 
 #[contracterror]

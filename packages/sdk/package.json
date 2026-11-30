@@ -1,7 +1,7 @@
 {
-  "name": "@brain-storm/sdk",
+  "name": "@merit/sdk",
   "version": "1.0.0",
-  "description": "TypeScript client SDK for Brain-Storm API (auto-generated from OpenAPI spec)",
+  "description": "TypeScript client SDK for Merit API (auto-generated from OpenAPI spec)",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
@@ -26,11 +26,11 @@
     "typescript": "^5.6.2"
   },
   "keywords": [
-    "brain-storm",
+    "merit",
     "sdk",
     "api",
     "stellar"
   ],
-  "author": "Brain-Storm",
+  "author": "Merit",
   "license": "MIT"
 }

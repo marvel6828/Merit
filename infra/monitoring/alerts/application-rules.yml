@@ -3,19 +3,19 @@ groups:
     interval: 30s
     rules:
       - alert: BackendDown
-        expr: up{job="brain-storm-backend"} == 0
+        expr: up{job="merit-backend"} == 0
         for: 1m
         labels:
           severity: critical
           team: backend
         annotations:
           summary: 'Backend service is down'
-          description: 'The brain-storm backend has been unreachable for more than 1 minute.'
+          description: 'The merit backend has been unreachable for more than 1 minute.'
 
       - alert: HighResponseLatency
         expr: |
           histogram_quantile(0.95,
-            rate(http_request_duration_seconds_bucket{job="brain-storm-backend"}[5m])
+            rate(http_request_duration_seconds_bucket{job="merit-backend"}[5m])
           ) > 2
         for: 5m
         labels:
@@ -27,8 +27,8 @@ groups:
 
       - alert: HighErrorRate
         expr: |
-          rate(http_requests_total{job="brain-storm-backend",status=~"5.."}[5m])
-            / rate(http_requests_total{job="brain-storm-backend"}[5m]) > 0.05
+          rate(http_requests_total{job="merit-backend",status=~"5.."}[5m])
+            / rate(http_requests_total{job="merit-backend"}[5m]) > 0.05
         for: 3m
         labels:
           severity: critical
@@ -39,7 +39,7 @@ groups:
 
       - alert: HighRequestRate
         expr: |
-          rate(http_requests_total{job="brain-storm-backend"}[5m]) > 1000
+          rate(http_requests_total{job="merit-backend"}[5m]) > 1000
         for: 5m
         labels:
           severity: warning
@@ -127,7 +127,7 @@ groups:
       # Alert when Bull/Redis job queue backlog exceeds threshold
       - alert: QueueBacklogHigh
         expr: |
-          bull_queue_waiting_total{job="brain-storm-backend"} > 500
+          bull_queue_waiting_total{job="merit-backend"} > 500
         for: 5m
         labels:
           severity: warning
@@ -142,7 +142,7 @@ groups:
 
       - alert: QueueBacklogCritical
         expr: |
-          bull_queue_waiting_total{job="brain-storm-backend"} > 2000
+          bull_queue_waiting_total{job="merit-backend"} > 2000
         for: 2m
         labels:
           severity: critical
@@ -156,7 +156,7 @@ groups:
 
       - alert: QueueFailedJobsHigh
         expr: |
-          rate(bull_queue_failed_total{job="brain-storm-backend"}[5m]) > 10
+          rate(bull_queue_failed_total{job="merit-backend"}[5m]) > 10
         for: 3m
         labels:
           severity: warning
@@ -171,7 +171,7 @@ groups:
       # Alert when Stellar/blockchain indexer falls behind
       - alert: IndexerLagHigh
         expr: |
-          stellar_indexer_lag_blocks{job="brain-storm-backend"} > 50
+          stellar_indexer_lag_blocks{job="merit-backend"} > 50
         for: 5m
         labels:
           severity: warning
@@ -186,7 +186,7 @@ groups:
 
       - alert: IndexerLagCritical
         expr: |
-          stellar_indexer_lag_blocks{job="brain-storm-backend"} > 200
+          stellar_indexer_lag_blocks{job="merit-backend"} > 200
         for: 2m
         labels:
           severity: critical
@@ -200,7 +200,7 @@ groups:
 
       - alert: IndexerStalled
         expr: |
-          rate(stellar_indexer_processed_ledgers_total{job="brain-storm-backend"}[10m]) == 0
+          rate(stellar_indexer_processed_ledgers_total{job="merit-backend"}[10m]) == 0
         for: 5m
         labels:
           severity: critical
@@ -217,25 +217,25 @@ groups:
     interval: 60s
     rules:
       - record: job:http_requests:rate5m
-        expr: rate(http_requests_total{job="brain-storm-backend"}[5m])
+        expr: rate(http_requests_total{job="merit-backend"}[5m])
 
       - record: job:http_errors:rate5m
-        expr: rate(http_requests_total{job="brain-storm-backend",status=~"5.."}[5m])
+        expr: rate(http_requests_total{job="merit-backend",status=~"5.."}[5m])
 
       - record: job:http_latency_p95
         expr: |
           histogram_quantile(0.95,
-            rate(http_request_duration_seconds_bucket{job="brain-storm-backend"}[5m])
+            rate(http_request_duration_seconds_bucket{job="merit-backend"}[5m])
           )
 
       - record: job:http_latency_p99
         expr: |
           histogram_quantile(0.99,
-            rate(http_request_duration_seconds_bucket{job="brain-storm-backend"}[5m])
+            rate(http_request_duration_seconds_bucket{job="merit-backend"}[5m])
           )
 
       - record: queue:backlog:total
-        expr: sum by (queue) (bull_queue_waiting_total{job="brain-storm-backend"})
+        expr: sum by (queue) (bull_queue_waiting_total{job="merit-backend"})
 
       - record: indexer:lag:current
-        expr: max by (network) (stellar_indexer_lag_blocks{job="brain-storm-backend"})
+        expr: max by (network) (stellar_indexer_lag_blocks{job="merit-backend"})

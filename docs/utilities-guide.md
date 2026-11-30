@@ -1,6 +1,6 @@
 # Utility Functions Guide
 
-This guide explains the common utility functions available in Brain-Storm backend.
+This guide explains the common utility functions available in Merit backend.
 
 ## Overview
 
@@ -12,7 +12,7 @@ The utility module provides reusable functions for:
 - Object manipulation
 - Number formatting
 
-## Shared utilities package (`@brain-storm/utils`)
+## Shared utilities package (`@merit/utils`)
 
 Framework-agnostic helpers used by both backend and frontend now live in
 `packages/utils/src` (`analytics.ts`, `date.ts`) and are re-exported by their former modules:

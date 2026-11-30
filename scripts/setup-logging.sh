@@ -24,12 +24,12 @@ wait_for_service "$ES_HOST/_cluster/health" "Elasticsearch"
 wait_for_service "$KIBANA_HOST/api/status" "Kibana"
 
 log "Applying ILM retention policy..."
-curl -sf -X PUT "$ES_HOST/_ilm/policy/brain-storm-logs-policy" \
+curl -sf -X PUT "$ES_HOST/_ilm/policy/merit-logs-policy" \
   -H 'Content-Type: application/json' \
   -d @"$INFRA_DIR/elasticsearch/ilm-policy.json"
 
 log "Applying index template..."
-curl -sf -X PUT "$ES_HOST/_index_template/brain-storm-logs" \
+curl -sf -X PUT "$ES_HOST/_index_template/merit-logs" \
   -H 'Content-Type: application/json' \
   -d @"$INFRA_DIR/elasticsearch/index-template.json"
 

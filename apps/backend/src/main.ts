@@ -66,7 +66,7 @@ async function bootstrap() {
   });
 
   const config = new DocumentBuilder()
-    .setTitle('Brain-Storm API')
+    .setTitle('Merit API')
     .setDescription(
       'Blockchain education platform API powered by Stellar\n\n' +
         '## Authentication\n\n' +
@@ -117,6 +117,6 @@ async function bootstrap() {
   }
 
   await app.listen(port ?? 3000);
-  logger.log(`Brain-Storm API running on port ${port} [${nodeEnv}]`);
+  logger.log(`Merit API running on port ${port} [${nodeEnv}]`);
 }
 bootstrap();

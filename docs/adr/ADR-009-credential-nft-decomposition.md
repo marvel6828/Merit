@@ -4,7 +4,7 @@
 
 **Date:** 2026-07-25
 
-**Author(s):** Brain-Storm maintainers
+**Author(s):** Merit maintainers
 
 ---
 
@@ -72,4 +72,4 @@ Mixing soulbound-integrity semantics (`certificate`), lifecycle/expiry semantics
 
 | Date       | Author                  | Change                          |
 | ---------- | ----------------------- | ------------------------------- |
-| 2026-07-25 | Brain-Storm maintainers | Initial proposal for issue #762 |
+| 2026-07-25 | Merit maintainers | Initial proposal for issue #762 |

@@ -1,6 +1,6 @@
-# Brain-Storm Helm Chart
+# Merit Helm Chart
 
-Deploys the full Brain-Storm stack to any Kubernetes cluster.
+Deploys the full Merit stack to any Kubernetes cluster.
 
 ## Prerequisites
 
@@ -13,40 +13,40 @@ Deploys the full Brain-Storm stack to any Kubernetes cluster.
 
 ```bash
 # 1. Create the secrets Kubernetes needs (never commit these)
-kubectl create secret generic brain-storm-backend-secret \
+kubectl create secret generic merit-backend-secret \
   --from-literal=DATABASE_PASSWORD=<db-password> \
   --from-literal=JWT_SECRET=<jwt-secret> \
   --from-literal=STELLAR_SECRET_KEY=<stellar-key>
 
 # 2. Install (staging)
-helm upgrade --install brain-storm ./infra/helm/brain-storm \
-  -f infra/helm/brain-storm/values-staging.yaml \
-  --namespace brain-storm --create-namespace
+helm upgrade --install merit ./infra/helm/merit \
+  -f infra/helm/merit/values-staging.yaml \
+  --namespace merit --create-namespace
 
 # 3. Install (production)
-helm upgrade --install brain-storm ./infra/helm/brain-storm \
-  -f infra/helm/brain-storm/values-prod.yaml \
-  --namespace brain-storm --create-namespace
+helm upgrade --install merit ./infra/helm/merit \
+  -f infra/helm/merit/values-prod.yaml \
+  --namespace merit --create-namespace
 ```
 
 ## Upgrade
 
 ```bash
-helm upgrade brain-storm ./infra/helm/brain-storm \
-  -f infra/helm/brain-storm/values-prod.yaml \
-  --namespace brain-storm
+helm upgrade merit ./infra/helm/merit \
+  -f infra/helm/merit/values-prod.yaml \
+  --namespace merit
 ```
 
 ## Rollback
 
 ```bash
-helm rollback brain-storm --namespace brain-storm
+helm rollback merit --namespace merit
 ```
 
 ## Uninstall
 
 ```bash
-helm uninstall brain-storm --namespace brain-storm
+helm uninstall merit --namespace merit
 ```
 
 ## Key Values
@@ -56,7 +56,7 @@ helm uninstall brain-storm --namespace brain-storm
 | `backend.image.tag`           | `latest`                     | Backend image tag                                  |
 | `frontend.image.tag`          | `latest`                     | Frontend image tag                                 |
 | `backend.autoscaling.enabled` | `true`                       | Enable backend HPA                                 |
-| `backend.existingSecret`      | `brain-storm-backend-secret` | K8s secret with DB/JWT/Stellar keys                |
+| `backend.existingSecret`      | `merit-backend-secret` | K8s secret with DB/JWT/Stellar keys                |
 | `postgresql.enabled`          | `true`                       | Deploy bundled PostgreSQL (disable for managed DB) |
 | `redis.enabled`               | `true`                       | Deploy bundled Redis (disable for managed Redis)   |
 | `ingress.enabled`             | `true`                       | Enable ingress                                     |

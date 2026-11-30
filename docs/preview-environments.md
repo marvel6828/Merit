@@ -20,7 +20,7 @@ Port assignment: `backend = 3100 + PR_NUM`, `frontend = 3200 + PR_NUM`.
 
 ## Database
 
-Each preview gets its own ephemeral PostgreSQL container (`postgres:15-alpine`) with a fresh `brain_storm_preview` database. The schema is created at container startup via the application migrations. No production or staging data is used.
+Each preview gets its own ephemeral PostgreSQL container (`postgres:15-alpine`) with a fresh `merit_preview` database. The schema is created at container startup via the application migrations. No production or staging data is used.
 
 Stellar interactions use `testnet`.
 

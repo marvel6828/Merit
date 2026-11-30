@@ -1,6 +1,6 @@
 # Visual Regression Testing
 
-This directory contains visual regression test baselines and documentation for the Brain-Storm platform.
+This directory contains visual regression test baselines and documentation for the Merit platform.
 
 ## Overview
 
@@ -221,4 +221,4 @@ For issues or questions:
 ---
 
 **Last Updated**: 2026-06-29
-**Maintainer**: Brain-Storm QA Team
+**Maintainer**: Merit QA Team

@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `@brain-storm/sdk` are documented here.
+All notable changes to `@merit/sdk` are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with
 release-please's `### ⚠ BREAKING CHANGES` heading so both conventions coexist.
@@ -21,7 +21,7 @@ Every breaking entry must state the **migration**, not only the change.
 
 - Unit test infrastructure (`jest.config.js`, `tsconfig.jest.json`, `jest`/`ts-jest`
   devDependencies) and a full test suite (`src/index.test.ts`) covering
-  `BrainStormClient`'s HTTP adapter behaviour and all five resource clients
+  `MeritClient`'s HTTP adapter behaviour and all five resource clients
   (`auth`, `courses`, `progress`, `users`, `stellar`) against a mocked global
   `fetch`. Run with `npm test` / `npm run test:coverage` from `packages/sdk`.
 - Full TSDoc on every public export in `src/index.ts`, covering intended usage,
@@ -61,12 +61,12 @@ Initial release.
 
 ### Added
 
-- `BrainStormClient` with the `auth`, `courses`, `progress`, `users` and
+- `MeritClient` with the `auth`, `courses`, `progress`, `users` and
   `stellar` namespaces, and `setToken` for bearer authentication.
 - Request/response types: `LoginDto`, `RegisterDto`, `AuthResponse`,
   `CourseDto`, `CreateCourseDto`, `UpdateCourseDto`, `CourseListResponse`,
   `CourseQueryParams`, `RecordProgressDto`, `ProgressDto`, `UserDto`,
   `UpdateUserDto`, `StellarBalanceResponse`, `ApiError`.
-- `HttpAdapter` transport interface and `BrainStormClientOptions`.
+- `HttpAdapter` transport interface and `MeritClientOptions`.
 - A `fetch`-based internal transport, requiring a global `fetch`
   (browser, Node 18+, or React Native).

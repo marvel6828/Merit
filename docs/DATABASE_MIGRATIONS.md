@@ -2,7 +2,7 @@
 
 > **Last updated:** 2026-06-28  
 > **Status:** Adopted  
-> **Applies to:** All database schema changes in Brain-Storm
+> **Applies to:** All database schema changes in Merit
 
 ---
 

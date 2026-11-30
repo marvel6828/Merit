@@ -108,12 +108,12 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Build backend image
-        run: docker build -t brain-storm-backend:ci apps/backend
+        run: docker build -t merit-backend:ci apps/backend
 
       - name: Run Trivy image scan
         uses: aquasecurity/trivy-action@915b19bbe73b92a6cf82a1bc12b087c9a19a5fe8 # v0.28.0
         with:
-          image-ref: brain-storm-backend:ci
+          image-ref: merit-backend:ci
           format: sarif
           output: trivy-image.sarif
           exit-code: '1'
@@ -135,12 +135,12 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Build backend image
-        run: docker build -t brain-storm-backend:ci apps/backend
+        run: docker build -t merit-backend:ci apps/backend
 
       - name: Run Grype image scan
         uses: anchore/scan-action@7c751f3cdaf3f3285b7c4abb77a9f82d0b22e1de # v6.1.0
         with:
-          image: brain-storm-backend:ci
+          image: merit-backend:ci
           fail-build: true
           severity-cutoff: high
           output-format: sarif
@@ -185,12 +185,12 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Build backend image
-        run: docker build -t brain-storm-backend:ci apps/backend
+        run: docker build -t merit-backend:ci apps/backend
 
       - name: Generate image SBOM (Syft)
         uses: anchore/sbom-action@f325610c9f50a54015d37c8d16cb3b0e2c8f4de0 # v0.18.0
         with:
-          image: brain-storm-backend:ci
+          image: merit-backend:ci
           format: cyclonedx-json
           output-file: sbom-image.cdx.json
           artifact-name: sbom-image.cdx.json

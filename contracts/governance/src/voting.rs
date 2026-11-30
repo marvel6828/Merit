@@ -10,11 +10,11 @@
 //   - Event emission for every state transition
 // =============================================================================
 use soroban_sdk::{contracttype, symbol_short, Address, Env, String, Symbol};
-use brain_storm_shared::access;
+use merit_shared::access;
 use crate::types::DataKey;
 use crate::validation_helpers::assert_valid_voting_period;
 #[cfg(test)]
-use brain_storm_shared::constants::{MAX_ENTRY_TTL, MIN_PERSISTENT_ENTRY_TTL, MIN_TEMP_ENTRY_TTL};
+use merit_shared::constants::{MAX_ENTRY_TTL, MIN_PERSISTENT_ENTRY_TTL, MIN_TEMP_ENTRY_TTL};
 
 // =============================================================================
 // Types

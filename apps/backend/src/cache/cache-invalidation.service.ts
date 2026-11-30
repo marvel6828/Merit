@@ -3,12 +3,6 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 
 import { CacheService } from './cache.service';
 
-export interface CacheInvalidationEvent {
-  keys: string[];
-  prefix?: string;
-  source: string;
-}
-
 export enum CacheKeys {
   COURSE_DETAIL = 'course:detail:',
   COURSE_LIST = 'course:list:',

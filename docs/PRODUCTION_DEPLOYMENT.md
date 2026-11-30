@@ -160,7 +160,7 @@ For very high concurrency, deploy PgBouncer:
 
 ```ini
 [databases]
-brain-storm = host=localhost port=5432 dbname=brain-storm
+merit = host=localhost port=5432 dbname=merit
 
 [pgbouncer]
 pool_mode = transaction

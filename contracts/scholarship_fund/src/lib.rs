@@ -14,7 +14,7 @@
 
 use soroban_sdk::{contract, contractimpl, contracttype, Address, Env, Vec};
 
-use brain_storm_shared::{access, events, init};
+use merit_shared::{access, events, init};
 
 #[contracttype]
 #[derive(Clone, PartialEq, Debug)]
@@ -108,7 +108,7 @@ impl ScholarshipFundContract {
 
     pub fn apply_for_scholarship(env: Env, student: Address, amount_requested: i128) -> u64 {
         student.require_auth();
-        brain_storm_shared::validation::require_positive_amount(amount_requested);
+        merit_shared::validation::require_positive_amount(amount_requested);
 
         let app_id: u64 = env
             .storage()

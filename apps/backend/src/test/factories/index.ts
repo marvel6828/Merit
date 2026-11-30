@@ -12,14 +12,14 @@
  * --------------
  * The previous implementation used @faker-js/faker and TypeORM entity classes
  * directly (User, Course, Enrollment, Progress).  The canonical factories in
- * @brain-storm/types/test-utils produce plain objects whose shape matches
+ * @merit/types/test-utils produce plain objects whose shape matches
  * those entities for all fields that matter to unit tests.
  *
  * If a test needs TypeORM-specific fields that are not present in the shared
  * types (e.g. passwordHash, stellarPublicKey, isBanned, mfaEnabled, …), extend
  * the factory result locally:
  *
- *   import { UserFactory } from '@brain-storm/types/test-utils';
+ *   import { UserFactory } from '@merit/types/test-utils';
  *
  *   const user = {
  *     ...UserFactory.create({ role: 'instructor' }),
@@ -35,7 +35,7 @@ export {
   CourseFactory,
   EnrollmentFactory,
   QuizFactory,
-} from '@brain-storm/types/test-utils';
+} from '@merit/types/test-utils';
 
 export type {
   TestUser,
@@ -45,4 +45,4 @@ export type {
   UserRole,
   EnrollmentStatus,
   CourseStatus,
-} from '@brain-storm/types/test-utils';
+} from '@merit/types/test-utils';

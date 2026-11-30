@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document serves as the audit-readiness package for the Brain-Storm smart contract suite. It covers documented invariants per contract, known-risk register, reentrancy/auth/arithmetic review, and evidence of testing ahead of mainnet deployment.
+This document serves as the audit-readiness package for the Merit smart contract suite. It covers documented invariants per contract, known-risk register, reentrancy/auth/arithmetic review, and evidence of testing ahead of mainnet deployment.
 
 **Date:** 2026-06-29  
 **Scope:** All 17 contracts under `contracts/`  

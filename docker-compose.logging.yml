@@ -6,7 +6,7 @@ services:
     container_name: elasticsearch
     environment:
       - node.name=elasticsearch
-      - cluster.name=brain-storm-logs
+      - cluster.name=merit-logs
       - discovery.type=single-node
       - bootstrap.memory_lock=true
       - xpack.security.enabled=false

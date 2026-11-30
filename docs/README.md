@@ -1,4 +1,4 @@
-# Brain-Storm Documentation
+# Merit Documentation
 
 Entry point for `docs/`. Start here, then follow the links below by topic.
 

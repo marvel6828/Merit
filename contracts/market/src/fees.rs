@@ -2,7 +2,7 @@
 
 use soroban_sdk::{symbol_short, Address, Env, Symbol};
 
-use brain_storm_shared::events::emit_contract_event;
+use merit_shared::events::emit_contract_event;
 
 use crate::{storage, DataKey};
 

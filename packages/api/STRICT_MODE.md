@@ -31,4 +31,4 @@ was small enough (7 source files) to flip strict in a single change.
 ## Re-check
 
 ```bash
-npm run typecheck --workspace=@brain-storm/api
+npm run typecheck --workspace=@merit/api

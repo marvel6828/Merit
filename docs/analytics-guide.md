@@ -134,7 +134,7 @@ Results are ordered by `updatedAt DESC`.
 
 ## Leaderboard Calculation
 
-The leaderboard ranks students by their BST (Brain-Storm Token) balance on the Stellar network.
+The leaderboard ranks students by their BST (Merit Token) balance on the Stellar network.
 
 ### Logic
 

@@ -6,7 +6,7 @@ import {
   CreateDispute,
   ResolveDispute,
   DisputeQuery,
-} from '@brain-storm/types';
+} from '@merit/types';
 import { PaginationDto } from '../common/dto/pagination.dto';
 
 export class CreateDisputeDto implements CreateDispute {

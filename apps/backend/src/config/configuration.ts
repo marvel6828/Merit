@@ -1,4 +1,4 @@
-import { getStellarNetworkConfig } from '@brain-storm/sdk';
+import { getStellarNetworkConfig } from '@merit/sdk';
 
 import { parseStellarNetwork } from './network';
 
@@ -81,7 +81,7 @@ export default () => ({
     secure: process.env.EMAIL_SECURE === 'true',
     user: process.env.EMAIL_USER || '',
     pass: process.env.EMAIL_PASS || '',
-    from: process.env.EMAIL_FROM || '"Brain Storm" <no-reply@brainstorm.app>',
+    from: process.env.EMAIL_FROM || '"Merit" <no-reply@brainstorm.app>',
     enabled: process.env.EMAIL_ENABLED === 'true',
   },
 
@@ -151,7 +151,7 @@ export default () => ({
 
   // ── OpenTelemetry ──────────────────────────────────────────────────────────
   otel: {
-    serviceName: process.env.OTEL_SERVICE_NAME || 'brain-storm-api',
+    serviceName: process.env.OTEL_SERVICE_NAME || 'merit-api',
     exporterOtlpEndpoint: process.env.OTEL_EXPORTER_OTLP_ENDPOINT || 'http://localhost:4318',
     tracesSamplerArg: process.env.OTEL_TRACES_SAMPLER_ARG || '0.1',
   },

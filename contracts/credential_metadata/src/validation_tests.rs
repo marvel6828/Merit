@@ -159,7 +159,7 @@ fn test_is_expired_returns_false_for_far_future_expiry() {
 
 // ── Metadata field validation (Issue #1170) ─────────────────────────────────
 //
-// Field rules come from `brain_storm_shared::validation`; this contract only
+// Field rules come from `merit_shared::validation`; this contract only
 // decides *when* to apply them (every write path) and exposes a non-panicking
 // `is_metadata_valid` for callers that must report instead of reject.
 

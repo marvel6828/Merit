@@ -1,6 +1,6 @@
-# Load & Stress Testing for Brain-Storm API
+# Load & Stress Testing for Merit API
 
-Comprehensive load and stress testing using k6 for the Brain-Storm platform, with a focus on search and discovery endpoints.
+Comprehensive load and stress testing using k6 for the Merit platform, with a focus on search and discovery endpoints.
 
 ## Overview
 
@@ -438,5 +438,5 @@ For issues or questions:
 ---
 
 **Last Updated**: 2026-06-29  
-**Maintainer**: Brain-Storm Performance Team  
+**Maintainer**: Merit Performance Team
 **Next Review**: 2026-09-29

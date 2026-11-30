@@ -103,7 +103,7 @@ Attach this policy to the role (adjust based on your deployment needs):
       "Effect": "Allow",
       "Action": ["ecs:UpdateService", "ecs:DescribeServices", "ecs:DescribeTasks", "ecs:ListTasks"],
       "Resource": [
-        "arn:aws:ecs:*:YOUR_AWS_ACCOUNT_ID:service/production/brain-storm-backend",
+        "arn:aws:ecs:*:YOUR_AWS_ACCOUNT_ID:service/production/merit-backend",
         "arn:aws:ecs:*:YOUR_AWS_ACCOUNT_ID:task/production/*"
       ]
     },
@@ -122,7 +122,7 @@ Attach this policy to the role (adjust based on your deployment needs):
       "Sid": "CloudWatchLogs",
       "Effect": "Allow",
       "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
-      "Resource": "arn:aws:logs:*:YOUR_AWS_ACCOUNT_ID:log-group:/aws/ecs/brain-storm-*"
+      "Resource": "arn:aws:logs:*:YOUR_AWS_ACCOUNT_ID:log-group:/aws/ecs/merit-*"
     }
   ]
 }
@@ -150,7 +150,7 @@ The deployment workflow has been updated to use OIDC. Key changes:
   uses: aws-actions/configure-aws-credentials@v4
   with:
     role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-    role-session-name: GitHubActions-BrainStorm-Production
+    role-session-name: GitHubActions-Merit-Production
     aws-region: ${{ secrets.AWS_REGION }}
 ```
 

@@ -1,6 +1,6 @@
 # Validation Guide
 
-This guide explains how to use the centralized validation system in Brain-Storm backend.
+This guide explains how to use the centralized validation system in Merit backend.
 
 ## Overview
 

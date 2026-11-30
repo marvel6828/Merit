@@ -1,4 +1,4 @@
-# Default values for brain-storm Helm chart.
+# Default values for merit Helm chart.
 # Override per environment with -f values-staging.yaml or -f values-prod.yaml
 
 global:
@@ -60,7 +60,7 @@ backend:
     STELLAR_NETWORK: testnet
 
   # Secrets must be pre-created as Kubernetes Secrets
-  existingSecret: brain-storm-backend-secret
+  existingSecret: merit-backend-secret
   # Keys expected in the secret:
   #   DATABASE_PASSWORD, JWT_SECRET, STELLAR_SECRET_KEY
 
@@ -123,28 +123,28 @@ ingress:
     nginx.ingress.kubernetes.io/proxy-body-size: '10m'
     nginx.ingress.kubernetes.io/ssl-redirect: 'true'
   hosts:
-    - host: brain-storm.example.com
+    - host: merit.example.com
       paths:
         - path: /
           pathType: Prefix
           service: frontend
-    - host: api.brain-storm.example.com
+    - host: api.merit.example.com
       paths:
         - path: /
           pathType: Prefix
           service: backend
   tls:
-    - secretName: brain-storm-tls
+    - secretName: merit-tls
       hosts:
-        - brain-storm.example.com
-        - api.brain-storm.example.com
+        - merit.example.com
+        - api.merit.example.com
 
 # ─── PostgreSQL (bitnami subchart — disable for external managed DB) ──────────
 postgresql:
   enabled: true
   auth:
-    database: brain-storm
-    existingSecret: brain-storm-postgres-secret
+    database: merit
+    existingSecret: merit-postgres-secret
     secretKeys:
       adminPasswordKey: postgres-password
       userPasswordKey: password
@@ -164,9 +164,9 @@ postgresql:
 externalDatabase:
   host: ''
   port: 5432
-  database: brain-storm
-  username: brain-storm
-  existingSecret: brain-storm-backend-secret
+  database: merit
+  username: merit
+  existingSecret: merit-backend-secret
   existingSecretPasswordKey: DATABASE_PASSWORD
 
 # ─── Redis (bitnami subchart — disable for external managed Redis) ────────────

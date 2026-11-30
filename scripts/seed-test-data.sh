@@ -21,13 +21,13 @@ fi
 # Set database connection based on environment
 case $ENVIRONMENT in
     "development")
-        export DATABASE_NAME="brain-storm-dev"
+        export DATABASE_NAME="merit-dev"
         ;;
     "test")
-        export DATABASE_NAME="brain-storm-test"
+        export DATABASE_NAME="merit-test"
         ;;
     "staging")
-        export DATABASE_NAME="brain-storm-staging"
+        export DATABASE_NAME="merit-staging"
         ;;
 esac
 

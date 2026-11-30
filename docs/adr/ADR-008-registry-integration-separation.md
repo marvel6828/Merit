@@ -4,7 +4,7 @@
 
 **Date:** 2026-07-25
 
-**Author(s):** Brain-Storm maintainers
+**Author(s):** Merit maintainers
 
 ---
 
@@ -13,7 +13,7 @@
 Two crate names in `contracts/` are easy to conflate: `registry` and `integration`. Both sound like they could be about "wiring contracts together," but they solve unrelated problems:
 
 - `contracts/registry` (crate name `registry`) is a **production Soroban contract** (`#[contract] pub struct RegistryContract`) that tracks per-user verification levels, certified skills (with expiry), specialisations, curator permissions, and a paginated global user directory (`register_user`, `list_users`, `list_users_by_level`, `total_users`). It has its own `src/lib.rs`, is a workspace member, and compiles to WASM for deployment.
-- `contracts/integration` (crate name `brain-storm-integration`) has **no `src/lib.rs` and no `#[contract]` struct at all** — only a `Cargo.toml` and `tests/integration.rs`. It is a `[dev-dependencies]`-only crate that path-depends on `brain-storm-analytics`, `brain-storm-token`, and `brain-storm-shared` (per its `Cargo.toml`) purely to deploy those three contracts inside a single Soroban test `Env` and script an end-to-end register → progress → reward flow, asserting on emitted events and final state (see `contracts/integration/README.md`).
+- `contracts/integration` (crate name `merit-integration`) has **no `src/lib.rs` and no `#[contract]` struct at all** — only a `Cargo.toml` and `tests/integration.rs`. It is a `[dev-dependencies]`-only crate that path-depends on `merit-analytics`, `merit-token`, and `merit-shared` (per its `Cargo.toml`) purely to deploy those three contracts inside a single Soroban test `Env` and script an end-to-end register → progress → reward flow, asserting on emitted events and final state (see `contracts/integration/README.md`).
 
 New contributors reasonably ask why "integration" isn't just test code living inside `registry`, or why registry-style directory/lookup functionality isn't itself called "integration." This ADR records the distinction.
 
@@ -24,7 +24,7 @@ Keep `registry` as an ordinary production contract crate, and keep `integration`
 ## Rationale
 
 **Why can't multi-contract integration tests live inside one of the contracts they test (e.g. inside `analytics` or `token`)?**
-A contract crate that path-depends on sibling contract crates (even as `[dev-dependencies]`) to deploy them inside its own tests would need those siblings to depend back on it for symmetry, or would asymmetrically entangle one "primary" contract with testing responsibility for flows that aren't really about that contract. `contracts/integration/Cargo.toml` shows the actual pattern used instead: a crate with **no production code of its own**, whose only job is to `[dev-dependencies]`-depend on `brain-storm-analytics`, `brain-storm-token`, and `brain-storm-shared` and drive them together via `env.register_contract` + generated `*Client` types in `testutils` mode. This keeps every production contract's `Cargo.toml` free of any dependency on its siblings (see [ADR-006](./ADR-006-contract-per-domain-architecture.md)), while still allowing realistic, multi-contract, single-ledger test scenarios to exist somewhere in the workspace.
+A contract crate that path-depends on sibling contract crates (even as `[dev-dependencies]`) to deploy them inside its own tests would need those siblings to depend back on it for symmetry, or would asymmetrically entangle one "primary" contract with testing responsibility for flows that aren't really about that contract. `contracts/integration/Cargo.toml` shows the actual pattern used instead: a crate with **no production code of its own**, whose only job is to `[dev-dependencies]`-depend on `merit-analytics`, `merit-token`, and `merit-shared` and drive them together via `env.register_contract` + generated `*Client` types in `testutils` mode. This keeps every production contract's `Cargo.toml` free of any dependency on its siblings (see [ADR-006](./ADR-006-contract-per-domain-architecture.md)), while still allowing realistic, multi-contract, single-ledger test scenarios to exist somewhere in the workspace.
 
 **Why is this useful given each contract already has its own `tests.rs`?**
 Per-contract `#[cfg(test)] mod tests` (present in `analytics`, `token`, `nft`, `market`, `registry`, `royalty_distribution`, and others) verifies a single contract's logic in isolation. It cannot verify what happens when, e.g., a student's on-chain progress record in `analytics` is used to justify an admin minting BST via `token` in the same session — that requires deploying both contracts into one `Env` and asserting on the combined outcome, which is exactly what `contracts/integration/tests/integration.rs` does. The `.github/workflows/contract-integration.yml` CI job (per `contracts/integration/README.md`) additionally spins up a real local Stellar sandbox and deploys the WASM artifacts, closer to a production deployment than the in-process `testutils::Address` scenario.
@@ -68,4 +68,4 @@ Per-contract `#[cfg(test)] mod tests` (present in `analytics`, `token`, `nft`, `
 
 | Date       | Author                  | Change                          |
 | ---------- | ----------------------- | ------------------------------- |
-| 2026-07-25 | Brain-Storm maintainers | Initial proposal for issue #762 |
+| 2026-07-25 | Merit maintainers | Initial proposal for issue #762 |

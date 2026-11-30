@@ -1,30 +1,4 @@
-/**
- * Colorblind-safe color palette for charts
- * Based on Okabe-Ito palette and accessibility standards
- * Accessible for Protanopia, Deuteranopia, and Tritanopia
- */
 
-export const COLORBLIND_SAFE_PALETTE = {
-  // Primary colors - high contrast, distinguishable for all types of colorblindness
-  blue: '#0173B2',
-  orange: '#DE8F05',
-  red: '#CC78BC',
-  yellow: '#CA9161',
-  green: '#56B4E9',
-  purple: '#F8766D',
-
-  // Extended palette for multiple series
-  colors: [
-    '#0173B2', // Blue
-    '#DE8F05', // Orange
-    '#CC78BC', // Red/Purple
-    '#CA9161', // Brown
-    '#56B4E9', // Light Blue
-    '#F8766D', // Pink
-    '#A6761D', // Dark Brown
-    '#999999', // Gray
-  ],
-} as const;
 
 export const CHART_COLORS = {
   // Performance metrics

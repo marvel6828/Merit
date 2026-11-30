@@ -1,6 +1,6 @@
 # Smart Contracts Interaction Guide
 
-This guide covers all deployed Soroban smart contracts on the Stellar network for the Brain-Storm platform.
+This guide covers all deployed Soroban smart contracts on the Stellar network for the Merit platform.
 
 ---
 
@@ -87,7 +87,7 @@ stellar contract invoke \
 
 ## Token Contract (BST)
 
-Brain-Storm Token (BST) — SEP-0041 compatible token with instructor vesting.
+Merit Token (BST) — SEP-0041 compatible token with instructor vesting.
 
 ### Function Signatures
 

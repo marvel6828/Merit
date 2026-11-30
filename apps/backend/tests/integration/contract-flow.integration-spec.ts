@@ -118,7 +118,7 @@ describe('Backend-to-contract integration flows (#1019)', () => {
             'stellar.sorobanRpcUrl': 'https://soroban-testnet.stellar.org',
             'database.host': process.env.DATABASE_HOST ?? 'localhost',
             'database.port': process.env.DATABASE_PORT ?? '5432',
-            'database.name': process.env.DATABASE_NAME ?? 'brain-storm-test',
+            'database.name': process.env.DATABASE_NAME ?? 'merit-test',
             'database.username': process.env.DATABASE_USERNAME ?? 'postgres',
             'database.password': process.env.DATABASE_PASSWORD ?? 'postgres',
             JWT_SECRET: 'test-integration-jwt-secret',

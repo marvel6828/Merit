@@ -1,6 +1,6 @@
 # Smart Contract Upgrade Guide
 
-This guide covers the full lifecycle of upgrading Brain-Storm's Soroban smart contracts: from understanding the upgrade mechanism, through testing and governance approval, to executing the upgrade and rolling back if needed.
+This guide covers the full lifecycle of upgrading Merit's Soroban smart contracts: from understanding the upgrade mechanism, through testing and governance approval, to executing the upgrade and rolling back if needed.
 
 ---
 
@@ -135,7 +135,7 @@ stellar network start local
 
 # Deploy the current (old) contract
 stellar contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/brain_storm_shared.wasm \
+  --wasm target/wasm32-unknown-unknown/release/merit_shared.wasm \
   --source alice \
   --network local
 
@@ -148,7 +148,7 @@ stellar contract invoke --id $CONTRACT_ID --source alice --network local \
 
 # Upload new WASM and capture hash
 NEW_HASH=$(stellar contract upload \
-  --wasm target/wasm32-unknown-unknown/release/brain_storm_shared.wasm \
+  --wasm target/wasm32-unknown-unknown/release/merit_shared.wasm \
   --source alice \
   --network local)
 
@@ -301,14 +301,14 @@ Use this checklist for every mainnet upgrade.
 
 # 2. Upload the new WASM to the network (does NOT replace the contract yet)
 NEW_HASH=$(stellar contract upload \
-  --wasm target/wasm32-unknown-unknown/release/brain_storm_shared.wasm \
+  --wasm target/wasm32-unknown-unknown/release/merit_shared.wasm \
   --source "$STELLAR_SECRET_KEY" \
   --network mainnet)
 
 echo "New WASM hash: $NEW_HASH"
 
 # 3. Verify the hash matches your audited build
-echo "$NEW_HASH  target/wasm32-unknown-unknown/release/brain_storm_shared.wasm" | sha256sum --check
+echo "$NEW_HASH  target/wasm32-unknown-unknown/release/merit_shared.wasm" | sha256sum --check
 
 # 4. Read the current contract ID
 CONTRACT_ID=$(jq -r '.mainnet.shared' scripts/deployed-contracts.json)

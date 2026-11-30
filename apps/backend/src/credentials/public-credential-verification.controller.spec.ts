@@ -70,7 +70,7 @@ describe('PublicCredentialVerificationController', () => {
       const result = await controller.verifyById('cred-uuid');
       expect(result).toHaveProperty('credentialId', 'cred-uuid');
       expect(result).toHaveProperty('status', 'valid');
-      expect(result).toHaveProperty('issuer', 'Brain-Storm');
+      expect(result).toHaveProperty('issuer', 'Merit');
       expect(result).toHaveProperty('txHash', 'tx-hash-123');
       expect(result.onChain).toHaveProperty('verified', true);
     });
@@ -111,7 +111,7 @@ describe('PublicCredentialVerificationController', () => {
       const res = mockResponse();
       await controller.getWidget('cred-uuid', res);
       const js: string = res.send.mock.calls[0][0];
-      expect(js).toContain('Brain-Storm Verified Credential');
+      expect(js).toContain('Merit Verified Credential');
       expect(js).toContain('22c55e'); // green for valid
       expect(js).toContain('cred-uuid');
     });
@@ -131,7 +131,7 @@ describe('PublicCredentialVerificationController', () => {
       await controller.getBadge('cred-uuid', res);
       const html: string = res.send.mock.calls[0][0];
       expect(html).toContain('22c55e');
-      expect(html).toContain('Brain-Storm Verified');
+      expect(html).toContain('Merit Verified');
     });
 
     it('returns HTML with red badge for invalid credential', async () => {

@@ -1,5 +1,5 @@
 [package]
-name = "brain-storm-analytics"
+name = "merit-analytics"
 version = "0.1.0"
 edition = "2021"
 
@@ -8,7 +8,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 soroban-sdk = { version = "21.0.0", features = ["alloc"] }
-brain-storm-shared = { path = "../shared", default-features = false }
+merit-shared = { path = "../shared", default-features = false }
 
 [dev-dependencies]
 soroban-sdk = { version = "21.0.0", features = ["testutils"] }

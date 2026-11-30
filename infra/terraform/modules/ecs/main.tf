@@ -1,5 +1,5 @@
 resource "aws_ecs_cluster" "main" {
-  name = "${var.environment}-brain-storm-cluster"
+  name = "${var.environment}-merit-cluster"
 
   setting {
     name  = "containerInsights"
@@ -7,7 +7,7 @@ resource "aws_ecs_cluster" "main" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-cluster"
+    Name        = "${var.environment}-merit-cluster"
     Environment = var.environment
   }
 }
@@ -27,7 +27,7 @@ resource "aws_ecs_cluster_capacity_providers" "main" {
 # ─── IAM Roles ───────────────────────────────────────────────────────────────
 
 resource "aws_iam_role" "ecs_execution" {
-  name = "${var.environment}-brain-storm-ecs-execution-role"
+  name = "${var.environment}-merit-ecs-execution-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -41,7 +41,7 @@ resource "aws_iam_role" "ecs_execution" {
   })
 
   tags = {
-    Name        = "${var.environment}-brain-storm-ecs-execution-role"
+    Name        = "${var.environment}-merit-ecs-execution-role"
     Environment = var.environment
   }
 }
@@ -52,7 +52,7 @@ resource "aws_iam_role_policy_attachment" "ecs_execution" {
 }
 
 resource "aws_iam_role_policy" "ecs_execution_secrets" {
-  name = "${var.environment}-brain-storm-ecs-execution-secrets"
+  name = "${var.environment}-merit-ecs-execution-secrets"
   role = aws_iam_role.ecs_execution.id
 
   policy = jsonencode({
@@ -70,7 +70,7 @@ resource "aws_iam_role_policy" "ecs_execution_secrets" {
 }
 
 resource "aws_iam_role" "ecs_task" {
-  name = "${var.environment}-brain-storm-ecs-task-role"
+  name = "${var.environment}-merit-ecs-task-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -84,13 +84,13 @@ resource "aws_iam_role" "ecs_task" {
   })
 
   tags = {
-    Name        = "${var.environment}-brain-storm-ecs-task-role"
+    Name        = "${var.environment}-merit-ecs-task-role"
     Environment = var.environment
   }
 }
 
 resource "aws_iam_role_policy" "ecs_task" {
-  name = "${var.environment}-brain-storm-ecs-task-policy"
+  name = "${var.environment}-merit-ecs-task-policy"
   role = aws_iam_role.ecs_task.id
 
   policy = jsonencode({
@@ -102,7 +102,7 @@ resource "aws_iam_role_policy" "ecs_task" {
           "logs:CreateLogStream",
           "logs:PutLogEvents"
         ]
-        Resource = "arn:aws:logs:*:*:log-group:/ecs/${var.environment}-brain-storm-*"
+        Resource = "arn:aws:logs:*:*:log-group:/ecs/${var.environment}-merit-*"
       },
       {
         Effect = "Allow"
@@ -123,7 +123,7 @@ data "aws_region" "current" {}
 # ─── Security Groups ─────────────────────────────────────────────────────────
 
 resource "aws_security_group" "ecs_backend" {
-  name        = "${var.environment}-brain-storm-ecs-backend-sg"
+  name        = "${var.environment}-merit-ecs-backend-sg"
   description = "Security group for ECS backend tasks"
   vpc_id      = var.vpc_id
 
@@ -143,13 +143,13 @@ resource "aws_security_group" "ecs_backend" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-ecs-backend-sg"
+    Name        = "${var.environment}-merit-ecs-backend-sg"
     Environment = var.environment
   }
 }
 
 resource "aws_security_group" "ecs_frontend" {
-  name        = "${var.environment}-brain-storm-ecs-frontend-sg"
+  name        = "${var.environment}-merit-ecs-frontend-sg"
   description = "Security group for ECS frontend tasks"
   vpc_id      = var.vpc_id
 
@@ -169,7 +169,7 @@ resource "aws_security_group" "ecs_frontend" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-ecs-frontend-sg"
+    Name        = "${var.environment}-merit-ecs-frontend-sg"
     Environment = var.environment
   }
 }
@@ -177,21 +177,21 @@ resource "aws_security_group" "ecs_frontend" {
 # ─── CloudWatch Log Groups ────────────────────────────────────────────────────
 
 resource "aws_cloudwatch_log_group" "backend" {
-  name              = "/ecs/${var.environment}-brain-storm-backend"
+  name              = "/ecs/${var.environment}-merit-backend"
   retention_in_days = var.environment == "prod" ? 30 : 7
 
   tags = {
-    Name        = "${var.environment}-brain-storm-backend-logs"
+    Name        = "${var.environment}-merit-backend-logs"
     Environment = var.environment
   }
 }
 
 resource "aws_cloudwatch_log_group" "frontend" {
-  name              = "/ecs/${var.environment}-brain-storm-frontend"
+  name              = "/ecs/${var.environment}-merit-frontend"
   retention_in_days = var.environment == "prod" ? 30 : 7
 
   tags = {
-    Name        = "${var.environment}-brain-storm-frontend-logs"
+    Name        = "${var.environment}-merit-frontend-logs"
     Environment = var.environment
   }
 }
@@ -217,7 +217,7 @@ resource "aws_lb_target_group" "backend" {
   deregistration_delay = 30
 
   tags = {
-    Name        = "${var.environment}-brain-storm-backend-tg"
+    Name        = "${var.environment}-merit-backend-tg"
     Environment = var.environment
   }
 }
@@ -241,7 +241,7 @@ resource "aws_lb_target_group" "frontend" {
   deregistration_delay = 30
 
   tags = {
-    Name        = "${var.environment}-brain-storm-frontend-tg"
+    Name        = "${var.environment}-merit-frontend-tg"
     Environment = var.environment
   }
 }
@@ -249,7 +249,7 @@ resource "aws_lb_target_group" "frontend" {
 # ─── Task Definitions ─────────────────────────────────────────────────────────
 
 resource "aws_ecs_task_definition" "backend" {
-  family                   = "${var.environment}-brain-storm-backend"
+  family                   = "${var.environment}-merit-backend"
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
   cpu                      = var.backend_cpu
@@ -301,13 +301,13 @@ resource "aws_ecs_task_definition" "backend" {
   }])
 
   tags = {
-    Name        = "${var.environment}-brain-storm-backend-task"
+    Name        = "${var.environment}-merit-backend-task"
     Environment = var.environment
   }
 }
 
 resource "aws_ecs_task_definition" "frontend" {
-  family                   = "${var.environment}-brain-storm-frontend"
+  family                   = "${var.environment}-merit-frontend"
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
   cpu                      = var.frontend_cpu
@@ -352,7 +352,7 @@ resource "aws_ecs_task_definition" "frontend" {
   }])
 
   tags = {
-    Name        = "${var.environment}-brain-storm-frontend-task"
+    Name        = "${var.environment}-merit-frontend-task"
     Environment = var.environment
   }
 }
@@ -360,7 +360,7 @@ resource "aws_ecs_task_definition" "frontend" {
 # ─── ECS Services ────────────────────────────────────────────────────────────
 
 resource "aws_ecs_service" "backend" {
-  name                               = "${var.environment}-brain-storm-backend"
+  name                               = "${var.environment}-merit-backend"
   cluster                            = aws_ecs_cluster.main.id
   task_definition                    = aws_ecs_task_definition.backend.arn
   desired_count                      = var.backend_desired_count
@@ -396,13 +396,13 @@ resource "aws_ecs_service" "backend" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-backend"
+    Name        = "${var.environment}-merit-backend"
     Environment = var.environment
   }
 }
 
 resource "aws_ecs_service" "frontend" {
-  name                               = "${var.environment}-brain-storm-frontend"
+  name                               = "${var.environment}-merit-frontend"
   cluster                            = aws_ecs_cluster.main.id
   task_definition                    = aws_ecs_task_definition.frontend.arn
   desired_count                      = var.frontend_desired_count
@@ -438,7 +438,7 @@ resource "aws_ecs_service" "frontend" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-frontend"
+    Name        = "${var.environment}-merit-frontend"
     Environment = var.environment
   }
 }

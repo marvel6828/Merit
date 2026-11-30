@@ -1,15 +1,15 @@
 resource "aws_db_subnet_group" "main" {
-  name       = "${var.environment}-brain-storm-db-subnet"
+  name       = "${var.environment}-merit-db-subnet"
   subnet_ids = var.private_subnet_ids
 
   tags = {
-    Name        = "${var.environment}-brain-storm-db-subnet"
+    Name        = "${var.environment}-merit-db-subnet"
     Environment = var.environment
   }
 }
 
 resource "aws_security_group" "rds" {
-  name        = "${var.environment}-brain-storm-rds-sg"
+  name        = "${var.environment}-merit-rds-sg"
   description = "Security group for RDS PostgreSQL"
   vpc_id      = var.vpc_id
 
@@ -29,13 +29,13 @@ resource "aws_security_group" "rds" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-rds-sg"
+    Name        = "${var.environment}-merit-rds-sg"
     Environment = var.environment
   }
 }
 
 resource "aws_iam_role" "rds_monitoring" {
-  name = "${var.environment}-brain-storm-rds-monitoring-role"
+  name = "${var.environment}-merit-rds-monitoring-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -49,7 +49,7 @@ resource "aws_iam_role" "rds_monitoring" {
   })
 
   tags = {
-    Name        = "${var.environment}-brain-storm-rds-monitoring-role"
+    Name        = "${var.environment}-merit-rds-monitoring-role"
     Environment = var.environment
   }
 }
@@ -60,7 +60,7 @@ resource "aws_iam_role_policy_attachment" "rds_monitoring" {
 }
 
 resource "aws_db_instance" "main" {
-  identifier     = "${var.environment}-brain-storm-db"
+  identifier     = "${var.environment}-merit-db"
   engine         = "postgres"
   engine_version = "16.3"
   instance_class = var.db_instance_class
@@ -97,10 +97,10 @@ resource "aws_db_instance" "main" {
   copy_tags_to_snapshot      = true
 
   skip_final_snapshot       = var.environment != "prod"
-  final_snapshot_identifier = "${var.environment}-brain-storm-db-final-snapshot"
+  final_snapshot_identifier = "${var.environment}-merit-db-final-snapshot"
 
   tags = {
-    Name        = "${var.environment}-brain-storm-db"
+    Name        = "${var.environment}-merit-db"
     Environment = var.environment
   }
 }

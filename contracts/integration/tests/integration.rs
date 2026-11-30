@@ -1,4 +1,4 @@
-/// End-to-end integration tests for the Brain-Storm contract suite (#1012).
+/// End-to-end integration tests for the Merit contract suite (#1012).
 ///
 /// Environment / account / contract setup is now consolidated in
 /// `fixture.rs` → [`TestFixture`].  Each test calls `TestFixture::new()` and
@@ -15,9 +15,9 @@ mod fixture;
 use fixture::TestFixture;
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env};
-use brain_storm_shared::Role;
-use brain_storm_token::{TokenContract, TokenContractClient};
-use brain_storm_grants::{GrantsContract, GrantsContractClient};
+use merit_shared::Role;
+use merit_token::{TokenContract, TokenContractClient};
+use merit_grants::{GrantsContract, GrantsContractClient};
 
 // =============================================================================
 // #80 — Gas budget regression tests
@@ -107,12 +107,12 @@ fn test_gas_budget_approve_grant() {
 
     let admin = Address::generate(&env);
 
-    let token_id = env.register_contract(None, brain_storm_token::TokenContract);
-    let token = brain_storm_token::TokenContractClient::new(&env, &token_id);
+    let token_id = env.register_contract(None, merit_token::TokenContract);
+    let token = merit_token::TokenContractClient::new(&env, &token_id);
     token.initialize(&admin);
 
-    let grants_id = env.register_contract(None, brain_storm_grants::GrantsContract);
-    let grants = brain_storm_grants::GrantsContractClient::new(&env, &grants_id);
+    let grants_id = env.register_contract(None, merit_grants::GrantsContract);
+    let grants = merit_grants::GrantsContractClient::new(&env, &grants_id);
     grants.initialize(&admin, &token_id);
 
     assert_within_gas_budget(&env, GAS_BUDGET_APPROVE_GRANT, || {
@@ -285,13 +285,13 @@ fn test_grants_token_flow() {
     let beneficiary = Address::generate(&env);
 
     // Deploy token contract
-    let token_id = env.register_contract(None, brain_storm_token::TokenContract);
-    let token = brain_storm_token::TokenContractClient::new(&env, &token_id);
+    let token_id = env.register_contract(None, merit_token::TokenContract);
+    let token = merit_token::TokenContractClient::new(&env, &token_id);
     token.initialize(&admin);
 
     // Deploy grants contract
-    let grants_id = env.register_contract(None, brain_storm_grants::GrantsContract);
-    let grants = brain_storm_grants::GrantsContractClient::new(&env, &grants_id);
+    let grants_id = env.register_contract(None, merit_grants::GrantsContract);
+    let grants = merit_grants::GrantsContractClient::new(&env, &grants_id);
     grants.initialize(&admin, &token_id);
 
     // Mint tokens to admin
@@ -316,12 +316,12 @@ fn test_grants_token_flow_beneficiary_has_no_tokens_initially() {
     let admin = Address::generate(&env);
     let beneficiary = Address::generate(&env);
 
-    let token_id = env.register_contract(None, brain_storm_token::TokenContract);
-    let token = brain_storm_token::TokenContractClient::new(&env, &token_id);
+    let token_id = env.register_contract(None, merit_token::TokenContract);
+    let token = merit_token::TokenContractClient::new(&env, &token_id);
     token.initialize(&admin);
 
-    let grants_id = env.register_contract(None, brain_storm_grants::GrantsContract);
-    let grants = brain_storm_grants::GrantsContractClient::new(&env, &grants_id);
+    let grants_id = env.register_contract(None, merit_grants::GrantsContract);
+    let grants = merit_grants::GrantsContractClient::new(&env, &grants_id);
     grants.initialize(&admin, &token_id);
 
     // Beneficiary should have zero tokens before any grant flow
@@ -394,11 +394,11 @@ fn test_grants_reinit_rejected() {
     env.mock_all_auths();
 
     let admin = Address::generate(&env);
-    let token_id = env.register_contract(None, brain_storm_token::TokenContract);
+    let token_id = env.register_contract(None, merit_token::TokenContract);
     let token = TokenContractClient::new(&env, &token_id);
     token.initialize(&admin);
 
-    let grants_id = env.register_contract(None, brain_storm_grants::GrantsContract);
+    let grants_id = env.register_contract(None, merit_grants::GrantsContract);
     let grants = GrantsContractClient::new(&env, &grants_id);
     grants.initialize(&admin, &token_id);
 

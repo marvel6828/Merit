@@ -45,7 +45,7 @@ resource "aws_ec2_instance" "environment" {
   instance_type = var.instance_type
 
   tags = {
-    Name                = "brain-storm-${var.environment}"
+    Name                = "merit-${var.environment}"
     Environment         = var.environment
     ManagedBy           = "terraform"
     CostCenter          = "engineering"
@@ -65,7 +65,7 @@ resource "aws_ec2_instance" "environment" {
 
 resource "aws_cloudwatch_metric_alarm" "environment_cpu" {
   count               = var.enable_monitoring ? 1 : 0
-  alarm_name          = "brain-storm-${var.environment}-cpu"
+  alarm_name          = "merit-${var.environment}-cpu"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "2"
   metric_name         = "CPUUtilization"
@@ -82,7 +82,7 @@ resource "aws_cloudwatch_metric_alarm" "environment_cpu" {
 
 resource "aws_cloudwatch_metric_alarm" "environment_disk" {
   count               = var.enable_monitoring ? 1 : 0
-  alarm_name          = "brain-storm-${var.environment}-disk"
+  alarm_name          = "merit-${var.environment}-disk"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "1"
   metric_name         = "DiskSpaceUtilization"
@@ -102,7 +102,7 @@ resource "aws_cloudwatch_metric_alarm" "environment_disk" {
 resource "aws_ce_cost_category" "environment" {
   count = var.enable_cost_tracking ? 1 : 0
 
-  name         = "brain-storm-${var.environment}-costs"
+  name         = "merit-${var.environment}-costs"
   rule_version = "CostCategoryExpression.v1"
 
   rules {

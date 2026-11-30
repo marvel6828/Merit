@@ -22,7 +22,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "Brain-Storm"
+      Project     = "Merit"
       ManagedBy   = "terraform"
       Environment = "staging"
     }
@@ -64,7 +64,7 @@ module "storage" {
   source                = "../../modules/storage"
   environment           = "staging"
   account_id            = var.account_id
-  cors_allowed_origins  = ["https://staging.brain-storm.example.com"]
+  cors_allowed_origins  = ["https://staging.merit.example.com"]
   backup_retention_days = 7
 }
 

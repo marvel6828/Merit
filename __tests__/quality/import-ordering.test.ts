@@ -99,7 +99,7 @@ describe('Import Ordering (#1380)', () => {
       for (const { line, lineNum } of importLines) {
         const isExternal =
           line.match(/from ['"](?!@\/)(?!\.)[^'"]+['"]/) ||
-          line.match(/from ['"](?!@brain-storm)[^'"@\.][^'"]+['"]/);
+          line.match(/from ['"](?!@merit)[^'"@\.][^'"]+['"]/);
         const isInternal =
           line.includes("from '@/") || line.includes('from "@/');
 

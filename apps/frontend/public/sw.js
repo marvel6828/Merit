@@ -1,10 +1,10 @@
-// Service Worker for Brain-Storm PWA
+// Service Worker for Merit PWA
 // Enables offline access to cached content and updates handling
 
-const CACHE_NAME = 'brain-storm-v1';
-const RUNTIME_CACHE = 'brain-storm-runtime-v1';
-const FONT_CACHE = 'brain-storm-fonts-v1';
-const IMAGE_CACHE = 'brain-storm-images-v1';
+const CACHE_NAME = 'merit-v1';
+const RUNTIME_CACHE = 'merit-runtime-v1';
+const FONT_CACHE = 'merit-fonts-v1';
+const IMAGE_CACHE = 'merit-images-v1';
 
 // Static assets to cache on install
 const STATIC_ASSETS = ['/', '/offline'];
@@ -136,7 +136,7 @@ self.addEventListener('message', (event) => {
 
 function openSyncDB() {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open('brain-storm-sync', 1);
+    const req = indexedDB.open('merit-sync', 1);
     req.onupgradeneeded = (e) => {
       const store = e.target.result.createObjectStore('sync-queue', {
         keyPath: 'id',

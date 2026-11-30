@@ -1,6 +1,6 @@
 # Automated Infrastructure Validation Guide
 
-This document describes the automated infrastructure validation system for Brain-Storm, including Terraform validation, security policy checking, infrastructure testing, and versioning.
+This document describes the automated infrastructure validation system for Merit, including Terraform validation, security policy checking, infrastructure testing, and versioning.
 
 ## Overview
 

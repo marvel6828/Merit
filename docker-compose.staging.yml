@@ -10,13 +10,13 @@ services:
       file: docker-compose.base.yml
       service: postgres
     environment:
-      POSTGRES_DB: brain-storm-staging
-      POSTGRES_USER: ${STAGING_DATABASE_USER:-brain-storm-staging}
+      POSTGRES_DB: merit-staging
+      POSTGRES_USER: ${STAGING_DATABASE_USER:-merit-staging}
       POSTGRES_PASSWORD: ${STAGING_DATABASE_PASSWORD}
     volumes:
       - postgres_staging_data:/var/lib/postgresql/data
     networks:
-      - brain-storm-staging
+      - merit-staging
     deploy:
       resources:
         limits:
@@ -30,7 +30,7 @@ services:
     volumes:
       - redis_staging_data:/data
     networks:
-      - brain-storm-staging
+      - merit-staging
     deploy:
       resources:
         limits:
@@ -47,9 +47,9 @@ services:
       PORT: 3000
       DATABASE_HOST: postgres
       DATABASE_PORT: 5432
-      DATABASE_USER: ${STAGING_DATABASE_USER:-brain-storm-staging}
+      DATABASE_USER: ${STAGING_DATABASE_USER:-merit-staging}
       DATABASE_PASSWORD: ${STAGING_DATABASE_PASSWORD}
-      DATABASE_NAME: brain-storm-staging
+      DATABASE_NAME: merit-staging
       REDIS_HOST: redis
       REDIS_PORT: 6379
       JWT_SECRET: ${STAGING_JWT_SECRET}
@@ -61,7 +61,7 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - brain-storm-staging
+      - merit-staging
     healthcheck:
       test: ['CMD-SHELL', 'wget -qO- http://localhost:3000/health || exit 1']
       interval: 30s
@@ -86,7 +86,7 @@ services:
       backend:
         condition: service_healthy
     networks:
-      - brain-storm-staging
+      - merit-staging
     healthcheck:
       test: ['CMD-SHELL', 'wget -qO- http://localhost:3001/api/health || exit 1']
       interval: 30s
@@ -108,7 +108,7 @@ services:
     ports:
       - '9090:9090'
     networks:
-      - brain-storm-staging
+      - merit-staging
     deploy:
       resources:
         limits:
@@ -131,7 +131,7 @@ services:
     depends_on:
       - prometheus
     networks:
-      - brain-storm-staging
+      - merit-staging
     deploy:
       resources:
         limits:
@@ -149,6 +149,6 @@ volumes:
     driver: local
 
 networks:
-  brain-storm-staging:
-    name: brain-storm-staging
+  merit-staging:
+    name: merit-staging
     driver: bridge

@@ -4,13 +4,13 @@
 
 **Date:** 2026-08-25
 
-**Author(s):** Brain-Storm Architecture & Smart Contracts Team
+**Author(s):** Merit Architecture & Smart Contracts Team
 
 ---
 
 ## Context
 
-The Brain-Storm smart contract system on Stellar/Soroban is organized into 20 independent Rust crates under `contracts/`:
+The Merit smart contract system on Stellar/Soroban is organized into 20 independent Rust crates under `contracts/`:
 
 1. `analytics` — Student course progress tracking, milestone achievements, and platform metrics
 2. `badges` — Soulbound and transferable skill badge issuance and verification
@@ -29,7 +29,7 @@ The Brain-Storm smart contract system on Stellar/Soroban is organized into 20 in
 15. `royalty_distribution` — Automated secondary-sale royalty splitting and creator disbursements
 16. `scholarship_fund` — Scholarship application management, donor pools, and disbursements
 17. `shared` — Shared RBAC, access control helpers, reentrancy guards, emergency pause, and unified `SharedError` enum
-18. `token` — Brain-Storm Token (BST) SEP-41 standard token with staking and airdrops
+18. `token` — Merit Token (BST) SEP-41 standard token with staking and airdrops
 19. `token_restrictions` — Regulatory compliance checks, transfer limits, and address blacklisting
 20. `types` — Cross-contract shared data types and interface serialization bindings
 
@@ -132,8 +132,8 @@ When a new business domain requires on-chain logic, developers must adhere to th
 3. **No Direct Production Dependencies:** Do not add `path = "../other_contract"` in production dependencies. If cross-contract invocation is required, define a minimal `#[contractclient]` trait or use `env.invoke_contract()`.
 4. **Implement Standard Lifecycles:**
    - Implement `initialize(admin: Address)` with single-execution enforcement (`SharedError::AlreadyInitialized`).
-   - Implement `get_admin()` and `set_admin(new_admin: Address)` with authorization checks via `brain_storm_shared::access::require_admin`.
-5. **Use Standard Error Codes:** Use `SharedError` variants from `brain_storm_shared::errors` rather than arbitrary panic strings or ad-hoc error codes.
+   - Implement `get_admin()` and `set_admin(new_admin: Address)` with authorization checks via `merit_shared::access::require_admin`.
+5. **Use Standard Error Codes:** Use `SharedError` variants from `merit_shared::errors` rather than arbitrary panic strings or ad-hoc error codes.
 6. **Add Integration Tests:** Add comprehensive multi-contract scenario tests to `contracts/integration/src/tests.rs`.
 7. **Document in Interface Guide:** Update `docs/contract-interfaces.md` and `docs/contracts/errors.md`.
 

@@ -4,7 +4,7 @@
 # ─── Cost Explorer Configuration ───────────────────────────────────────────────
 
 resource "aws_ce_cost_category" "engineering" {
-  name        = "${var.environment}-brain-storm-cost-categories"
+  name        = "${var.environment}-merit-cost-categories"
   rule_version = "CostCategoryVersion.v2"
 
   rules = jsonencode([
@@ -64,7 +64,7 @@ resource "aws_ce_cost_category" "engineering" {
   ])
 
   tags = {
-    Name        = "${var.environment}-brain-storm-cost-categories"
+    Name        = "${var.environment}-merit-cost-categories"
     Environment = var.environment
     Purpose     = "cost-analysis"
   }
@@ -73,7 +73,7 @@ resource "aws_ce_cost_category" "engineering" {
 # ─── Cost Anomaly Detection ───────────────────────────────────────────────────
 
 resource "aws_ce_anomaly_monitor" "overall" {
-  name          = "${var.environment}-brain-storm-overall-cost-monitor"
+  name          = "${var.environment}-merit-overall-cost-monitor"
   monitor_type  = "OVERALL"
   monitor_specification = jsonencode({
     Tags = {
@@ -83,7 +83,7 @@ resource "aws_ce_anomaly_monitor" "overall" {
   })
 
   tags = {
-    Name        = "${var.environment}-brain-storm-overall-cost-monitor"
+    Name        = "${var.environment}-merit-overall-cost-monitor"
     Environment = var.environment
   }
 }
@@ -91,7 +91,7 @@ resource "aws_ce_anomaly_monitor" "overall" {
 # ─── Cost Anomaly Alert ────────────────────────────────────────────────────────
 
 resource "aws_ce_anomaly_subscription" "cost_alerts" {
-  name            = "${var.environment}-brain-storm-cost-anomaly-alerts"
+  name            = "${var.environment}-merit-cost-anomaly-alerts"
   threshold_expression = "ANOMALY_TOTAL_IMPACT_ABSOLUTE(expected_value, 100)"
   frequency       = "DAILY"
   monitor_arn_list = [aws_ce_anomaly_monitor.overall.arn]
@@ -100,7 +100,7 @@ resource "aws_ce_anomaly_subscription" "cost_alerts" {
   sns_topic_arn    = aws_sns_topic.cost_alerts.arn
 
   tags = {
-    Name        = "${var.environment}-brain-storm-cost-alerts-subscription"
+    Name        = "${var.environment}-merit-cost-alerts-subscription"
     Environment = var.environment
   }
 }
@@ -108,10 +108,10 @@ resource "aws_ce_anomaly_subscription" "cost_alerts" {
 # ─── SNS Topic for Cost Alerts ─────────────────────────────────────────────────
 
 resource "aws_sns_topic" "cost_alerts" {
-  name = "${var.environment}-brain-storm-cost-alerts"
+  name = "${var.environment}-merit-cost-alerts"
 
   tags = {
-    Name        = "${var.environment}-brain-storm-cost-alerts"
+    Name        = "${var.environment}-merit-cost-alerts"
     Environment = var.environment
   }
 }
@@ -127,7 +127,7 @@ resource "aws_sns_topic_subscription" "cost_alerts_email" {
 # ─── Budget Alerts ────────────────────────────────────────────────────────────
 
 resource "aws_budgets_budget" "monthly_limit" {
-  name              = "${var.environment}-brain-storm-monthly-budget"
+  name              = "${var.environment}-merit-monthly-budget"
   budget_type       = "MONTHLY"
   limit_unit        = "USD"
   limit_value       = var.monthly_budget_limit
@@ -135,7 +135,7 @@ resource "aws_budgets_budget" "monthly_limit" {
   time_period_end   = "2087-12-31_23:59"
 
   tags = {
-    Name        = "${var.environment}-brain-storm-monthly-budget"
+    Name        = "${var.environment}-merit-monthly-budget"
     Environment = var.environment
   }
 }

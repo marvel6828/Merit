@@ -66,7 +66,7 @@ dependencies = [
 name = "badges"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "scholarship_fund",
  "soroban-sdk",
 ]
@@ -132,78 +132,78 @@ dependencies = [
 ]
 
 [[package]]
-name = "brain-storm-analytics"
+name = "merit-analytics"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "proptest",
  "soroban-sdk",
 ]
 
 [[package]]
-name = "brain-storm-certificate"
+name = "merit-certificate"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "proptest",
  "soroban-sdk",
 ]
 
 [[package]]
-name = "brain-storm-escrow"
+name = "merit-escrow"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "soroban-sdk",
 ]
 
 [[package]]
-name = "brain-storm-governance"
+name = "merit-governance"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "soroban-sdk",
 ]
 
 [[package]]
-name = "brain-storm-grants"
+name = "merit-grants"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "soroban-sdk",
 ]
 
 [[package]]
-name = "brain-storm-integration"
+name = "merit-integration"
 version = "0.1.0"
 dependencies = [
- "brain-storm-analytics",
- "brain-storm-grants",
- "brain-storm-shared",
- "brain-storm-token",
+ "merit-analytics",
+ "merit-grants",
+ "merit-shared",
+ "merit-token",
  "soroban-sdk",
 ]
 
 [[package]]
-name = "brain-storm-nft"
+name = "merit-nft"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "soroban-sdk",
 ]
 
 [[package]]
-name = "brain-storm-shared"
+name = "merit-shared"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
 ]
 
 [[package]]
-name = "brain-storm-token"
+name = "merit-token"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "proptest",
  "soroban-sdk",
 ]
@@ -218,7 +218,7 @@ checksum = "5d20789868f4b01b2f2caec9f5c4e0213b41e3e5702a50157d699ae31ced2fcb"
 name = "buyback"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "soroban-sdk",
 ]
 
@@ -298,7 +298,7 @@ dependencies = [
 name = "credential_metadata"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "soroban-sdk",
 ]
 
@@ -477,7 +477,7 @@ dependencies = [
 name = "dispute"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "soroban-sdk",
 ]
 
@@ -879,7 +879,7 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 name = "liquidity_pool"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "proptest",
  "soroban-sdk",
 ]
@@ -894,7 +894,7 @@ checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
 name = "market"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "proptest",
  "soroban-sdk",
 ]
@@ -1189,7 +1189,7 @@ checksum = "dc897dd8d9e8bd1ed8cdad82b5966c3e0ecae09fb1907d58efaa013543185d0a"
 name = "registry"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "proptest",
  "soroban-sdk",
 ]
@@ -1198,7 +1198,7 @@ dependencies = [
 name = "reputation"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "proptest",
  "soroban-sdk",
 ]
@@ -1217,7 +1217,7 @@ dependencies = [
 name = "royalty_distribution"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "proptest",
  "soroban-sdk",
 ]
@@ -1296,7 +1296,7 @@ dependencies = [
 name = "scholarship_fund"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "soroban-sdk",
 ]
 
@@ -1762,7 +1762,7 @@ dependencies = [
 name = "token_restrictions"
 version = "0.1.0"
 dependencies = [
- "brain-storm-shared",
+ "merit-shared",
  "soroban-sdk",
 ]
 

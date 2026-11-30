@@ -79,7 +79,7 @@ send_slack_alert() {
   "attachments": [
     {
       "color": "$color",
-      "title": "Brain-Storm Backup Alert",
+      "title": "Merit Backup Alert",
       "text": "$message",
       "fields": [
         {
@@ -117,7 +117,7 @@ if [ -d "$DB_BACKUP_DIR" ]; then
   else
     MESSAGE="Database backup failed or is too old for $ENVIRONMENT"
     echo "   ❌ $MESSAGE"
-    send_email_alert "Brain-Storm Backup Alert: Database" "$MESSAGE"
+    send_email_alert "Merit Backup Alert: Database" "$MESSAGE"
     send_slack_alert "error" "$MESSAGE"
   fi
 else
@@ -136,7 +136,7 @@ if [ -d "$REDIS_BACKUP_DIR" ]; then
   else
     MESSAGE="Redis backup failed or is too old for $ENVIRONMENT"
     echo "   ❌ $MESSAGE"
-    send_email_alert "Brain-Storm Backup Alert: Redis" "$MESSAGE"
+    send_email_alert "Merit Backup Alert: Redis" "$MESSAGE"
     send_slack_alert "error" "$MESSAGE"
   fi
 else
@@ -148,7 +148,7 @@ fi
 echo ""
 echo "🪣 Checking S3 backups..."
 
-S3_BUCKET="brain-storm-backups-$ENVIRONMENT"
+S3_BUCKET="merit-backups-$ENVIRONMENT"
 LATEST_S3_BACKUP=$(aws s3api list-objects-v2 \
   --bucket "$S3_BUCKET" \
   --prefix "backups/" \
@@ -161,7 +161,7 @@ if echo "$LATEST_S3_BACKUP" | jq -e '.Key' > /dev/null 2>&1; then
 else
   MESSAGE="No S3 backups found for $ENVIRONMENT"
   echo "   ❌ $MESSAGE"
-  send_email_alert "Brain-Storm Backup Alert: S3" "$MESSAGE"
+  send_email_alert "Merit Backup Alert: S3" "$MESSAGE"
   send_slack_alert "error" "$MESSAGE"
 fi
 

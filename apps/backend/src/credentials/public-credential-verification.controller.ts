@@ -3,7 +3,7 @@ import { CACHE_MANAGER } from '@nestjs/cache-manager';
  * Public Credential Verification API (Issue #632)
  *
  * Exposes unauthenticated endpoints for third-party verifiers (employers,
- * institutions) to check the validity of a Brain-Storm credential.
+ * institutions) to check the validity of a Merit credential.
  *
  * Features:
  * - Rate-limited via @nestjs/throttler (inherited from global guard)
@@ -48,7 +48,7 @@ export class PublicCredentialVerificationController {
       example: {
         credentialId: 'uuid',
         txHash: 'abc123',
-        issuer: 'Brain-Storm',
+        issuer: 'Merit',
         courseId: 'uuid',
         issuedAt: '2024-01-01T00:00:00.000Z',
         holderPublicKey: 'G…',
@@ -86,7 +86,7 @@ export class PublicCredentialVerificationController {
     summary: 'Public: embeddable JavaScript widget snippet for credential verification badges',
     description:
       'Returns a self-contained JS snippet. Embed on any page with:\n\n' +
-      '```html\n<div data-brainstorm-credential="CREDENTIAL_ID"></div>\n' +
+      '```html\n<div data-merit-credential="CREDENTIAL_ID"></div>\n' +
       '<script src="https://api.brain-storm.com/v1/public/credentials/CREDENTIAL_ID/widget"></script>\n```',
   })
   @ApiParam({ name: 'id', type: String })
@@ -117,13 +117,13 @@ export class PublicCredentialVerificationController {
     const verifyUrl = `https://brain-storm.app/credentials/${id}/verify`;
 
     const js = `(function(){
-  var el=document.querySelector('[data-brainstorm-credential="${id}"]');
+  var el=document.querySelector('[data-merit-credential="${id}"], [data-brainstorm-credential="${id}"]');
   if(!el)return;
   var badge=document.createElement('a');
   badge.href='${verifyUrl}';
   badge.target='_blank';
   badge.rel='noopener noreferrer';
-  badge.title='Brain-Storm Verified Credential';
+  badge.title='Merit Verified Credential';
   badge.style='display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;background:${badgeColor};color:#fff;font-family:sans-serif;font-size:13px;font-weight:600;text-decoration:none;';
   badge.innerHTML='${badgeLabel}';
   el.appendChild(badge);
@@ -158,7 +158,7 @@ export class PublicCredentialVerificationController {
     }
 
     const color = status === 'valid' ? '#22c55e' : '#ef4444';
-    const label = status === 'valid' ? '✓ Brain-Storm Verified' : '✗ Invalid Credential';
+    const label = status === 'valid' ? '✓ Merit Verified' : '✗ Invalid Credential';
 
     const html = `<!DOCTYPE html>
 <html lang="en">
@@ -215,7 +215,7 @@ export class PublicCredentialVerificationController {
     const result = {
       credentialId: credential.id,
       txHash: credential.txHash ?? null,
-      issuer: 'Brain-Storm',
+      issuer: 'Merit',
       courseId: credential.courseId,
       courseTitle: credential.course?.title ?? null,
       issuedAt: credential.issuedAt,

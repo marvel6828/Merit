@@ -82,7 +82,7 @@ if [ "${NEW_COUNT}" -gt 0 ]; then
   awk -F'\t' '
     { printf "  %s\n", $1; n = split($2, paths, ","); for (i = 1; i <= n; i++) printf "    - %s\n", paths[i] }
   ' "${TMP_DIR}/new" >&2
-  echo "Consolidate these into @brain-storm/utils, or add a justified entry to ${ALLOWLIST}." >&2
+  echo "Consolidate these into @merit/utils, or add a justified entry to ${ALLOWLIST}." >&2
   exit 1
 fi
 

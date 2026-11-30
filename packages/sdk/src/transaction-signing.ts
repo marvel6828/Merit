@@ -1,9 +1,9 @@
 /**
  * transaction-signing.ts — Issue #1018
  *
- * Client-side Stellar / Soroban transaction-signing helpers for Brain-Storm.
+ * Client-side Stellar / Soroban transaction-signing helpers for Merit.
  *
- * These utilities bridge the gap between the `@brain-storm/sdk` REST client
+ * These utilities bridge the gap between the `@merit/sdk` REST client
  * and the Freighter browser-wallet extension.  They intentionally make NO live
  * network calls; all Horizon / Soroban RPC interaction is delegated to the
  * injected adapter so that unit tests can swap in a mock.

@@ -25,7 +25,7 @@ MODE="${1:-}"
 mkdir -p "${COVERAGE_DIR}"
 
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "  Brain-Storm contract coverage (cargo-llvm-cov)"
+echo "  Merit contract coverage (cargo-llvm-cov)"
 echo "  Threshold: ${THRESHOLD}% line coverage"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
@@ -85,7 +85,7 @@ CRATES=(
 for CRATE in "${CRATES[@]}"; do
   # cargo-llvm-cov per-package summary (text)
   LINES=$(cargo llvm-cov \
-    --package "brain-storm-${CRATE//_/-}" \
+    --package "merit-${CRATE//_/-}" \
     --summary-only 2>/dev/null \
     | grep -E 'Lines' | awk '{print $NF}' | tr -d '%' || echo "N/A")
 

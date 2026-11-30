@@ -2,7 +2,7 @@
  * Unit tests for UsersService — migrated to shared fixtures (#1193).
  *
  * Previously used inline `{ id: '1', email: 'test@example.com' } as User`
- * constructs.  Now all test data comes from @brain-storm/types/test-utils
+ * constructs.  Now all test data comes from @merit/types/test-utils
  * UserFactory so shape changes in User propagate automatically to tests.
  *
  * Migration note: The shared TestUser type uses `firstName`/`lastName`
@@ -12,7 +12,7 @@
  *
  * Closes #1193.
  */
-import { UserFactory } from '@brain-storm/types/test-utils';
+import { UserFactory } from '@merit/types/test-utils';
 
 import { UsersRepository } from '../repositories/users-repository.interface';
 

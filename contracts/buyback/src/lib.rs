@@ -4,7 +4,7 @@ use soroban_sdk::{contract, contractimpl, symbol_short, Address, BytesN, Env, Sy
 mod types;
 pub use types::*;
 
-use brain_storm_shared::{access, oracle, reentrancy, validation};
+use merit_shared::{access, oracle, reentrancy, validation};
 
 // =============================================================================
 // Contract
@@ -329,7 +329,7 @@ impl BuybackContract {
         if bst_price == 0 {
             return 0;
         }
-        brain_storm_shared::math::checked_mul_div_i128(xlm_amount, 1_000_000, bst_price)
+        merit_shared::math::checked_mul_div_i128(xlm_amount, 1_000_000, bst_price)
     }
 
     fn get_bst_price(env: &Env) -> i128 {

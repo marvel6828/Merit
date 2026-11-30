@@ -1,6 +1,6 @@
 # Forum/Discussion Thread UI Implementation
 
-This document describes the learner-facing forum UI implementation for Brain-Storm, enabling course discussions with moderation and notification integration.
+This document describes the learner-facing forum UI implementation for Merit, enabling course discussions with moderation and notification integration.
 
 ## Overview
 

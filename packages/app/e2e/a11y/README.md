@@ -1,6 +1,6 @@
 # Accessibility (a11y) Testing
 
-This directory contains automated accessibility tests for the Brain-Storm platform using axe-core and Playwright.
+This directory contains automated accessibility tests for the Merit platform using axe-core and Playwright.
 
 ## Overview
 
@@ -388,5 +388,5 @@ Document WHY in a comment and create a ticket to fix it.
 ---
 
 **Last Updated**: 2026-06-29  
-**Maintainer**: Brain-Storm Accessibility Team  
+**Maintainer**: Merit Accessibility Team
 **WCAG Target**: 2.1 AA Compliance

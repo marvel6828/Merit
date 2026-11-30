@@ -55,7 +55,7 @@ KYC verification
   └─ Raw document files stored in S3 with SSE-S3 (AES-256) and pre-signed URLs
 
 Payment
-  ├─ Card details never touch Brain-Storm servers (Stripe.js / Elements)
+  ├─ Card details never touch Merit servers (Stripe.js / Elements)
   ├─ Stripe customer ID and payment intent ID stored in payments / subscriptions tables
   └─ Payment method details held exclusively by Stripe
 
@@ -84,8 +84,8 @@ Email delivery
 
 | Bucket                      | Contents               | Encryption                                            |
 | --------------------------- | ---------------------- | ----------------------------------------------------- |
-| `brain-storm-kyc-documents` | KYC identity documents | SSE-S3 (AES-256) – must be enforced via bucket policy |
-| `brain-storm-cdn-assets`    | Course media, avatars  | SSE-S3 (AES-256)                                      |
+| `merit-kyc-documents` | KYC identity documents | SSE-S3 (AES-256) – must be enforced via bucket policy |
+| `merit-cdn-assets`    | Course media, avatars  | SSE-S3 (AES-256)                                      |
 
 Enforce with bucket policy denying `s3:PutObject` if `x-amz-server-side-encryption` header is absent.
 
@@ -154,7 +154,7 @@ Enforce with bucket policy denying `s3:PutObject` if `x-amz-server-side-encrypti
 
 | Processor                     | Data Shared                              | DPA in Place            | Notes                                       |
 | ----------------------------- | ---------------------------------------- | ----------------------- | ------------------------------------------- |
-| Stripe                        | Payment method info, customer email      | Yes (Stripe DPA)        | Card data never touches Brain-Storm servers |
+| Stripe                        | Payment method info, customer email      | Yes (Stripe DPA)        | Card data never touches Merit servers |
 | KYC provider (Synaps/Persona) | Government ID, selfie, name              | Required                | Confirm DPA before go-live                  |
 | SendGrid / SMTP               | Recipient email, email body              | Required                | Confirm DPA                                 |
 | Sentry                        | Error traces (must be sanitized, see §4) | Yes (Sentry DPA)        | Ensure PII scrubbing configured             |

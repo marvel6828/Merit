@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document summarizes the implementation of four interconnected features for the Brain-Storm backend platform.
+This document summarizes the implementation of four interconnected features for the Merit backend platform.
 
 ## Issues Implemented
 

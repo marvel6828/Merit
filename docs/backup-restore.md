@@ -2,7 +2,7 @@
 
 ## Overview
 
-All backups are stored in an S3 bucket (`{env}-brain-storm-backup-{account_id}`) with:
+All backups are stored in an S3 bucket (`{env}-merit-backup-{account_id}`) with:
 
 - Server-side encryption using AWS KMS.
 - Additional AES-256-CBC application-layer encryption via `BACKUP_ENCRYPTION_KEY`.
@@ -29,7 +29,7 @@ All backups are stored in an S3 bucket (`{env}-brain-storm-backup-{account_id}`)
 Scheduled daily at **01:00 UTC** via cron on the bastion host:
 
 ```bash
-0 1 * * * /opt/brain-storm/scripts/backup/database-backup.sh >> /var/log/brain-storm-backup.log 2>&1
+0 1 * * * /opt/merit/scripts/backup/database-backup.sh >> /var/log/merit-backup.log 2>&1
 ```
 
 The script:
@@ -44,7 +44,7 @@ The script:
 Scheduled every **6 hours** via cron:
 
 ```bash
-0 */6 * * * /opt/brain-storm/scripts/backup/redis-backup.sh >> /var/log/brain-storm-redis-backup.log 2>&1
+0 */6 * * * /opt/merit/scripts/backup/redis-backup.sh >> /var/log/merit-redis-backup.log 2>&1
 ```
 
 ## Backup verification
@@ -52,7 +52,7 @@ Scheduled every **6 hours** via cron:
 Verification runs **daily at 03:00 UTC**:
 
 ```bash
-0 3 * * * /opt/brain-storm/scripts/backup/verify-backup.sh >> /var/log/brain-storm-verify.log 2>&1
+0 3 * * * /opt/merit/scripts/backup/verify-backup.sh >> /var/log/merit-verify.log 2>&1
 ```
 
 `verify-backup.sh`:
@@ -62,7 +62,7 @@ Verification runs **daily at 03:00 UTC**:
 3. Restores to an isolated `VERIFY_DB_HOST` instance.
 4. Runs row-count checks on core tables (`users`, `courses`, `audit_logs`, `secret_rotations`).
 5. Verifies the schema has at least 10 tables.
-6. Publishes a `SUCCESS` or `FAILURE` event to CloudWatch Logs (`/brain-storm/{env}/backup-verification`).
+6. Publishes a `SUCCESS` or `FAILURE` event to CloudWatch Logs (`/merit/{env}/backup-verification`).
 7. Exits non-zero on failure — the cron health monitor will alert on-call.
 
 ## Backup encryption
@@ -79,7 +79,7 @@ BACKUP_ENCRYPTION_KEY=<key> ./scripts/backup/encrypt-backup.sh \
   --decrypt --in backup.sql.gz.enc --out backup.sql.gz
 ```
 
-The key is stored in AWS Secrets Manager at `/{env}/brain-storm/backup-encryption-key` and injected into the cron environment by the startup script.
+The key is stored in AWS Secrets Manager at `/{env}/merit/backup-encryption-key` and injected into the cron environment by the startup script.
 
 ## Retention policy
 
@@ -93,7 +93,7 @@ The key is stored in AWS Secrets Manager at `/{env}/brain-storm/backup-encryptio
 The `retention-cleanup.sh` script enforces this policy and runs weekly:
 
 ```bash
-0 4 * * 0 /opt/brain-storm/scripts/backup/retention-cleanup.sh >> /var/log/brain-storm-cleanup.log 2>&1
+0 4 * * 0 /opt/merit/scripts/backup/retention-cleanup.sh >> /var/log/merit-cleanup.log 2>&1
 ```
 
 Run in dry-run mode to preview what would be deleted:

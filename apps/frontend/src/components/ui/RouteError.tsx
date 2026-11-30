@@ -44,7 +44,7 @@ export function RouteError({ error, reset, boundary, root = false }: RouteErrorP
   }, []);
 
   const reportIssue = useCallback(() => {
-    const subject = encodeURIComponent(`Error Report from Brain Storm App (${boundary})`);
+    const subject = encodeURIComponent(`Error Report from Merit App (${boundary})`);
     const body = encodeURIComponent(
       `Error: ${error?.message || 'Unknown error'}\n\nStack:\n${error?.stack || 'N/A'}\n\nURL: ${typeof window !== 'undefined' ? window.location.href : 'N/A'}`
     );

@@ -14,7 +14,7 @@ import { WalletProvider } from '@/lib/wallet';
 import '../globals.css';
 
 export const metadata: Metadata = {
-  title: 'Brain-Storm - Blockchain Education on Stellar',
+  title: 'Merit - Blockchain Education on Stellar',
   description:
     'Learn blockchain development with verifiable on-chain credentials powered by the Stellar network.',
 };

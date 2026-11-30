@@ -29,7 +29,7 @@ Soroban contracts on Stellar can be upgraded in-place via `env.deployer().update
 ```bash
 # 1. Upload new WASM and capture the hash
 NEW_HASH=$(soroban contract upload \
-  --wasm target/wasm32-unknown-unknown/release/brain_storm_shared.wasm \
+  --wasm target/wasm32-unknown-unknown/release/merit_shared.wasm \
   --source admin_key \
   --network testnet)
 

@@ -2,8 +2,8 @@ import { PactV3 } from '@pact-foundation/pact';
 import axios from 'axios';
 
 const pact = new PactV3({
-  consumer: 'BrainStorm-Frontend',
-  provider: 'BrainStorm-Backend',
+  consumer: 'Merit-Frontend',
+  provider: 'Merit-Backend',
   dir: './pacts',
 });
 

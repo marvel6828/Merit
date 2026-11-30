@@ -1,7 +1,7 @@
 [workspace]
 # Resolver 2 keeps dev-dependency features out of non-test builds. Without it a
 # workspace-wide `cargo build --target wasm32-unknown-unknown` unifies
-# `brain-storm-integration`'s dev-dependency on `brain-storm-shared` (default
+# `merit-integration`'s dev-dependency on `merit-shared` (default
 # features, i.e. `contract`) into every other contract's copy, re-exporting
 # `SharedContract`'s entry points from each contract's wasm.
 resolver = "2"

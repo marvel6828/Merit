@@ -72,9 +72,9 @@ jobs:
         env:
           DATABASE_HOST: localhost
           DATABASE_PORT: 5432
-          DATABASE_USER: brain-storm
-          DATABASE_PASSWORD: brain-storm
-          DATABASE_NAME: brain-storm
+          DATABASE_USER: merit
+          DATABASE_PASSWORD: merit
+          DATABASE_NAME: merit
         continue-on-error: true
 
   backend-integration-test:
@@ -282,7 +282,7 @@ jobs:
         image: postgres:15
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: brainstorm_test
+          POSTGRES_DB: merit_test
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -471,15 +471,15 @@ jobs:
         run: npm install
 
       - name: Build backend Docker image
-        run: docker build -t brain-storm-backend:${{ github.sha }} -f apps/backend/Dockerfile .
+        run: docker build -t merit-backend:${{ github.sha }} -f apps/backend/Dockerfile .
 
       - name: Build frontend Docker image
-        run: docker build -t brain-storm-frontend:${{ github.sha }} -f apps/frontend/Dockerfile .
+        run: docker build -t merit-frontend:${{ github.sha }} -f apps/frontend/Dockerfile .
 
       - name: Run Trivy vulnerability scanner on backend image
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: brain-storm-backend:${{ github.sha }}
+          image-ref: merit-backend:${{ github.sha }}
           format: 'sarif'
           output: 'trivy-backend-results.sarif'
           severity: 'CRITICAL,HIGH'
@@ -487,7 +487,7 @@ jobs:
       - name: Run Trivy vulnerability scanner on frontend image
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: brain-storm-frontend:${{ github.sha }}
+          image-ref: merit-frontend:${{ github.sha }}
           format: 'sarif'
           output: 'trivy-frontend-results.sarif'
           severity: 'CRITICAL,HIGH'
@@ -510,7 +510,7 @@ jobs:
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
             aquasec/trivy image --format template --template '@/contrib/html.tpl' \
-            -o trivy-report.html brain-storm-backend:${{ github.sha }}
+            -o trivy-report.html merit-backend:${{ github.sha }}
 
       - name: Upload Trivy HTML report
         uses: actions/upload-artifact@v4
@@ -524,7 +524,7 @@ jobs:
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
             aquasec/trivy image --severity CRITICAL --exit-code 1 \
-            brain-storm-backend:${{ github.sha }}
+            merit-backend:${{ github.sha }}
 
   security-scan:
     name: Security - OWASP ZAP Scan
@@ -536,7 +536,7 @@ jobs:
         image: postgres:15
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: brainstorm_test
+          POSTGRES_DB: merit_test
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -572,7 +572,7 @@ jobs:
         run: npm run start:prod --workspace=apps/backend &
         env:
           NODE_ENV: production
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/brainstorm_test
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/merit_test
           REDIS_URL: redis://localhost:6379
         timeout-minutes: 2
 

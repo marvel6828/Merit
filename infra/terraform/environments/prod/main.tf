@@ -22,7 +22,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "Brain-Storm"
+      Project     = "Merit"
       ManagedBy   = "terraform"
       Environment = "prod"
     }

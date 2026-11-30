@@ -12,7 +12,7 @@ set -euo pipefail
 
 ENVIRONMENT="${ENVIRONMENT:-unknown}"
 MANIFEST_KEY="database/${ENVIRONMENT}/manifest.json"
-RESULT_LOG_GROUP="/brain-storm/${ENVIRONMENT}/backup-verification"
+RESULT_LOG_GROUP="/merit/${ENVIRONMENT}/backup-verification"
 
 log() { echo "[$(date -u)] $*"; }
 

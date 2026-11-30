@@ -13,7 +13,7 @@ import { Resource } from '@opentelemetry/resources';
  *
  * Environment variables:
  *   OTEL_EXPORTER_OTLP_ENDPOINT  - Collector endpoint (default: http://localhost:4318)
- *   OTEL_SERVICE_NAME            - Service name reported in traces (default: brain-storm-api)
+ *   OTEL_SERVICE_NAME            - Service name reported in traces (default: merit-api)
  *   OTEL_TRACES_SAMPLER_ARG      - Sampling ratio 0-1 (default: 1.0 in dev, 0.1 in prod)
  */
 import { NodeSDK } from '@opentelemetry/sdk-node';

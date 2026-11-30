@@ -1,12 +1,12 @@
 // Swap Module (Issue #1002)
 // Handles constant-product AMM swaps and swap history tracking
 
-use brain_storm_shared::math::{
+use merit_shared::math::{
     checked_add_i128, checked_add_u32, checked_div_i128, checked_mul_div_i128, checked_mul_i128,
     checked_sub_i128, checked_sub_u32,
 };
-use brain_storm_shared::reentrancy::{with_guard, ReentrancyGuardKey};
-use brain_storm_shared::ttl::{bump_persistent, TtlConfig};
+use merit_shared::reentrancy::{with_guard, ReentrancyGuardKey};
+use merit_shared::ttl::{bump_persistent, TtlConfig};
 use soroban_sdk::{symbol_short, Address, Env, Symbol, Vec};
 
 use crate::types::{DataKey, PoolConfig, SwapRecord};

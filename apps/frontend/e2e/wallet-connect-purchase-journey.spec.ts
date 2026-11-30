@@ -447,7 +447,7 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
 
     // BST balance section
     await expect(
-      page.getByText(/bst|token balance|brain-storm token/i),
+      page.getByText(/bst|token balance|merit token/i),
     ).toBeVisible({ timeout: 10_000 });
   });
 

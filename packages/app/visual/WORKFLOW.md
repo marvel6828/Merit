@@ -1,6 +1,6 @@
 # Visual Regression Testing Workflow
 
-This document outlines the complete workflow for visual regression testing in the Brain-Storm platform.
+This document outlines the complete workflow for visual regression testing in the Merit platform.
 
 ## Table of Contents
 
@@ -449,4 +449,4 @@ We're always improving our visual testing:
 **Document Version**: 1.0  
 **Last Updated**: 2026-06-29  
 **Next Review**: 2026-09-29  
-**Maintainer**: Brain-Storm QA Team
+**Maintainer**: Merit QA Team

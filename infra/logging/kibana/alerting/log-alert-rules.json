@@ -5,7 +5,7 @@
       "rule_type_id": ".es-query",
       "schedule": { "interval": "5m" },
       "params": {
-        "index": ["brain-storm-errors-*"],
+        "index": ["merit-errors-*"],
         "timeField": "@timestamp",
         "timeWindowSize": 5,
         "timeWindowUnit": "m",
@@ -30,7 +30,7 @@
       "rule_type_id": ".es-query",
       "schedule": { "interval": "5m" },
       "params": {
-        "index": ["brain-storm-logs-*"],
+        "index": ["merit-logs-*"],
         "timeField": "@timestamp",
         "timeWindowSize": 5,
         "timeWindowUnit": "m",
@@ -55,7 +55,7 @@
       "rule_type_id": ".es-query",
       "schedule": { "interval": "1m" },
       "params": {
-        "index": ["brain-storm-logs-*"],
+        "index": ["merit-logs-*"],
         "timeField": "@timestamp",
         "timeWindowSize": 1,
         "timeWindowUnit": "m",
@@ -70,7 +70,7 @@
           "group": "query matched",
           "id": "slack-connector",
           "params": {
-            "message": "CRITICAL: Fatal error detected in brain-storm application logs"
+            "message": "CRITICAL: Fatal error detected in merit application logs"
           }
         }
       ]

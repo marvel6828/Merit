@@ -2,7 +2,7 @@
 
 ## Overview
 
-Visual regression testing detects unintended UI changes by comparing screenshots against baseline images. Brain-Storm uses Playwright for visual testing.
+Visual regression testing detects unintended UI changes by comparing screenshots against baseline images. Merit uses Playwright for visual testing.
 
 ## Setup
 

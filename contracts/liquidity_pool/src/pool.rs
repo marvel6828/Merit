@@ -1,11 +1,11 @@
 // Liquidity Pool Module (Issue #1002)
 // Handles pool initialization, liquidity provision, and reserve management
 
-use brain_storm_shared::math::{
+use merit_shared::math::{
     checked_add_i128, checked_mul_div_i128, checked_mul_i128, checked_sub_i128,
 };
-use brain_storm_shared::reentrancy::ReentrancyGuard;
-use brain_storm_shared::ttl;
+use merit_shared::reentrancy::ReentrancyGuard;
+use merit_shared::ttl;
 use soroban_sdk::{Address, Env};
 
 use crate::types::{DataKey, MiningConfig, PoolConfig, PoolStats};

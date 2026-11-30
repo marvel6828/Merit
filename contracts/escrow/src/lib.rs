@@ -1,7 +1,7 @@
 #![no_std]
 use soroban_sdk::{contract, contractimpl, contracttype, symbol_short, Address, Env, Symbol};
 
-use brain_storm_shared::{emit_event, SharedError};
+use merit_shared::{emit_event, SharedError};
 
 // Contract-specific error types
 #[contracttype]

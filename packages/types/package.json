@@ -1,7 +1,7 @@
 {
-  "name": "@brain-storm/types",
+  "name": "@merit/types",
   "version": "1.0.0",
-  "description": "Shared TypeScript types for Brain-Storm",
+  "description": "Shared TypeScript types for Merit",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -27,7 +27,7 @@
     "types",
     "typescript"
   ],
-  "author": "Brain-Storm",
+  "author": "Merit",
   "license": "MIT",
   "dependencies": {
     "zod": "^3.23.8"

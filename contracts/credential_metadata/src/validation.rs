@@ -3,8 +3,8 @@
 
 use soroban_sdk::{Env, String};
 
-use brain_storm_shared::ttl as shared_ttl;
-use brain_storm_shared::validation as shared;
+use merit_shared::ttl as shared_ttl;
+use merit_shared::validation as shared;
 
 use crate::DataKey;
 
@@ -56,7 +56,7 @@ pub fn is_renewable(env: &Env, credential_id: u64, grace_period: u64) -> bool {
 /// * `completion_date` / `expiry_timestamp` — a credential must not expire
 ///   before it was completed.
 ///
-/// The rules come from `brain_storm_shared::validation`, so the report and the
+/// The rules come from `merit_shared::validation`, so the report and the
 /// rejection messages can never diverge.
 pub fn is_metadata_valid(env: &Env, credential_id: u64) -> bool {
     match get_metadata_checked(env, credential_id) {

@@ -1,7 +1,7 @@
 'use client';
 
 import { z } from 'zod';
-import type { GrantApplicationValues } from '@brain-storm/types';
+import type { GrantApplicationValues } from '@merit/types';
 import {
   TextField,
   TextareaField,

@@ -1,4 +1,4 @@
-# Brain-Storm Clippy configuration
+# Merit Clippy configuration
 # Run: cargo clippy --workspace --all-targets -- -D warnings
 #
 # Pedantic lint selection (#1199):

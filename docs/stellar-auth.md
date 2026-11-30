@@ -1,6 +1,6 @@
 # SEP-0010 Stellar Web Authentication
 
-Brain-Storm implements [SEP-0010](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md) — the Stellar Web Authentication standard — allowing any Stellar wallet to authenticate without a password.
+Merit implements [SEP-0010](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md) — the Stellar Web Authentication standard — allowing any Stellar wallet to authenticate without a password.
 
 ---
 
@@ -103,7 +103,7 @@ const { access_token } = await fetch('/auth/stellar', {
 
 ## Account Provisioning
 
-If the Stellar public key is not linked to any existing Brain-Storm account, a new account is automatically created and the public key is stored as its `stellarPublicKey`. The user can later link an email/password via the profile settings.
+If the Stellar public key is not linked to any existing Merit account, a new account is automatically created and the public key is stored as its `stellarPublicKey`. The user can later link an email/password via the profile settings.
 
 ---
 

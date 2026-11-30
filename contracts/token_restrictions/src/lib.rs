@@ -3,7 +3,7 @@ use soroban_sdk::{
     contract, contractimpl, contracttype, symbol_short, Address, Env, Symbol,
 };
 
-use brain_storm_shared::{access, events, validation};
+use merit_shared::{access, events, validation};
 
 #[contracttype]
 pub enum DataKey {

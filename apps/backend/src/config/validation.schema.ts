@@ -69,7 +69,7 @@ export const validationSchema = Joi.object({
   EMAIL_USER: Joi.string().required(),
   // No literal default: mail credentials must come from the environment only.
   EMAIL_PASS: Joi.string().required(),
-  EMAIL_FROM: Joi.string().default('"Brain Storm" <no-reply@brainstorm.app>'),
+  EMAIL_FROM: Joi.string().default('"Merit" <no-reply@brainstorm.app>'),
   EMAIL_ENABLED: Joi.boolean().default(false),
 
   // ── Frontend ───────────────────────────────────────────────────────────────
@@ -122,7 +122,7 @@ export const validationSchema = Joi.object({
   GIT_COMMIT_SHA: Joi.string().allow('').optional(),
 
   // ── OpenTelemetry ──────────────────────────────────────────────────────────
-  OTEL_SERVICE_NAME: Joi.string().default('brain-storm-api'),
+  OTEL_SERVICE_NAME: Joi.string().default('merit-api'),
   OTEL_EXPORTER_OTLP_ENDPOINT: Joi.string().uri().default('http://localhost:4318'),
   OTEL_TRACES_SAMPLER_ARG: Joi.string().default('0.1'),
 

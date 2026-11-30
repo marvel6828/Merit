@@ -63,7 +63,7 @@ jobs:
 
     environment:
       name: canary-production
-      url: https://api.brain-storm.example.com
+      url: https://api.merit.example.com
 
     steps:
       - name: Approval gate
@@ -87,7 +87,7 @@ jobs:
 
     environment:
       name: ${{ github.event.inputs.environment }}
-      url: https://api.brain-storm.example.com
+      url: https://api.merit.example.com
 
     steps:
       - name: Checkout
@@ -113,7 +113,7 @@ jobs:
 
           # Register new task definition for canary
           TASK_DEF=$(aws ecs describe-task-definition \
-            --task-definition brain-storm-backend \
+            --task-definition merit-backend \
             --region ${{ secrets.AWS_REGION }} \
             --query 'taskDefinition' \
             --output json)
@@ -146,7 +146,7 @@ jobs:
           # Deploy canary service
           aws ecs update-service \
             --cluster "${{ github.event.inputs.environment }}-cluster" \
-            --service brain-storm-backend-canary \
+            --service merit-backend-canary \
             --task-definition "$CANARY_TASK_ARN" \
             --force-new-deployment \
             --region ${{ secrets.AWS_REGION }} || true
@@ -156,7 +156,7 @@ jobs:
           echo "⏳ Waiting for canary deployment to stabilize..."
           aws ecs wait services-stable \
             --cluster "${{ github.event.inputs.environment }}-cluster" \
-            --services brain-storm-backend-canary \
+            --services merit-backend-canary \
             --region ${{ secrets.AWS_REGION }} || true
           echo "✅ Canary is stable"
 
@@ -168,7 +168,7 @@ jobs:
     steps:
       - name: Health check canary endpoint
         run: |
-          CANARY_URL="https://canary-api.brain-storm.example.com/health"
+          CANARY_URL="https://canary-api.merit.example.com/health"
           echo "🔍 Checking canary health at $CANARY_URL"
 
           for i in {1..20}; do
@@ -188,7 +188,7 @@ jobs:
           echo "📊 Waiting 2 minutes to collect canary metrics..."
           sleep 120
 
-          CANARY_URL="https://canary-api.brain-storm.example.com"
+          CANARY_URL="https://canary-api.merit.example.com"
 
           ERROR_COUNT=$(curl -sf "$CANARY_URL/metrics" | \
             grep 'http_requests_total{.*status="5' | \
@@ -248,7 +248,7 @@ jobs:
           # Update stable service with canary task def
           aws ecs update-service \
             --cluster "${{ github.event.inputs.environment }}-cluster" \
-            --service brain-storm-backend \
+            --service merit-backend \
             --task-definition "${{ needs.deploy-canary.outputs.canary-task-arn }}" \
             --force-new-deployment \
             --region ${{ secrets.AWS_REGION }} || true
@@ -259,7 +259,7 @@ jobs:
         run: |
           aws ecs update-service \
             --cluster "${{ github.event.inputs.environment }}-cluster" \
-            --service brain-storm-backend-canary \
+            --service merit-backend-canary \
             --desired-count 0 \
             --region ${{ secrets.AWS_REGION }} || true
 
@@ -320,7 +320,7 @@ jobs:
 
           aws ecs update-service \
             --cluster "${{ github.event.inputs.environment }}-cluster" \
-            --service brain-storm-backend-canary \
+            --service merit-backend-canary \
             --desired-count 0 \
             --region ${{ secrets.AWS_REGION }} || true
 

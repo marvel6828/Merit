@@ -17,7 +17,7 @@ test.describe('RTL Visual Regression - Arabic (ar)', () => {
   test('should render home page correctly in RTL', async ({ page }) => {
     await page.goto('/ar');
     await page.waitForLoadState('networkidle');
-    await expect(page).toHaveTitle(/Brain-Storm/);
+    await expect(page).toHaveTitle(/Merit/);
 
     // Check that dir attribute is set to rtl
     const htmlElement = page.locator('html');

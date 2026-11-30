@@ -73,7 +73,7 @@ export class StorageService {
     private config: ConfigService
   ) {
     this.region = config.get('AWS_REGION', 'us-east-1');
-    this.bucket = config.get('S3_BUCKET', 'brainstorm-media');
+    this.bucket = config.get('S3_BUCKET', 'merit-media');
     this.signedUrlTtlSec = config.get<number>('S3_SIGNED_URL_TTL_SEC', 3600);
 
     this.s3 = new S3Client({

@@ -1,8 +1,8 @@
 use soroban_sdk::{Address, Env, Vec};
 
-use brain_storm_shared::access;
-use brain_storm_shared::events::emit_contract_event;
-use brain_storm_shared::validation;
+use merit_shared::access;
+use merit_shared::events::emit_contract_event;
+use merit_shared::validation;
 
 use crate::fees;
 use crate::storage::{self, DataKey};

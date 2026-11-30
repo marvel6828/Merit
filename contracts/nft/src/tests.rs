@@ -490,7 +490,7 @@ mod tests {
     }
 
     // ── Metadata validation (Issue #1170) ─────────────────────────────────────
-    // The rules live in `brain_storm_shared::validation` and are shared with
+    // The rules live in `merit_shared::validation` and are shared with
     // `contracts/credential_metadata`.
 
     fn mint_with_course_name(env: &Env, client: &NftContractClient, admin: &Address, name: &str) {

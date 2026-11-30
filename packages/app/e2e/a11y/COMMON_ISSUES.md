@@ -835,4 +835,4 @@ export function AccessibleForm() {
 ---
 
 **Last Updated**: 2026-06-29  
-**Maintainer**: Brain-Storm Accessibility Team
+**Maintainer**: Merit Accessibility Team

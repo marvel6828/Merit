@@ -1,5 +1,5 @@
 /**
- * Brain-Storm Mobile SDK
+ * Merit Mobile SDK
  * Secure authentication, offline support, and caching for React Native
  */
 

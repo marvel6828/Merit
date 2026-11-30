@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the comprehensive cost optimization implementation for the Brain-Storm infrastructure on AWS, addressing issue #515. The implementation includes cost analysis, reserved instance tracking, auto-scaling policies, resource optimization, and cost monitoring capabilities.
+This document describes the comprehensive cost optimization implementation for the Merit infrastructure on AWS, addressing issue #515. The implementation includes cost analysis, reserved instance tracking, auto-scaling policies, resource optimization, and cost monitoring capabilities.
 
 ## Implementation Summary
 
@@ -399,9 +399,9 @@ cp infra/monitoring/prometheus/cost-optimization-rules.yml /etc/prometheus/rules
 
 ### Cost Metrics
 
-- `brain_storm:estimated:hourly_compute_cost` - Hourly cost in USD
-- `brain_storm:estimated:monthly_compute_cost` - Monthly projection in USD
-- `brain_storm:resource:underutilized_pods` - Count of under-utilized containers
+- `merit:estimated:hourly_compute_cost` - Hourly cost in USD
+- `merit:estimated:monthly_compute_cost` - Monthly projection in USD
+- `merit:resource:underutilized_pods` - Count of under-utilized containers
 
 ### Dashboards
 

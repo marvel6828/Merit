@@ -1,6 +1,6 @@
 # Accessibility (a11y) Guidelines
 
-Brain-Storm targets **WCAG 2.1 Level AA** compliance. This document covers testing procedures, keyboard navigation requirements, screen reader support, ARIA usage patterns drawn from the existing codebase, and the PR checklist every contributor must complete.
+Merit targets **WCAG 2.1 Level AA** compliance. This document covers testing procedures, keyboard navigation requirements, screen reader support, ARIA usage patterns drawn from the existing codebase, and the PR checklist every contributor must complete.
 
 ---
 
@@ -16,7 +16,7 @@ Brain-Storm targets **WCAG 2.1 Level AA** compliance. This document covers testi
 
 ## Accessibility Testing with axe-core
 
-Brain-Storm runs axe-core at three layers: unit tests (`vitest-axe`), end-to-end tests (`@axe-core/playwright`), and a Lighthouse CI accessibility gate. `@axe-core/react` is also installed as a dev dependency for the in-browser overlay.
+Merit runs axe-core at three layers: unit tests (`vitest-axe`), end-to-end tests (`@axe-core/playwright`), and a Lighthouse CI accessibility gate. `@axe-core/react` is also installed as a dev dependency for the in-browser overlay.
 
 ### Unit Tests (vitest + @testing-library/react)
 
@@ -195,7 +195,7 @@ Use `role="alert"` (assertive) for errors and `role="status"` (polite) for non-c
 
 ## ARIA Usage Patterns
 
-The following patterns are established in the Brain-Storm codebase. Follow them consistently.
+The following patterns are established in the Merit codebase. Follow them consistently.
 
 ### `aria-current="page"` — Active Navigation Link
 

@@ -4,7 +4,7 @@ resource "aws_vpc" "main" {
   enable_dns_support   = true
 
   tags = {
-    Name        = "${var.environment}-brain-storm-vpc"
+    Name        = "${var.environment}-merit-vpc"
     Environment = var.environment
   }
 }
@@ -13,7 +13,7 @@ resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
 
   tags = {
-    Name        = "${var.environment}-brain-storm-igw"
+    Name        = "${var.environment}-merit-igw"
     Environment = var.environment
   }
 }
@@ -26,7 +26,7 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name        = "${var.environment}-brain-storm-public-${count.index + 1}"
+    Name        = "${var.environment}-merit-public-${count.index + 1}"
     Environment = var.environment
   }
 }
@@ -38,7 +38,7 @@ resource "aws_subnet" "private" {
   availability_zone = data.aws_availability_zones.available.names[count.index]
 
   tags = {
-    Name        = "${var.environment}-brain-storm-private-${count.index + 1}"
+    Name        = "${var.environment}-merit-private-${count.index + 1}"
     Environment = var.environment
   }
 }
@@ -48,7 +48,7 @@ resource "aws_eip" "nat" {
   domain = "vpc"
 
   tags = {
-    Name        = "${var.environment}-brain-storm-nat-eip-${count.index + 1}"
+    Name        = "${var.environment}-merit-nat-eip-${count.index + 1}"
     Environment = var.environment
   }
 }
@@ -59,7 +59,7 @@ resource "aws_nat_gateway" "main" {
   subnet_id     = aws_subnet.public[count.index].id
 
   tags = {
-    Name        = "${var.environment}-brain-storm-nat-${count.index + 1}"
+    Name        = "${var.environment}-merit-nat-${count.index + 1}"
     Environment = var.environment
   }
 }
@@ -73,7 +73,7 @@ resource "aws_route_table" "public" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-public-rt"
+    Name        = "${var.environment}-merit-public-rt"
     Environment = var.environment
   }
 }
@@ -88,7 +88,7 @@ resource "aws_route_table" "private" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-private-rt-${count.index + 1}"
+    Name        = "${var.environment}-merit-private-rt-${count.index + 1}"
     Environment = var.environment
   }
 }
@@ -118,25 +118,25 @@ resource "aws_flow_log" "main" {
   vpc_id               = aws_vpc.main.id
 
   tags = {
-    Name        = "${var.environment}-brain-storm-flow-log"
+    Name        = "${var.environment}-merit-flow-log"
     Environment = var.environment
   }
 }
 
 resource "aws_cloudwatch_log_group" "flow_log" {
   count             = var.enable_flow_logs ? 1 : 0
-  name              = "/vpc/${var.environment}-brain-storm/flow-logs"
+  name              = "/vpc/${var.environment}-merit/flow-logs"
   retention_in_days = 30
 
   tags = {
-    Name        = "${var.environment}-brain-storm-flow-logs"
+    Name        = "${var.environment}-merit-flow-logs"
     Environment = var.environment
   }
 }
 
 resource "aws_iam_role" "flow_log" {
   count = var.enable_flow_logs ? 1 : 0
-  name  = "${var.environment}-brain-storm-flow-log-role"
+  name  = "${var.environment}-merit-flow-log-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -150,14 +150,14 @@ resource "aws_iam_role" "flow_log" {
   })
 
   tags = {
-    Name        = "${var.environment}-brain-storm-flow-log-role"
+    Name        = "${var.environment}-merit-flow-log-role"
     Environment = var.environment
   }
 }
 
 resource "aws_iam_role_policy" "flow_log" {
   count = var.enable_flow_logs ? 1 : 0
-  name  = "${var.environment}-brain-storm-flow-log-policy"
+  name  = "${var.environment}-merit-flow-log-policy"
   role  = aws_iam_role.flow_log[0].id
 
   policy = jsonencode({

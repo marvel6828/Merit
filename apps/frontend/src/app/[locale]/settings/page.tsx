@@ -4,7 +4,7 @@ import { NotificationPreferences } from '@/components/notifications/Notification
 
 export const metadata: Metadata = {
   title: 'Settings',
-  description: 'Manage your Brain-Storm preferences and account settings.',
+  description: 'Manage your Merit preferences and account settings.',
 };
 
 export default function SettingsPage() {

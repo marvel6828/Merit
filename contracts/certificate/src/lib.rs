@@ -4,7 +4,7 @@ use soroban_sdk::{contract, contractimpl, Address, Env, String, Symbol};
 mod types;
 pub use types::*;
 
-use brain_storm_shared::{access, events, upgrade};
+use merit_shared::{access, events, upgrade};
 
 // =============================================================================
 // Contract

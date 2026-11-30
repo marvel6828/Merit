@@ -36,7 +36,7 @@
 #![cfg(test)]
 
 use proptest::prelude::*;
-use brain_storm_shared::constants::BASIS_POINTS_DENOMINATOR;
+use merit_shared::constants::BASIS_POINTS_DENOMINATOR;
 
 // ── Strategies ────────────────────────────────────────────────────────────────
 

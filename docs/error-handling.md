@@ -2,7 +2,7 @@
 
 ## Overview
 
-Consistent error handling across the Brain-Storm backend using error hierarchy and factory pattern.
+Consistent error handling across the Merit backend using error hierarchy and factory pattern.
 
 ## Error Hierarchy
 

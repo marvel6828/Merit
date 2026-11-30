@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implements comprehensive repository pattern for Brain-Storm backend, abstracting all direct TypeORM usage and enabling full testability across Users, Courses, and Credentials entities.
+Implements comprehensive repository pattern for Merit backend, abstracting all direct TypeORM usage and enabling full testability across Users, Courses, and Credentials entities.
 
 ## What This PR Includes
 

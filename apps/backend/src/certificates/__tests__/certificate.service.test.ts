@@ -472,10 +472,10 @@ describe('CertificatePdfService', () => {
     expect(content).toContain('%%EOF');
   });
 
-  it('includes the Brain-Storm certificate verification URL', () => {
+  it('includes the Merit certificate verification URL', () => {
     const cert = buildCertForPdf();
     const content = pdfService.generate(cert).toString('utf8');
-    expect(content).toContain('brain-storm://certificates/pdf-cert-001/verify');
+    expect(content).toContain('merit://certificates/pdf-cert-001/verify');
   });
 
   it('produces a non-empty buffer regardless of special characters in fields', () => {

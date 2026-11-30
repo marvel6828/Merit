@@ -41,7 +41,7 @@ variable "db_host" {
 variable "db_name" {
   description = "Database name"
   type        = string
-  default     = "brainstorm"
+  default     = "merit"
 }
 
 variable "db_username" {

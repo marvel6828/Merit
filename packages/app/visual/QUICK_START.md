@@ -311,7 +311,7 @@ npx playwright test e2e/visual/components/navbar.spec.ts --update-snapshots --co
 - 📚 **Documentation**: See `packages/app/visual/` directory
 - 🐛 **Issues**: Open a GitHub issue with `testing` label
 - 💬 **Chat**: Ask in #qa-testing Slack channel
-- 📧 **Email**: qa-team@brain-storm.example
+- 📧 **Email**: qa-team@merit.example
 
 ---
 

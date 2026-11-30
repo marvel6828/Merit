@@ -1,4 +1,4 @@
-# Staging overrides — apply with: helm upgrade --install brain-storm . -f values-staging.yaml
+# Staging overrides — apply with: helm upgrade --install merit . -f values-staging.yaml
 backend:
   image:
     tag: staging
@@ -28,18 +28,18 @@ postgresql:
 
 ingress:
   hosts:
-    - host: staging.brain-storm.example.com
+    - host: staging.merit.example.com
       paths:
         - path: /
           pathType: Prefix
           service: frontend
-    - host: api.staging.brain-storm.example.com
+    - host: api.staging.merit.example.com
       paths:
         - path: /
           pathType: Prefix
           service: backend
   tls:
-    - secretName: brain-storm-staging-tls
+    - secretName: merit-staging-tls
       hosts:
-        - staging.brain-storm.example.com
-        - api.staging.brain-storm.example.com
+        - staging.merit.example.com
+        - api.staging.merit.example.com

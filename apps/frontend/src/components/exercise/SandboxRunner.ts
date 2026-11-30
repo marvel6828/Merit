@@ -1,6 +1,6 @@
 'use client';
 
-import type { TestResult, ExerciseTestCase } from '@brain-storm/types';
+import type { TestResult, ExerciseTestCase } from '@merit/types';
 
 function createSandboxIframe(): HTMLIFrameElement {
   const iframe = document.createElement('iframe');

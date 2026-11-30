@@ -1,11 +1,11 @@
-# Class: `BrainStormClient`
+# Class: `MeritClient`
 
 The primary entry point for all SDK operations. Groups API operations into resource-specific namespaces.
 
 ```typescript
-import { BrainStormClient } from '@brain-storm/sdk';
+import { MeritClient } from '@merit/sdk';
 
-const client = new BrainStormClient({
+const client = new MeritClient({
   baseURL: 'https://api.brain-storm.com',
   token: 'initial-jwt-bearer-token', // optional
 });
@@ -15,13 +15,13 @@ const client = new BrainStormClient({
 
 ## Constructor
 
-### `new BrainStormClient(options: BrainStormClientOptions)`
+### `new MeritClient(options: MeritClientOptions)`
 
-Creates a new instance of the Brain-Storm API client.
+Creates a new instance of the Merit API client.
 
 #### Parameters
 
-- `options.baseURL` (`string`, **required**): Base URL of the Brain-Storm REST backend without trailing slash (e.g. `'http://localhost:3000'` or `'https://api.brain-storm.com'`).
+- `options.baseURL` (`string`, **required**): Base URL of the Merit REST backend without trailing slash (e.g. `'http://localhost:3000'` or `'https://api.brain-storm.com'`).
 - `options.token` (`string`, optional): Initial JWT bearer token to use for authorization headers.
 
 ---

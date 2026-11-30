@@ -3,10 +3,10 @@ extern crate alloc;
 use alloc::format;
 
 use soroban_sdk::{contract, contractimpl, Address, Env, String, Symbol};
-use brain_storm_shared::constants::{
+use merit_shared::constants::{
     STORAGE_TTL_EXTEND_TO as TTL_EXTEND_TO, STORAGE_TTL_THRESHOLD as TTL_THRESHOLD,
 };
-use brain_storm_shared::events as shared_events;
+use merit_shared::events as shared_events;
 
 mod types;
 pub use types::*;

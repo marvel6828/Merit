@@ -37,7 +37,7 @@ pub use ttl::{
 };
 
 // Canonical event schema (issue #73): contract crates can
-// `use brain_storm_shared::events::*` to emit standardized events.
+// `use merit_shared::events::*` to emit standardized events.
 pub use events::{
     emit_event, ContractEvent, EventCategory, EventData, EventSchemaVersion, EventTopic,
     EVENT_SCHEMA_VERSION,

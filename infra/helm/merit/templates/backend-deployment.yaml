@@ -1,9 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "brain-storm.fullname" . }}-backend
+  name: {{ include "merit.fullname" . }}-backend
   labels:
-    {{- include "brain-storm.labels" . | nindent 4 }}
+    {{- include "merit.labels" . | nindent 4 }}
     app.kubernetes.io/component: backend
 spec:
   {{- if not .Values.backend.autoscaling.enabled }}
@@ -11,7 +11,7 @@ spec:
   {{- end }}
   selector:
     matchLabels:
-      {{- include "brain-storm.selectorLabels" . | nindent 6 }}
+      {{- include "merit.selectorLabels" . | nindent 6 }}
       app.kubernetes.io/component: backend
   template:
     metadata:
@@ -22,14 +22,14 @@ spec:
         # Roll pods when secret changes
         checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
       labels:
-        {{- include "brain-storm.selectorLabels" . | nindent 8 }}
+        {{- include "merit.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: backend
     spec:
       {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      serviceAccountName: {{ include "brain-storm.serviceAccountName" . }}
+      serviceAccountName: {{ include "merit.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       containers:
@@ -48,15 +48,15 @@ spec:
               value: {{ $val | quote }}
             {{- end }}
             - name: DATABASE_HOST
-              value: {{ include "brain-storm.postgresHost" . | quote }}
+              value: {{ include "merit.postgresHost" . | quote }}
             - name: DATABASE_PORT
               value: "5432"
             - name: DATABASE_NAME
-              value: {{ .Values.postgresql.auth.database | default "brain-storm" | quote }}
+              value: {{ .Values.postgresql.auth.database | default "merit" | quote }}
             - name: DATABASE_USERNAME
-              value: {{ .Values.postgresql.auth.username | default "brain-storm" | quote }}
+              value: {{ .Values.postgresql.auth.username | default "merit" | quote }}
             - name: REDIS_HOST
-              value: {{ include "brain-storm.redisHost" . | quote }}
+              value: {{ include "merit.redisHost" . | quote }}
             - name: REDIS_PORT
               value: "6379"
             # Sensitive values from Kubernetes Secret

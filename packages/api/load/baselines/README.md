@@ -68,7 +68,7 @@ Track significant baseline updates here:
 
 ### 2026-06-29 - Initial Baselines
 
-- **Author**: Brain-Storm Performance Team
+- **Author**: Merit Performance Team
 - **Reason**: Initial baseline establishment
 - **Environment**: Staging
 - **Notes**: Based on average of 10 test runs
@@ -116,4 +116,4 @@ Check baseline health regularly:
 ---
 
 **Last Updated**: 2026-06-29  
-**Maintainer**: Brain-Storm Performance Team
+**Maintainer**: Merit Performance Team

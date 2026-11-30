@@ -1,4 +1,4 @@
-# `@brain-storm/sdk` — Versioning Policy
+# `@merit/sdk` — Versioning Policy
 
 How `packages/sdk` is versioned, what counts as a breaking change, and where changes are recorded.
 
@@ -23,7 +23,7 @@ They move independently. The SDK can ship a major (renaming a method) without an
 
 - Anything not exported from `src/index.ts` — including the resource classes `AuthClient`, `CoursesClient`, `ProgressClient`, `UsersClient`, `StellarClient` and `FetchHttpAdapter`. Their _methods_, reachable via `client.auth`, `client.courses` and so on, **are** in scope. The class names are not.
 - The `dist/` build layout, `openapi.json`, and the contents of this repo's `scripts/`.
-- Anything reached by deep import (`@brain-storm/sdk/dist/...`). Only the package root is public.
+- Anything reached by deep import (`@merit/sdk/dist/...`). Only the package root is public.
 
 ## Semver rules
 
@@ -56,7 +56,7 @@ Two cases deserve emphasis because they read as harmless:
 Ship a minor when consumers can upgrade without touching their code.
 
 - A new export (type, interface, class, function).
-- A new method on an existing namespace, or a new namespace on `BrainStormClient`.
+- A new method on an existing namespace, or a new namespace on `MeritClient`.
 - A new **optional** field on a request `*Dto`, or a new optional constructor option — such as making [`HttpAdapter`](./sdk-reference.md#httpadapter) injectable.
 - A new **optional** field on a response type.
 - Loosening an accepted input type (a string union → `string`).
@@ -80,7 +80,7 @@ Removals are majors, but a major is not a licence to remove without warning.
 
 1. Mark the export with TSDoc `@deprecated`, naming the replacement:
    ```typescript
-   /** @deprecated Use {@link BrainStormClient.courses}`.list` instead. Removed in 3.0.0. */
+   /** @deprecated Use {@link MeritClient.courses}`.list` instead. Removed in 3.0.0. */
    ```
 2. Note it in `CHANGELOG.md` under `### Deprecated`, with the target removal version.
 3. Keep it working for **at least one minor release** so consumers get a compiler warning before a compile error.
@@ -134,14 +134,14 @@ The repo enforces [Conventional Commits](https://www.conventionalcommits.org/) v
 
 ### Automation status
 
-⚠️ **Not yet automated.** `release-please-config.json` currently configures a single package — the repo root (`"."`, `package-name: brain-storm`) — with `extra-files` for the backend and frontend `package.json`. `packages/sdk` is not listed, so **no release PR or changelog is generated for it today**; `CHANGELOG.md` must be maintained by hand.
+⚠️ **Not yet automated.** `release-please-config.json` currently configures a single package — the repo root (`"."`, `package-name: merit`) — with `extra-files` for the backend and frontend `package.json`. `packages/sdk` is not listed, so **no release PR or changelog is generated for it today**; `CHANGELOG.md` must be maintained by hand.
 
 To automate it, add to `release-please-config.json`:
 
 ```json
 "packages/sdk": {
   "release-type": "node",
-  "package-name": "@brain-storm/sdk",
+  "package-name": "@merit/sdk",
   "component": "sdk",
   "changelog-path": "CHANGELOG.md"
 }

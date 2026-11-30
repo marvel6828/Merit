@@ -62,13 +62,13 @@ jobs:
           context: .
           file: apps/backend/Dockerfile
           push: false
-          tags: brain-storm-backend:scan
+          tags: merit-backend:scan
           load: true
 
       - name: Scan backend image with Trivy
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: brain-storm-backend:scan
+          image-ref: merit-backend:scan
           format: sarif
           output: trivy-backend.sarif
           severity: CRITICAL,HIGH
@@ -80,14 +80,14 @@ jobs:
           context: .
           file: apps/frontend/Dockerfile
           push: false
-          tags: brain-storm-frontend:scan
+          tags: merit-frontend:scan
           load: true
         continue-on-error: true
 
       - name: Scan frontend image with Trivy
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: brain-storm-frontend:scan
+          image-ref: merit-frontend:scan
           format: sarif
           output: trivy-frontend.sarif
           severity: CRITICAL,HIGH
@@ -116,9 +116,9 @@ jobs:
       postgres:
         image: postgres:15
         env:
-          POSTGRES_PASSWORD: brain-storm
-          POSTGRES_USER: brain-storm
-          POSTGRES_DB: brain-storm
+          POSTGRES_PASSWORD: merit
+          POSTGRES_USER: merit
+          POSTGRES_DB: merit
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -158,9 +158,9 @@ jobs:
         env:
           DATABASE_HOST: localhost
           DATABASE_PORT: 5432
-          DATABASE_USER: brain-storm
-          DATABASE_PASSWORD: brain-storm
-          DATABASE_NAME: brain-storm
+          DATABASE_USER: merit
+          DATABASE_PASSWORD: merit
+          DATABASE_NAME: merit
           REDIS_HOST: localhost
           REDIS_PORT: 6379
           NODE_ENV: production

@@ -19,7 +19,6 @@ module (15 files). All have been migrated to typed config accessors:
 | Frontend | `apps/frontend/src/app/[locale]/profile/WalletSection.tsx`             | `NEXT_PUBLIC_STELLAR_NETWORK`                                |
 | Frontend | `apps/frontend/src/components/royalties/RoyaltyTransactionHistory.tsx` | `NEXT_PUBLIC_STELLAR_NETWORK`                                |
 | Frontend | `apps/frontend/src/components/ui/ErrorBoundary.tsx`                    | `NODE_ENV`                                                   |
-| Frontend | `apps/frontend/src/components/wallet/TransactionHistory.tsx`           | `NEXT_PUBLIC_STELLAR_NETWORK`                                |
 | Frontend | `apps/frontend/src/hooks/useNotifications.ts`                          | `NEXT_PUBLIC_API_URL`                                        |
 | Frontend | `apps/frontend/src/hooks/useProgressSocket.ts`                         | `NEXT_PUBLIC_API_URL`                                        |
 | Frontend | `apps/frontend/src/hooks/useProtocolMetrics.ts`                        | `NEXT_PUBLIC_API_URL`                                        |

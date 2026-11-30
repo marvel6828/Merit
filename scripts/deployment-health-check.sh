@@ -3,7 +3,7 @@
 # Usage: ./scripts/deployment-health-check.sh <base-url> [max-attempts] [interval-seconds]
 set -euo pipefail
 
-BASE_URL="${1:-https://api.brain-storm.example.com}"
+BASE_URL="${1:-https://api.merit.example.com}"
 MAX_ATTEMPTS="${2:-30}"
 INTERVAL="${3:-10}"
 

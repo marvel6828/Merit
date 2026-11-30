@@ -8,7 +8,7 @@ export const DEFAULT_BROWSER_SEED = 0x5eed1234;
 
 /**
  * Override `Math.random` in the page with the same mulberry32 sequence used by
- * `SeededRandom` in `@brain-storm/types/test-utils`, so browser and Node tests
+ * `SeededRandom` in `@merit/types/test-utils`, so browser and Node tests
  * can produce identical values for a given seed.
  */
 export async function seedRandomness(

@@ -1,6 +1,6 @@
 # Automated Accessibility Testing
 
-This document describes the automated accessibility testing system for Brain-Storm.
+This document describes the automated accessibility testing system for Merit.
 
 ## Overview
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the caching strategy and cache invalidation patterns used across the Brain-Storm backend.
+This document describes the caching strategy and cache invalidation patterns used across the Merit backend.
 
 ## Cache Key Conventions
 

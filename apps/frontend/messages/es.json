@@ -1,6 +1,6 @@
 {
   "nav": {
-    "brand": "Brain-Storm",
+    "brand": "Merit",
     "courses": "Cursos",
     "dashboard": "Panel",
     "credentials": "Credenciales",
@@ -17,7 +17,7 @@
     "siteNav": "Navegación del sitio"
   },
   "home": {
-    "title": "Brain-Storm",
+    "title": "Merit",
     "description": "Plataforma de educación blockchain construida sobre la red Stellar. Gana credenciales verificables en cadena mientras aprendes.",
     "browseCourses": "Ver Cursos",
     "getStarted": "Comenzar"

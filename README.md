@@ -1,4 +1,4 @@
-# Brain-Storm
+# Merit
 
 > A blockchain education platform built on the **Stellar network**, delivering verifiable on-chain credentials and token-based learning incentives.
 
@@ -12,13 +12,13 @@
 
 ## Overview
 
-Brain-Storm is a full-stack, monorepo education platform that leverages the Stellar blockchain to issue tamper-proof credentials when learners complete courses. It is a rebranded and extended fork of the StrellerMinds project by [StarkMindsHQ](https://github.com/StarkMindsHQ), adapted for a broader brain-storm and vocational training audience.
+Merit is a full-stack, monorepo education platform that leverages the Stellar blockchain to issue tamper-proof credentials when learners complete courses. It is a rebranded and extended fork of the StrellerMinds project by [StarkMindsHQ](https://github.com/StarkMindsHQ), adapted for a broader education and vocational training audience.
 
 The platform combines a modern web frontend, a scalable REST API backend, and a suite of Soroban smart contracts — all living in a single monorepo for streamlined development and deployment.
 
 ## Architecture
 
-![Brain-Storm System Architecture](./docs/architecture.svg)
+![Merit System Architecture](./docs/architecture.svg)
 
 > Full diagram with data-flow annotations: [`docs/architecture.md`](./docs/architecture.md)
 
@@ -27,7 +27,7 @@ The platform combines a modern web frontend, a scalable REST API backend, and a 
 ## Monorepo Structure
 
 ```
-brain-storm/
+merit/
 ├── apps/
 │   ├── frontend/          # Next.js 14 web application (TypeScript)
 │   └── backend/           # NestJS REST API (TypeScript)
@@ -91,7 +91,7 @@ brain-storm/
 
 - **Course Management** — Browse, enroll in, and complete structured blockchain courses
 - **On-Chain Credentials** — Certificates issued as Stellar transactions upon course completion
-- **Token Rewards** — Earn Brain-Storm tokens (BST) for completing modules and courses
+- **Token Rewards** — Earn Merit tokens (BST) for completing modules and courses
 - **Progress Tracking** — Real-time on-chain progress stored via the Analytics contract
 - **Role-Based Access** — Admin, Instructor, and Student roles enforced on-chain via RBAC
 
@@ -127,8 +127,8 @@ brain-storm/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-org/brain-storm.git
-cd brain-storm
+git clone https://github.com/your-org/merit.git
+cd merit
 ```
 
 ### 2. Set up environment variables
@@ -180,7 +180,7 @@ Containerized development and production environment for backend + PostgreSQL + 
 cp .env.example .env
 
 # 2. Edit .env (JWT_SECRET, STELLAR_SECRET_KEY, etc.)
-#    Note: DATABASE_HOST=postgres, DATABASE_USERNAME=brain-storm, etc. are auto-set
+#    Note: DATABASE_HOST=postgres, DATABASE_USERNAME=merit, etc. are auto-set
 
 # 3. Start services (production mode)
 docker compose up -d --build backend postgres redis
@@ -200,7 +200,7 @@ docker compose down -v
 
 **Key Notes:**
 
-- **Default DB**: `brain-storm` db/user/pass (override in `.env`)
+- **Default DB**: `merit` db/user/pass (override in `.env`)
 - **Dev Mode**: Auto hot-reload via src/ mount + `nest start --watch`
 - **Persistence**: `postgres_data` / `redis_data` volumes
 - **Healthchecks**: Backend waits for DB ready
@@ -229,7 +229,7 @@ See `.env.example` for the full list. Key variables:
 | Variable              | Description                                    |
 | --------------------- | ---------------------------------------------- |
 | `DATABASE_HOST`       | PostgreSQL host                                |
-| `DATABASE_NAME`       | Database name (default: `brain-storm`)         |
+| `DATABASE_NAME`       | Database name (default: `merit`)         |
 | `JWT_SECRET`          | Secret for signing JWT tokens                  |
 | `STELLAR_SECRET_KEY`  | Stellar account secret for credential issuance |
 | `STELLAR_NETWORK`     | `testnet` or `mainnet`                         |
@@ -305,7 +305,7 @@ GitHub Actions workflows in `.github/workflows/` run on every push and PR:
 - **[docs/adr/0003-frontend.md](./docs/adr/0003-frontend.md)** — ADR for frontend state management and data fetching in `apps/frontend` (context, decision, and consequences)
 - **[docs/contract-interfaces.md](./docs/contract-interfaces.md)** — public interface reference for every Soroban contract, cross-contract call conventions, and worked examples
 - **[docs/api/README.md](./docs/api/README.md)** — REST API route reference and how to regenerate the OpenAPI spec
-- **[docs/api/sdk/README.md](./docs/api/sdk/README.md)** — generated API reference for `@brain-storm/sdk` public surface (client classes, methods, DTOs, and error types)
+- **[docs/api/sdk/README.md](./docs/api/sdk/README.md)** — generated API reference for `@merit/sdk` public surface (client classes, methods, DTOs, and error types)
 
 ## Contributing
 

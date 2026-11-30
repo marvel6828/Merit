@@ -29,7 +29,7 @@ export class StructuredLoggerService extends Logger {
         winston.format.splat(),
         winston.format.json()
       ),
-      defaultMeta: { service: 'brain-storm-backend' },
+      defaultMeta: { service: 'merit-backend' },
       transports: [
         new winston.transports.Console({
           format: winston.format.combine(

@@ -42,9 +42,9 @@ export function PWAInstallPrompt() {
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="font-semibold text-sm">Install Brain-Storm</p>
+          <p className="font-semibold text-sm">Install Merit</p>
           <p className="text-xs text-blue-100 mt-1">
-            Add Brain-Storm to your home screen for offline access to your courses.
+            Add Merit to your home screen for offline access to your courses.
           </p>
         </div>
         <div className="flex gap-2 flex-shrink-0">

@@ -1,6 +1,6 @@
 use soroban_sdk::{contracttype, Address, Env, Vec};
 
-use brain_storm_shared::access;
+use merit_shared::access;
 
 use crate::types::{Escrow, LockStatus, Product, Purchase};
 

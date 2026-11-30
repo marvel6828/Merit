@@ -185,9 +185,9 @@ describe('NftEventHandler', () => {
           minter: 'GBMINTERXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
           owner: 'GBOWNERXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
           metadata: {
-            name: 'BrainStorm Learning Certificate',
+            name: 'Merit Learning Certificate',
             description: 'Completion certificate for Advanced Blockchain Course',
-            image: 'https://brainstorm.example.com/nft/cert-001.png',
+            image: 'https://merit.example.com/nft/cert-001.png',
             attributes: {
               course: 'Advanced Blockchain Development',
               completionDate: '2024-09-24',
@@ -249,7 +249,7 @@ describe('NftEventHandler', () => {
           to: 'GBBUYERXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
           salePrice: 1000000,
           currency: 'USDC',
-          marketplace: 'brainstorm-marketplace',
+          marketplace: 'merit-marketplace',
           transferredAt: 1693700200,
         }),
       },
@@ -296,7 +296,7 @@ describe('NftEventHandler', () => {
           metadata: {
             name: 'Blockchain Mastery Achievement NFT',
             description: 'Multi-tiered achievement tracking blockchain competency',
-            image: 'https://brainstorm.example.com/nft/achievement-001.png',
+            image: 'https://merit.example.com/nft/achievement-001.png',
             attributes: {
               tier: 'gold',
               skillsUnlocked,

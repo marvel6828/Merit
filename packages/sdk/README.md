@@ -1,6 +1,6 @@
-# `@brain-storm/sdk`
+# `@merit/sdk`
 
-Dependency-free, fully-typed TypeScript client for the Brain-Storm REST API.
+Dependency-free, fully-typed TypeScript client for the Merit REST API.
 
 |                        |                                                                  |
 | ---------------------- | ---------------------------------------------------------------- |
@@ -13,7 +13,7 @@ Dependency-free, fully-typed TypeScript client for the Brain-Storm REST API.
 
 > **Not currently consumed by anything in this repo, and not installable as-is.**
 >
-> `apps/frontend` and `packages/mobile-app` each use their own `axios` client rather than this SDK, and `packages/sdk` is missing from the root `package.json` `workspaces` array — so `import … from '@brain-storm/sdk'` does not resolve today. See [Known gaps](../../docs/api/sdk-reference.md#known-gaps) for the full list, each classified by version impact.
+> `apps/frontend` and `packages/mobile-app` each use their own `axios` client rather than this SDK, and `packages/sdk` is missing from the root `package.json` `workspaces` array — so `import … from '@merit/sdk'` does not resolve today. See [Known gaps](../../docs/api/sdk-reference.md#known-gaps) for the full list, each classified by version impact.
 >
 > The surface is nonetheless at `1.0.0` and treated as stable: the [versioning policy](../../docs/api/sdk-versioning.md) is in force now, so anyone adopting the SDK can rely on it.
 
@@ -25,7 +25,7 @@ Dependency-free, fully-typed TypeScript client for the Brain-Storm REST API.
 ## Installation
 
 ```bash
-npm install @brain-storm/sdk
+npm install @merit/sdk
 ```
 
 Inside this monorepo, add `packages/sdk` to the root `workspaces` array first — see the note under [Status](#status).
@@ -33,9 +33,9 @@ Inside this monorepo, add `packages/sdk` to the root `workspaces` array first �
 ## Usage
 
 ```typescript
-import { BrainStormClient } from '@brain-storm/sdk';
+import { MeritClient } from '@merit/sdk';
 
-const client = new BrainStormClient({
+const client = new MeritClient({
   // No `/v1` prefix and no trailing slash — the SDK appends versioned paths itself.
   baseURL: 'https://api.brain-storm.com',
 });
@@ -63,7 +63,7 @@ await client.progress.record({ courseId: 'uuid', progressPct: 75 });
 The SDK **throws** on any non-2xx response; it does not return an error value. The thrown `Error` carries the [`ApiError`](../../docs/api/sdk-reference.md#apierror) fields:
 
 ```typescript
-import type { ApiError } from '@brain-storm/sdk';
+import type { ApiError } from '@merit/sdk';
 
 try {
   await client.courses.get(id);
@@ -88,8 +88,8 @@ Everything exported from `src/index.ts`, and nothing else, is public API. Each e
 
 **Client**
 
-- [`BrainStormClient`](../../docs/api/sdk-reference.md#brainstormclient) — the single entry point, plus a matching `default` export
-- [`BrainStormClientOptions`](../../docs/api/sdk-reference.md#brainstormclientoptions)
+- [`MeritClient`](../../docs/api/sdk-reference.md#meritclient) — the single entry point, plus a matching `default` export
+- [`MeritClientOptions`](../../docs/api/sdk-reference.md#meritclientoptions)
 
 **Namespaces on the client**
 
@@ -103,7 +103,7 @@ Everything exported from `src/index.ts`, and nothing else, is public API. Each e
 
 **Types** — [`LoginDto`](../../docs/api/sdk-reference.md#logindto), [`RegisterDto`](../../docs/api/sdk-reference.md#registerdto), [`AuthResponse`](../../docs/api/sdk-reference.md#authresponse), [`CourseDto`](../../docs/api/sdk-reference.md#coursedto), [`CreateCourseDto`](../../docs/api/sdk-reference.md#createcoursedto), [`UpdateCourseDto`](../../docs/api/sdk-reference.md#updatecoursedto), [`CourseListResponse`](../../docs/api/sdk-reference.md#courselistresponse), [`CourseQueryParams`](../../docs/api/sdk-reference.md#coursequeryparams), [`RecordProgressDto`](../../docs/api/sdk-reference.md#recordprogressdto), [`ProgressDto`](../../docs/api/sdk-reference.md#progressdto), [`UserDto`](../../docs/api/sdk-reference.md#userdto), [`UpdateUserDto`](../../docs/api/sdk-reference.md#updateuserdto), [`StellarBalanceResponse`](../../docs/api/sdk-reference.md#stellarbalanceresponse), [`ApiError`](../../docs/api/sdk-reference.md#apierror), [`HttpAdapter`](../../docs/api/sdk-reference.md#httpadapter).
 
-**Internal** — the per-resource classes (`AuthClient`, `CoursesClient`, `ProgressClient`, `UsersClient`, `StellarClient`) and `FetchHttpAdapter` are _not_ exported. Their methods are public API; their names are not. Use `BrainStormClient['courses']` if you need the type.
+**Internal** — the per-resource classes (`AuthClient`, `CoursesClient`, `ProgressClient`, `UsersClient`, `StellarClient`) and `FetchHttpAdapter` are _not_ exported. Their methods are public API; their names are not. Use `MeritClient['courses']` if you need the type.
 
 ## Scope
 

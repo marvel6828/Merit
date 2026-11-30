@@ -11,13 +11,13 @@ services:
       file: docker-compose.base.yml
       service: postgres
     environment:
-      POSTGRES_DB: brain-storm
-      POSTGRES_USER: brain-storm
-      POSTGRES_PASSWORD: brain-storm
+      POSTGRES_DB: merit
+      POSTGRES_USER: merit
+      POSTGRES_PASSWORD: merit
     ports:
       - '5432:5432'
     networks:
-      - brain-storm
+      - merit
 
   redis:
     extends:
@@ -26,7 +26,7 @@ services:
     ports:
       - '6379:6379'
     networks:
-      - brain-storm
+      - merit
 
   backend:
     extends:
@@ -37,15 +37,15 @@ services:
     environment:
       DATABASE_HOST: postgres
       DATABASE_PORT: 5432
-      DATABASE_USERNAME: brain-storm
-      DATABASE_PASSWORD: brain-storm
-      DATABASE_NAME: brain-storm
+      DATABASE_USERNAME: merit
+      DATABASE_PASSWORD: merit
+      DATABASE_NAME: merit
       REDIS_HOST: redis
       REDIS_PORT: 6379
     volumes:
       - /app/node_modules
     networks:
-      - brain-storm
+      - merit
 
   frontend:
     extends:
@@ -56,7 +56,7 @@ services:
     environment:
       NEXT_PUBLIC_API_URL: http://backend:3000
     networks:
-      - brain-storm
+      - merit
 
   contracts-builder:
     build:
@@ -68,7 +68,7 @@ services:
     volumes:
       - wasm_artifacts:/contracts/contracts
     networks:
-      - brain-storm
+      - merit
 
 volumes:
   postgres_data:
@@ -79,6 +79,6 @@ volumes:
     driver: local
 
 networks:
-  brain-storm:
-    name: brain-storm
+  merit:
+    name: merit
     driver: bridge

@@ -1,6 +1,6 @@
 # Contract-Level Error Codes Reference
 
-This document is the authoritative reference for all error codes emitted by the Brain-Storm Soroban smart contracts. It is consumed by `packages/sdk`, `apps/backend`, `apps/frontend`, and external integrations to decode on-chain contract errors into human-readable messages and actionable UI feedback.
+This document is the authoritative reference for all error codes emitted by the Merit Soroban smart contracts. It is consumed by `packages/sdk`, `apps/backend`, `apps/frontend`, and external integrations to decode on-chain contract errors into human-readable messages and actionable UI feedback.
 
 > **Regeneration:** This document is automatically generated from `contracts/shared/src/errors.rs`. To update after modifying contract errors, run:
 >
@@ -35,7 +35,7 @@ This document is the authoritative reference for all error codes emitted by the 
 When a Soroban contract invocation fails, the Stellar RPC node returns a transaction result containing an `Error(Contract, #code)` payload.
 
 - **Contract Error Representation:** In Soroban SDK / XDR, contract errors are represented as `u32` error codes defined in the contract's `SharedError` enum.
-- **Unified Error Space:** Brain-Storm uses a centralized error enum in `contracts/shared/src/errors.rs` (ADR-007) ensuring that error codes are unique, consistent, and predictable across all 20 contract crates.
+- **Unified Error Space:** Merit uses a centralized error enum in `contracts/shared/src/errors.rs` (ADR-007) ensuring that error codes are unique, consistent, and predictable across all 20 contract crates.
 
 ### Decoding Formula
 
@@ -204,7 +204,7 @@ Every contract crate in `contracts/*` adheres to the standard error codes:
 | 15  | `contracts/royalty_distribution` | Splits and distributes secondary sale and platform royalties to creators                 | 1, 2, 3, 11, 12, 21, ... (10 total) |
 | 16  | `contracts/scholarship_fund`     | Manages student scholarship applications, donor funding, and disbursements               | 1, 2, 3, 11, 12, 21, ... (9 total)  |
 | 17  | `contracts/shared`               | RBAC, access control, reentrancy guards, emergency pause, and protocol error definitions | 1, 2, 3, 11, 12, 14, ... (14 total) |
-| 18  | `contracts/token`                | Brain-Storm Token (BST) SEP-41 standard token implementation with staking and airdrops   | 1, 2, 3, 11, 12, 21, ... (15 total) |
+| 18  | `contracts/token`                | Merit Token (BST) SEP-41 standard token implementation with staking and airdrops   | 1, 2, 3, 11, 12, 21, ... (15 total) |
 | 19  | `contracts/token_restrictions`   | Regulatory compliance, transfer limits, lockup schedules, and address blacklists         | 1, 2, 3, 11, 12, 23, ... (14 total) |
 | 20  | `contracts/types`                | Shared cross-contract data types and interface serialization bindings                    | 1, 2, 3, 11, 12, 41, 200            |
 
@@ -217,12 +217,12 @@ Every contract crate in `contracts/*` adheres to the standard error codes:
 The SDK provides automatic translation from Soroban transaction error codes to typed SDK errors:
 
 ```typescript
-import { BrainStormError, ErrorCode } from '@brain-storm/sdk';
+import { MeritError, ErrorCode } from '@merit/sdk';
 
 try {
   await client.certificates.mintCertificate({ ... });
 } catch (error) {
-  if (error instanceof BrainStormError) {
+  if (error instanceof MeritError) {
     console.error(`Contract Error ${error.code}: ${error.message}`);
     // Example: Error code 12 -> AdminOnly
     if (error.code === 12) {

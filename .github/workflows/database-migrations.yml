@@ -81,7 +81,7 @@ jobs:
         env:
           POSTGRES_USER: test_user
           POSTGRES_PASSWORD: test_password
-          POSTGRES_DB: brain_storm_test
+          POSTGRES_DB: merit_test
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -115,7 +115,7 @@ jobs:
           DATABASE_PORT: 5432
           DATABASE_USER: test_user
           DATABASE_PASSWORD: test_password
-          DATABASE_NAME: brain_storm_test
+          DATABASE_NAME: merit_test
           NODE_ENV: test
         run: |
           echo "Running migrations on test database..."
@@ -132,7 +132,7 @@ jobs:
           DATABASE_PORT: 5432
           DATABASE_USER: test_user
           DATABASE_PASSWORD: test_password
-          DATABASE_NAME: brain_storm_test
+          DATABASE_NAME: merit_test
           NODE_ENV: test
         run: |
           echo "Testing rollback..."

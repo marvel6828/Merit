@@ -4,7 +4,7 @@
 
 **Date:** 2026-10-16
 
-**Author(s):** Brain-Storm Smart Contracts Team
+**Author(s):** Merit Smart Contracts Team
 
 ---
 
@@ -126,4 +126,4 @@ This ADR records the conventions that `contracts/shared` already implements, so 
 
 | Date       | Author                        | Change           |
 | ---------- | ----------------------------- | ---------------- |
-| 2026-10-16 | Brain-Storm Smart Contracts Team | Initial proposal |
+| 2026-10-16 | Merit Smart Contracts Team | Initial proposal |

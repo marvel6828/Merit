@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Brain-Storm API documentation can be deployed to GitHub Pages for public access.
+The Merit API documentation can be deployed to GitHub Pages for public access.
 
 ## Setup Instructions
 

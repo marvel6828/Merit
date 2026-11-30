@@ -1,7 +1,7 @@
 /**
  * Logging Conventions – Issue #802
  *
- * This file documents the approved logging approach for the Brain-Storm backend
+ * This file documents the approved logging approach for the Merit backend
  * and is intentionally kept in-source so it compiles and is visible to every
  * contributor who reads the source.
  *

@@ -89,7 +89,7 @@ export function AppearanceSettings() {
           Theme
         </h2>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-          Choose how Brain-Storm looks to you. Your preference is saved locally and applied on every
+          Choose how Merit looks to you. Your preference is saved locally and applied on every
           visit.{' '}
           {resolvedTheme && (
             <span className="text-xs text-blue-600 dark:text-blue-400">
@@ -132,7 +132,7 @@ export function AppearanceSettings() {
           Accessibility note
         </h3>
         <p className="text-xs text-gray-500 dark:text-gray-400">
-          All colour combinations in Brain-Storm meet WCAG 2.1 AA contrast requirements in both
+          All colour combinations in Merit meet WCAG 2.1 AA contrast requirements in both
           light and dark modes. If you experience any contrast issues, please let us know.
         </p>
       </div>

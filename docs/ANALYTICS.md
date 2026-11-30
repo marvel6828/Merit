@@ -2,7 +2,7 @@
 
 ## Event Taxonomy
 
-Brain-Storm uses a privacy-respecting event taxonomy for tracking user interactions across the platform.
+Merit uses a privacy-respecting event taxonomy for tracking user interactions across the platform.
 
 ### Event Categories
 

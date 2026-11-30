@@ -1,12 +1,12 @@
 # Docker Setup Guide
 
-Complete Docker containerization for the Brain-Storm full stack: backend (NestJS), frontend (Next.js), Postgres, Redis, and Soroban smart contract build container.
+Complete Docker containerization for the Merit full stack: backend (NestJS), frontend (Next.js), Postgres, Redis, and Soroban smart contract build container.
 
 ## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                   brain-storm network                │
+│                   merit network                │
 │                                                     │
 │  ┌──────────┐    ┌──────────┐    ┌───────────────┐  │
 │  │ postgres │    │  redis   │    │    backend    │  │
@@ -92,7 +92,7 @@ All services declare `healthcheck` blocks. `depends_on` conditions use `service_
 
 ```yaml
 healthcheck:
-  test: ['CMD-SHELL', 'pg_isready -U brain-storm -d brain-storm']
+  test: ['CMD-SHELL', 'pg_isready -U merit -d merit']
   interval: 10s
   timeout: 5s
   retries: 5
@@ -101,7 +101,7 @@ healthcheck:
 
 ## Container Networking
 
-All services share the `brain-storm` bridge network. Services reference each other by service name (e.g., `DATABASE_HOST: postgres`). The frontend calls the backend via `http://backend:3000` inside the network.
+All services share the `merit` bridge network. Services reference each other by service name (e.g., `DATABASE_HOST: postgres`). The frontend calls the backend via `http://backend:3000` inside the network.
 
 ## Production Overrides
 
@@ -124,7 +124,7 @@ docker compose up -d --scale backend=3
 docker compose ps
 
 # Access postgres shell
-docker compose exec postgres psql -U brain-storm -d brain-storm
+docker compose exec postgres psql -U merit -d merit
 
 # Access redis CLI
 docker compose exec redis redis-cli

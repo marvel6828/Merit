@@ -73,7 +73,7 @@ export function CertificateViewer({ certificate, isOpen, onClose }: CertificateV
           </div>
 
           <p className="text-xs font-semibold tracking-[0.25em] uppercase text-blue-500 dark:text-blue-400 mb-1">
-            Brain-Storm Learning Platform
+            Merit Learning Platform
           </p>
           <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-4">
             Certificate of Completion

@@ -13,7 +13,7 @@ export {
   CourseFactory,
   EnrollmentFactory,
   QuizFactory,
-} from '@brain-storm/types/test-utils';
+} from '@merit/types/test-utils';
 
 export type {
   TestUser,
@@ -23,4 +23,4 @@ export type {
   UserRole,
   EnrollmentStatus,
   CourseStatus,
-} from '@brain-storm/types/test-utils';
+} from '@merit/types/test-utils';

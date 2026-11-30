@@ -1,4 +1,4 @@
-# `@brain-storm/sdk` — API Reference
+# `@merit/sdk` — API Reference
 
 Complete reference for the public surface of `packages/sdk`.
 
@@ -10,7 +10,7 @@ Complete reference for the public surface of `packages/sdk`.
 
 ## What this SDK is
 
-A dependency-free, typed client for the Brain-Storm **REST API**. It wraps HTTP calls to `apps/backend`; the types mirror the backend's OpenAPI spec.
+A dependency-free, typed client for the Merit **REST API**. It wraps HTTP calls to `apps/backend`; the types mirror the backend's OpenAPI spec.
 
 **It does not build, sign or submit Stellar or Soroban transactions.** The only Stellar surface is one read (`stellar.getBalance`), which the backend relays from Horizon. Transaction signing lives in the client apps' wallet adapters (`apps/frontend/src/lib/walletAdapters.ts` for Freighter, `packages/mobile/src/wallet` on mobile), not here. This matters for versioning — see [Scope of the contract](./sdk-versioning.md#scope-of-the-contract).
 
@@ -30,14 +30,14 @@ Everything exported from `packages/sdk/src/index.ts`, and nothing else, is publi
 
 | Export                                  | Kind      | Summary                                             |
 | --------------------------------------- | --------- | --------------------------------------------------- |
-| [`BrainStormClient`](#brainstormclient) | `class`   | The single entry point. Groups the API by resource. |
-| `default`                               | re-export | Identical to `BrainStormClient`.                    |
+| [`MeritClient`](#meritclient) | `class`   | The single entry point. Groups the API by resource. |
+| `default`                               | re-export | Identical to `MeritClient`.                    |
 
 ### Types
 
 | Export                                                | Used by                                           |
 | ----------------------------------------------------- | ------------------------------------------------- |
-| [`BrainStormClientOptions`](#brainstormclientoptions) | `new BrainStormClient(…)`                         |
+| [`MeritClientOptions`](#meritclientoptions) | `new MeritClient(…)`                         |
 | [`LoginDto`](#logindto)                               | `auth.login`                                      |
 | [`RegisterDto`](#registerdto)                         | `auth.register`                                   |
 | [`AuthResponse`](#authresponse)                       | `auth.login`, `auth.register`                     |
@@ -56,21 +56,21 @@ Everything exported from `packages/sdk/src/index.ts`, and nothing else, is publi
 
 ### Not exported
 
-The per-resource classes — `AuthClient`, `CoursesClient`, `ProgressClient`, `UsersClient`, `StellarClient` — and `FetchHttpAdapter` are **internal**. Their _methods_ are public API (reached through `client.auth`, `client.courses`, …), but the class names are not exported, so downstream code cannot annotate a variable as `CoursesClient`. Use `BrainStormClient['courses']` if you need the type:
+The per-resource classes — `AuthClient`, `CoursesClient`, `ProgressClient`, `UsersClient`, `StellarClient` — and `FetchHttpAdapter` are **internal**. Their _methods_ are public API (reached through `client.auth`, `client.courses`, …), but the class names are not exported, so downstream code cannot annotate a variable as `CoursesClient`. Use `MeritClient['courses']` if you need the type:
 
 ```typescript
-type CoursesNamespace = BrainStormClient['courses'];
+type CoursesNamespace = MeritClient['courses'];
 ```
 
 Exporting these names later would be a **minor** (additive) change. See [Known gaps](#known-gaps).
 
 ---
 
-## `BrainStormClient`
+## `MeritClient`
 
 ```typescript
-class BrainStormClient {
-  constructor(options: BrainStormClientOptions);
+class MeritClient {
+  constructor(options: MeritClientOptions);
 
   readonly auth: AuthClient;
   readonly courses: CoursesClient;
@@ -84,16 +84,16 @@ class BrainStormClient {
 
 The SDK's single entry point. All five namespaces share one HTTP adapter, so `setToken` authenticates every namespace at once.
 
-### `new BrainStormClient(options)`
+### `new MeritClient(options)`
 
 | Parameter | Type                                                  | Notes     |
 | --------- | ----------------------------------------------------- | --------- |
-| `options` | [`BrainStormClientOptions`](#brainstormclientoptions) | Required. |
+| `options` | [`MeritClientOptions`](#meritclientoptions) | Required. |
 
 ```typescript
-import { BrainStormClient } from '@brain-storm/sdk';
+import { MeritClient } from '@merit/sdk';
 
-const client = new BrainStormClient({ baseURL: 'https://api.brain-storm.com' });
+const client = new MeritClient({ baseURL: 'https://api.brain-storm.com' });
 ```
 
 ### `setToken(token)`
@@ -104,10 +104,10 @@ There is **no way to clear** the token — construct a new client to drop creden
 
 ---
 
-## `BrainStormClientOptions`
+## `MeritClientOptions`
 
 ```typescript
-interface BrainStormClientOptions {
+interface MeritClientOptions {
   baseURL: string;
   token?: string;
 }
@@ -415,7 +415,7 @@ interface ApiError {
 The SDK never _returns_ this — it **throws** an `Error` whose `message` is `ApiError.message`, with the `ApiError` fields assigned onto the error object via `Object.assign`. Narrow it like this:
 
 ```typescript
-import type { ApiError } from '@brain-storm/sdk';
+import type { ApiError } from '@merit/sdk';
 
 try {
   await client.courses.get(id);
@@ -446,13 +446,13 @@ interface HttpAdapter {
 
 The transport contract the resource clients depend on. All four methods must reject on a non-2xx response.
 
-> **`BrainStormClient` does not accept one.** It always constructs its own `fetch`-based adapter internally. `HttpAdapter` is exported so consumers can _describe_ a transport in their own code (for retries, logging, or a test double), but there is currently no way to inject it. Accepting an optional adapter in `BrainStormClientOptions` is a planned additive change — see [Known gaps](#known-gaps).
+> **`MeritClient` does not accept one.** It always constructs its own `fetch`-based adapter internally. `HttpAdapter` is exported so consumers can _describe_ a transport in their own code (for retries, logging, or a test double), but there is currently no way to inject it. Accepting an optional adapter in `MeritClientOptions` is a planned additive change — see [Known gaps](#known-gaps).
 
 ---
 
 ## Downstream usage cross-check
 
-Issue #766 assumed this SDK is consumed by `apps/frontend` and `packages/mobile*`. **As of this document, it is not.** Verified by searching every `.ts`/`.tsx`/`.js`/`.json` file in the repo for `@brain-storm/sdk`:
+Issue #766 assumed this SDK is consumed by `apps/frontend` and `packages/mobile*`. **As of this document, it is not.** Verified by searching every `.ts`/`.tsx`/`.js`/`.json` file in the repo for `@merit/sdk`:
 
 | Consumer              | Uses the SDK? | What it actually uses                                                                                                         |
 | --------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -468,7 +468,7 @@ The only references anywhere are `packages/sdk`'s own files and one incorrect sn
 **Re-run the cross-check** whenever the surface changes:
 
 ```bash
-grep -rn "@brain-storm/sdk" --include=*.ts --include=*.tsx --include=*.js --include=*.json . \
+grep -rn "@merit/sdk" --include=*.ts --include=*.tsx --include=*.js --include=*.json . \
   | grep -v node_modules | grep -v "^./packages/sdk/"
 ```
 
@@ -482,11 +482,11 @@ These are documented rather than fixed, because #766 is a documentation issue an
 
 | #   | Gap                                                                                                                                                                                                                           | Fix classification                                                                             |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 1   | `packages/sdk` is **not** in the root `package.json` `workspaces` array, so `npm install` never links it. `import … from '@brain-storm/sdk'` would fail to resolve today.                                                     | Build fix — no version impact.                                                                 |
+| 1   | `packages/sdk` is **not** in the root `package.json` `workspaces` array, so `npm install` never links it. `import … from '@merit/sdk'` would fail to resolve today.                                                     | Build fix — no version impact.                                                                 |
 | 2   | `package.json` declares `"generate": "node ../../scripts/generate-sdk.js"`, but the script is `scripts/generate-sdk.sh`. The npm script is broken.                                                                            | Patch.                                                                                         |
 | 3   | `scripts/generate-sdk.sh` only exports and copies `openapi.json` — it never regenerates `src/index.ts`. Despite the "auto-generated" description, **the surface is hand-maintained** and can silently drift from the backend. | Process fix; see [Keeping the surface honest](./sdk-versioning.md#keeping-the-surface-honest). |
 | 4   | `axios` is a `peerDependency` but is not imported anywhere in `src/`. Consumers are forced to install a dependency the SDK does not use.                                                                                      | Removing it is **breaking** (peer-dependency change), so it waits for the next major.          |
-| 5   | `HttpAdapter` is exported but cannot be injected into `BrainStormClient`.                                                                                                                                                     | Minor (additive optional field).                                                               |
+| 5   | `HttpAdapter` is exported but cannot be injected into `MeritClient`.                                                                                                                                                     | Minor (additive optional field).                                                               |
 | 6   | Resource client classes are not exported, so their types cannot be named downstream.                                                                                                                                          | Minor (additive export).                                                                       |
 | 7   | No `clearToken()` / `logout()` that resets client-side credentials.                                                                                                                                                           | Minor (additive method).                                                                       |
 | 8   | The SDK has no tests.                                                                                                                                                                                                         | No version impact.                                                                             |

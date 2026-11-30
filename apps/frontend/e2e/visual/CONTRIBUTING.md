@@ -1,6 +1,6 @@
 # Contributing to Visual Regression Tests
 
-Thank you for contributing to the Brain-Storm visual regression test suite! This guide will help you add new tests and maintain existing ones.
+Thank you for contributing to the Merit visual regression test suite! This guide will help you add new tests and maintain existing ones.
 
 ## Before You Start
 

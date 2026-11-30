@@ -2,7 +2,7 @@ global:
   scrape_interval: 15s
   evaluation_interval: 15s
   external_labels:
-    project: brain-storm
+    project: merit
 
 alerting:
   alertmanagers:
@@ -16,13 +16,13 @@ rule_files:
   - 'alerts/backup-rules.yml'
 
 scrape_configs:
-  - job_name: 'brain-storm-backend'
+  - job_name: 'merit-backend'
     static_configs:
       - targets: ['backend:3000']
     metrics_path: '/metrics'
     scrape_interval: 10s
 
-  - job_name: 'brain-storm-frontend'
+  - job_name: 'merit-frontend'
     metrics_path: /probe
     params:
       module: [http_2xx]
@@ -37,7 +37,7 @@ scrape_configs:
       - target_label: __address__
         replacement: blackbox-exporter:9115
 
-  - job_name: 'brain-storm-contracts'
+  - job_name: 'merit-contracts'
     static_configs:
       - targets: ['host.docker.internal:9101']
     metrics_path: '/metrics'
@@ -77,8 +77,8 @@ scrape_configs:
       module: [http_2xx]
     static_configs:
       - targets:
-          - https://api.brain-storm.example.com/v1/health/readiness
-          - https://brain-storm.example.com
+          - https://api.merit.example.com/v1/health/readiness
+          - https://merit.example.com
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target

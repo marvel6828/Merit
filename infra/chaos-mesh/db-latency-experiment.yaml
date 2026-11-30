@@ -7,12 +7,12 @@
 # (but non-500) response or a well-formed 503 ServiceUnavailable within
 # the SLA budget — the backend must NOT crash.
 #
-# Part of issue #1194 — chaos resilience testing for Brain-Storm backend.
+# Part of issue #1194 — chaos resilience testing for Merit backend.
 ##############################################################################
 apiVersion: chaos-mesh.org/v1alpha1
 kind: NetworkChaos
 metadata:
-  name: brain-storm-db-latency
+  name: merit-db-latency
   namespace: default
   labels:
     experiment: db-latency
@@ -24,7 +24,7 @@ spec:
     namespaces:
       - default
     labelSelectors:
-      app: brain-storm-backend
+      app: merit-backend
   # Target only TCP traffic destined for the Postgres pod on port 5432
   target:
     selector:
@@ -53,7 +53,7 @@ spec:
 apiVersion: chaos-mesh.org/v1alpha1
 kind: PodChaos
 metadata:
-  name: brain-storm-redis-kill
+  name: merit-redis-kill
   namespace: default
   labels:
     experiment: redis-kill
@@ -80,7 +80,7 @@ spec:
 apiVersion: chaos-mesh.org/v1alpha1
 kind: NetworkChaos
 metadata:
-  name: brain-storm-stellar-partition
+  name: merit-stellar-partition
   namespace: default
   labels:
     experiment: stellar-partition
@@ -92,7 +92,7 @@ spec:
     namespaces:
       - default
     labelSelectors:
-      app: brain-storm-backend
+      app: merit-backend
   loss:
     loss: '100'
     correlation: '100'

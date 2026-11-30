@@ -14,7 +14,7 @@ import { Footer } from '@/components/layout/Footer';
 describe('Footer', () => {
   it('renders copyright text', () => {
     render(<Footer />);
-    expect(screen.getByText(/Brain-Storm/)).toBeInTheDocument();
+    expect(screen.getByText(/Merit/)).toBeInTheDocument();
   });
 
   it('renders Docs link', () => {

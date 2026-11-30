@@ -38,7 +38,7 @@ export async function checkBiometricAvailability(): Promise<BiometricAvailabilit
  * Authenticate using biometrics
  */
 export async function authenticateWithBiometrics(
-  promptMessage: string = 'Authenticate to access Brain-Storm'
+  promptMessage: string = 'Authenticate to access Merit'
 ): Promise<BiometricResult> {
   try {
     const { available, hasHardware, isEnrolled } = await checkBiometricAvailability();
@@ -150,7 +150,7 @@ export async function unlockWithBiometrics(): Promise<BiometricResult> {
     return { success: false, error: 'Biometric auth not enabled' };
   }
 
-  const result = await authenticateWithBiometrics('Unlock Brain-Storm');
+  const result = await authenticateWithBiometrics('Unlock Merit');
   if (result.success) {
     await unlockSession();
   }

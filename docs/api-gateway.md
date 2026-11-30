@@ -2,7 +2,7 @@
 
 ## Overview
 
-Brain-Storm uses a two-layer API gateway:
+Merit uses a two-layer API gateway:
 
 1. **AWS API Gateway (HTTP API)** — Terraform-managed, terminates TLS, enforces throttling, adds CORS headers, and proxies requests to the Application Load Balancer via a VPC Link.
 2. **NestJS `GatewayModule`** — application-level gateway that registers route definitions, enforces per-route authentication requirements, and logs every request/response with latency.
@@ -128,6 +128,6 @@ GET /v1/gateway/routes          (admin JWT required)
 
 Each request carries an `x-request-id` header injected by API Gateway. The NestJS interceptor logs this as `requestId`. Use it to correlate:
 
-- AWS API Gateway access logs (`/aws/apigateway/{env}-brain-storm`)
+- AWS API Gateway access logs (`/aws/apigateway/{env}-merit`)
 - Application logs (CloudWatch / Sentry)
 - Audit logs (`audit_logs.metadata.requestId`)

@@ -372,7 +372,7 @@ describe('StellarService', () => {
         networkPassphrase: 'TESTNET',
       });
       expect(addOperation).toHaveBeenCalledWith({
-        name: 'brain-storm:credential:course-1',
+        name: 'merit:credential:course-1',
         value: 'GDEST',
       });
       expect(setTimeout).toHaveBeenCalledWith(30);

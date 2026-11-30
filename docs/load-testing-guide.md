@@ -1,6 +1,6 @@
 # Load Testing Guide
 
-This guide covers load testing for Brain-Storm using k6, including realistic user journey scenarios, performance analysis, and automated CI/CD integration.
+This guide covers load testing for Merit using k6, including realistic user journey scenarios, performance analysis, and automated CI/CD integration.
 
 ## 📋 Table of Contents
 
@@ -16,7 +16,7 @@ This guide covers load testing for Brain-Storm using k6, including realistic use
 
 ## Overview
 
-Load testing ensures the Brain-Storm platform can handle expected (and unexpected) traffic loads while maintaining acceptable performance. We use k6 for load testing with automated nightly runs against staging and on-demand tests for production.
+Load testing ensures the Merit platform can handle expected (and unexpected) traffic loads while maintaining acceptable performance. We use k6 for load testing with automated nightly runs against staging and on-demand tests for production.
 
 ## Prerequisites
 
@@ -282,7 +282,7 @@ load-tests:
 
 ```bash
 # Run load tests daily at 2 AM
-0 2 * * * cd /path/to/brain-storm && ./scripts/load-tests/run-all-tests.sh
+0 2 * * * cd /path/to/merit && ./scripts/load-tests/run-all-tests.sh
 ```
 
 ## Troubleshooting

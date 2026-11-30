@@ -69,7 +69,7 @@ describe('Unused Dependencies Cleanup - Issue #1120', () => {
   it('should have workspace dependencies', () => {
     const pkg = getPackageJson();
     const monoDeps = Object.keys(pkg.dependencies || {}).filter((d) =>
-      d.startsWith('@brain-storm/')
+      d.startsWith('@merit/')
     );
     expect(monoDeps.length).toBeGreaterThan(0);
   });

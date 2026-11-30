@@ -11,8 +11,8 @@ extern crate std;
 
 use soroban_sdk::{contract, contractimpl, Address, Env, String, Vec};
 
-use brain_storm_shared::events::emit_contract_event;
-use brain_storm_shared::init::{ensure_not_initialized, set_initialized};
+use merit_shared::events::emit_contract_event;
+use merit_shared::init::{ensure_not_initialized, set_initialized};
 
 mod fees;
 mod listing;

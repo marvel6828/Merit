@@ -18,7 +18,7 @@
   <rect width="960" height="720" fill="#f8fafc" rx="12"/>
 
   <!-- Title -->
-  <text x="480" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Brain-Storm — System Architecture</text>
+  <text x="480" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Merit — System Architecture</text>
 
   <!-- ═══════════════════════════════════════════════════════ -->
   <!-- LAYER 1: CLIENT -->

@@ -1,4 +1,4 @@
-import { getStellarNetworkConfig } from '@brain-storm/sdk';
+import { getStellarNetworkConfig } from '@merit/sdk';
 import { describe, it, expect } from 'vitest';
 
 import { assertNetworkConsistency } from '../network-consistency';

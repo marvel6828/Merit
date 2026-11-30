@@ -1,6 +1,6 @@
 # Frontend Testing Guide
 
-Comprehensive guide for unit testing React components and hooks in the Brain-Storm platform.
+Comprehensive guide for unit testing React components and hooks in the Merit platform.
 
 ## Table of Contents
 
@@ -750,4 +750,4 @@ For help with testing:
 ---
 
 **Last Updated**: 2026-06-29  
-**Maintainer**: Brain-Storm Frontend Team
+**Maintainer**: Merit Frontend Team

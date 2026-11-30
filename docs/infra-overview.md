@@ -1,12 +1,12 @@
 # Infrastructure & Deployment Topology Overview
 
-This document describes the end-to-end infrastructure topology, orchestration, monitoring, logging, and deployment workflows for the **Brain-Storm** platform.
+This document describes the end-to-end infrastructure topology, orchestration, monitoring, logging, and deployment workflows for the **Merit** platform.
 
 ---
 
 ## 1. System Architecture & Service Topology
 
-The Brain-Storm platform spans multiple layers:
+The Merit platform spans multiple layers:
 
 1. **Edge & Ingress**: Route 53, CloudFront CDN, API Gateway / Application Load Balancer (ALB).
 2. **Compute / Orchestration**: Containerized Next.js Frontend and NestJS Backend deployed on AWS ECS / Kubernetes via Helm.
@@ -136,7 +136,7 @@ infra/
 │       ├── cost-analysis/    # AWS Budgets and cost threshold alert configuration
 │       └── savings-plans/    # Reserved instances and Savings Plans commitments
 ├── helm/                     # Kubernetes Deployment Manifests (Helm)
-│   └── brain-storm/          # Umbrella chart for backend, frontend & workers
+│   └── merit/          # Umbrella chart for backend, frontend & workers
 ├── monitoring/               # Metrics collection, alerting & dashboards
 │   ├── prometheus/           # Prometheus server config and scrape targets
 │   ├── alertmanager/         # Alert notification routing & receivers
@@ -174,7 +174,7 @@ infra/
 
 ## 4. Helm Deployment & Kubernetes Topology
 
-The `infra/helm/brain-storm` chart coordinates container orchestration:
+The `infra/helm/merit` chart coordinates container orchestration:
 
 - **Backend Deployment**: Configured with Horizontal Pod Autoscaler (HPA) targeting 70% CPU and 80% memory utilization. Liveness probe targets `/v1/health/liveness` and readiness probe targets `/v1/health/readiness`.
 - **Frontend Deployment**: Configured with rolling updates, Next.js cache volume mounts, and health checks on `/api/health`.

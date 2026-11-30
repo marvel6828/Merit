@@ -1,6 +1,6 @@
 'use client';
 
-import type { Exercise, TestResult, ExerciseResult } from '@brain-storm/types';
+import type { Exercise, TestResult, ExerciseResult } from '@merit/types';
 import { useCallback, useState } from 'react';
 
 import { Badge } from '@/components/ui/Badge';

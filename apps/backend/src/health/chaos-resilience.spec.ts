@@ -12,7 +12,7 @@ import {
  * ─────────────────────────────────────────────────────────────────────────────
  * WHAT THIS TESTS
  * ─────────────────────────────────────────────────────────────────────────────
- * This test suite asserts that the Brain-Storm backend degrades gracefully
+ * This test suite asserts that the Merit backend degrades gracefully
  * when its dependencies (PostgreSQL, Redis, Stellar Horizon) experience
  * failures.  It is designed for two execution modes:
  *

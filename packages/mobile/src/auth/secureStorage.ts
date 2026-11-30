@@ -21,7 +21,7 @@ export type SecureKey = (typeof KEYS)[keyof typeof KEYS];
 export async function setSecureItem(key: SecureKey, value: string): Promise<void> {
   try {
     await SecureStore.setItemAsync(key, value, {
-      keychainService: 'brain-storm',
+      keychainService: 'merit',
     });
   } catch (error) {
     console.error('Failed to store secure item:', error);
@@ -35,7 +35,7 @@ export async function setSecureItem(key: SecureKey, value: string): Promise<void
 export async function getSecureItem(key: SecureKey): Promise<string | null> {
   try {
     return await SecureStore.getItemAsync(key, {
-      keychainService: 'brain-storm',
+      keychainService: 'merit',
     });
   } catch (error) {
     console.error('Failed to get secure item:', error);
@@ -49,7 +49,7 @@ export async function getSecureItem(key: SecureKey): Promise<string | null> {
 export async function deleteSecureItem(key: SecureKey): Promise<void> {
   try {
     await SecureStore.deleteItemAsync(key, {
-      keychainService: 'brain-storm',
+      keychainService: 'merit',
     });
   } catch (error) {
     console.error('Failed to delete secure item:', error);

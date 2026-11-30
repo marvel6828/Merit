@@ -1,7 +1,7 @@
 // Fee Management Module (Issue #1002)
 // Handles fee collection and accounting
 
-use brain_storm_shared::{access, reentrancy, ttl};
+use merit_shared::{access, reentrancy, ttl};
 use soroban_sdk::{symbol_short, Address, Env};
 
 use crate::types::{DataKey, PoolConfig};

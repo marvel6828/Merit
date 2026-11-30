@@ -9,9 +9,9 @@ use soroban_sdk::{contract, contractimpl, Address, Env, String, Symbol, Vec};
 mod types;
 pub use types::*;
 
-use brain_storm_shared::pagination::{paginate, MAX_PAGE_SIZE};
-use brain_storm_shared::{access, events, init, validation};
-use brain_storm_shared::constants::{
+use merit_shared::pagination::{paginate, MAX_PAGE_SIZE};
+use merit_shared::{access, events, init, validation};
+use merit_shared::constants::{
     STORAGE_TTL_EXTEND_TO as TTL_EXTEND_TO, STORAGE_TTL_THRESHOLD as TTL_THRESHOLD,
 };
 

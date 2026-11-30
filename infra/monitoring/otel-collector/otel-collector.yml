@@ -24,7 +24,7 @@ exporters:
   # Export metrics to Prometheus (pull via /metrics on :8888)
   prometheus:
     endpoint: '0.0.0.0:8888'
-    namespace: brainstorm
+    namespace: merit
 
   # Debug logging (disable in production)
   debug:

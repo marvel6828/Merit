@@ -53,10 +53,10 @@ Highest-density files: `apps/backend/src/auth/auth.service.ts` (9),
 | external after sibling `./` | 83 | `apps/backend/src/analytics/analytics.service.spec.ts:15` — `'typeorm'` after a relative import |
 | external after parent `../` | 42 | `apps/backend/src/audit/audit.controller.ts:2` — `'@nestjs/common'` after `'./audit.controller'`-style parent imports |
 | sibling `./` after unmatched `@/` | 41 | `apps/frontend/src/app/[locale]/profile/page.tsx:9` — `'./WalletSection'` after `'@/...'` |
-| external after `@brain-storm/` | 6 | `apps/backend/src/enrollments/enrollments.service.fixtures.spec.ts:16` — `'@nestjs/testing'` after `'@brain-storm/types'` |
-| `@brain-storm/` after unmatched `@/` | 2 | `apps/frontend/src/components/exercise/ExerciseRunner.tsx:9` — `'@brain-storm/types'` after `'@/...'` |
-| `@brain-storm/` after parent | 1 | `apps/backend/src/config/__tests__/network-consistency.test.ts:3` — `'@brain-storm/sdk'` after `'../network-consistency'` |
-| `@brain-storm/` after sibling | 1 | `apps/backend/src/grants/grants.service.ts:14` — `'@brain-storm/types'` after `'./...'` |
+| external after `@merit/` | 6 | `apps/backend/src/enrollments/enrollments.service.fixtures.spec.ts:16` — `'@nestjs/testing'` after `'@merit/types'` |
+| `@merit/` after unmatched `@/` | 2 | `apps/frontend/src/components/exercise/ExerciseRunner.tsx:9` — `'@merit/types'` after `'@/...'` |
+| `@merit/` after parent | 1 | `apps/backend/src/config/__tests__/network-consistency.test.ts:3` — `'@merit/sdk'` after `'../network-consistency'` |
+| `@merit/` after sibling | 1 | `apps/backend/src/grants/grants.service.ts:14` — `'@merit/types'` after `'./...'` |
 
 Note on `@/`: the current ESLint groups have no `^@/` regex, so those imports
 fall into the unmatched tail group and must sort *after* `./` relatives. This is
@@ -69,7 +69,7 @@ the frontend files must be re-sorted again.
 | File:line | Duplicated module |
 | --- | --- |
 | `apps/backend/src/analytics/admin-analytics.controller.ts:6` | `../auth/roles.guard` (first at :5) |
-| `apps/backend/src/analytics/admin-analytics.dto.ts:45` | `@brain-storm/types` (first at :3) |
+| `apps/backend/src/analytics/admin-analytics.dto.ts:45` | `@merit/types` (first at :3) |
 | `apps/backend/src/analytics/platform-analytics.service.ts:5` | `typeorm` (first at :3) |
 | `apps/backend/src/audit/admin-audit.interceptor.ts:5` | `rxjs` (first at :3) |
 | `apps/backend/src/bookings/bookings.controller.ts:17` | `@nestjs/swagger` (first at :14) |
@@ -88,7 +88,7 @@ the frontend files must be re-sorted again.
 | `apps/frontend/src/__tests__/components/gamification/GamificationComponents.test.tsx:6` | `@/components/gamification/BadgeGrid` (first at :5) |
 | `apps/frontend/src/__tests__/store/app.store.test.ts:15` | `@/store/app.store` (first at :14) |
 | `apps/frontend/src/components/gamification/BadgeGrid.stories.tsx:3` | `./BadgeGrid` (first at :2) |
-| `apps/frontend/src/services/disputeResolutionService.ts:2` | `@brain-storm/types` (first at :1) |
+| `apps/frontend/src/services/disputeResolutionService.ts:2` | `@merit/types` (first at :1) |
 
 All duplicates were value+named or type+named specifier pairs; they were merged
 into the first import (type specifiers kept via inline `type` modifiers), with
@@ -98,8 +98,8 @@ the specifier sets verified unchanged.
 
 | File | Baseline state | Action |
 | --- | --- | --- |
-| `apps/backend/tsconfig.json:15-20` | `@brain-storm/types`, `@brain-storm/sdk` (exact + `/*`) — canonical | unchanged |
-| `apps/frontend/tsconfig.json:29` | only `@/*`; source imports `@brain-storm/types` (incl. `/test-utils`) and `@brain-storm/sdk` | added `types`, `types/*`, `sdk`, `sdk/*` → `../../packages/{types,sdk}/src` |
+| `apps/backend/tsconfig.json:15-20` | `@merit/types`, `@merit/sdk` (exact + `/*`) — canonical | unchanged |
+| `apps/frontend/tsconfig.json:29` | only `@/*`; source imports `@merit/types` (incl. `/test-utils`) and `@merit/sdk` | added `types`, `types/*`, `sdk`, `sdk/*` → `../../packages/{types,sdk}/src` |
 | `packages/api/tsconfig.json` | no `baseUrl`/`paths` | added `baseUrl: "."` + `types`, `types/*`, `sdk`, `sdk/*` → `../{types,sdk}/src` |
 | `packages/sdk/tsconfig.json` | no `paths` | added `baseUrl: "."` + `types`, `sdk` (+ wildcards) → `../types/src`, `./src` |
 | `packages/types/tsconfig.json` | no `paths` | added `baseUrl: "."` + `types`, `sdk` (+ wildcards) → `./src`, `../sdk/src` |
@@ -133,13 +133,13 @@ a directory that does not exist.
    alphabetical order is enforced for changed files; ESLint remains the
    authoritative check when dependencies are installed.
 4. **`apps/backend/src/common/errors/{__tests__/schema.integration.test.ts,contract-error.map.ts,unified-error.adapter.ts}`**
-   import `@brain-storm/types/src/error.types`. With the backend alias
-   `@brain-storm/types/* → ../../packages/types/src/*` this maps to the
+   import `@merit/types/src/error.types`. With the backend alias
+   `@merit/types/* → ../../packages/types/src/*` this maps to the
    non-existent `packages/types/src/src/error.types`; it only resolves through
    the workspace symlink under legacy Node resolution, and the package
    `exports` map does not list this subpath. Changing the specifier could break
    that resolution, so it is deferred rather than guessed.
-5. **`packages/app/src/lib/transactions.ts:10,13`** uses `@brain-storm/types`,
+5. **`packages/app/src/lib/transactions.ts:10,13`** uses `@merit/types`,
    but `packages/app` has no tsconfig at all. Creating a new project config is
    outside "standardize existing tsconfigs" and is deferred.
 6. **`packages/mobile/tsconfig.jest.json:2`** extends `./tsconfig.json`, which is

@@ -6,7 +6,7 @@
 #     import/order with alphabetize asc (case-insensitive) and pathGroups
 #     that place "@/**" in the internal group for the frontend.
 #   - the root .eslintrc.js (used by packages/*) uses simple-import-sort
-#     with groups: external, @brain-storm/, parent, sibling, other.
+#     with groups: external, @merit/, parent, sibling, other.
 #
 # Usage:
 #   ./scripts/check-import-order.sh            # check all tracked sources
@@ -63,7 +63,7 @@ function modeFor(f) {
 }
 function groupOf(src, mode) {
   if (mode === 'root') {
-    if (/^@brain-storm\//.test(src)) return 1;
+    if (/^@merit\//.test(src)) return 1;
     if (/^\.\.(?!\/?$)/.test(src) || /^\.\.\/?$/.test(src)) return 2;
     if (/^\./.test(src)) return 3;
     if (/^@?\w/.test(src)) return 0;
@@ -77,7 +77,7 @@ function groupOf(src, mode) {
   return 1;
 }
 function label(g, mode) {
-  if (mode === 'root') return ['external', '@brain-storm/', 'parent (../)', 'sibling (./)', 'other'][g];
+  if (mode === 'root') return ['external', '@merit/', 'parent (../)', 'sibling (./)', 'other'][g];
   return ['builtin', 'external', 'internal', 'parent (../)', 'sibling (./)', 'index'][g];
 }
 function parseImports(text) {

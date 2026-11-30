@@ -3,7 +3,7 @@
 import { useForm, type UseFormReturn, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import type { ListingFormData } from '@brain-storm/types';
+import type { ListingFormData } from '@merit/types';
 
 /**
  * Shared Listing Form Validation Schema.
@@ -34,7 +34,7 @@ export const listingSchema = z.object({
     .default(0),
 });
 
-export type { ListingFormData, ListingCurrency } from '@brain-storm/types';
+export type { ListingFormData, ListingCurrency } from '@merit/types';
 
 export interface UseListingFormOptions {
   defaultValues?: Partial<ListingFormData>;

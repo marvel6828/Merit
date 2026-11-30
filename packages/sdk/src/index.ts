@@ -1,23 +1,23 @@
 /**
- * Brain-Storm API TypeScript SDK.
+ * Merit API TypeScript SDK.
  *
- * A dependency-free, fully-typed client for the Brain-Storm REST API. The type
+ * A dependency-free, fully-typed client for the Merit REST API. The type
  * definitions mirror the backend's OpenAPI spec; the client itself is
  * hand-maintained in this file (see `docs/api/sdk-reference.md` for how the two
  * stay in step).
  *
  * Every export in this module is public API and governed by the versioning
  * policy in `docs/api/sdk-versioning.md`. Anything not exported from here —
- * including the per-resource client classes reachable via `BrainStormClient` —
+ * including the per-resource client classes reachable via `MeritClient` —
  * is internal and may change in any release.
  *
  * @packageDocumentation
  *
  * @example Basic usage
  * ```typescript
- * import { BrainStormClient } from '@brain-storm/sdk';
+ * import { MeritClient } from '@merit/sdk';
  *
- * const client = new BrainStormClient({ baseURL: 'https://api.brain-storm.com' });
+ * const client = new MeritClient({ baseURL: 'https://api.brain-storm.com' });
  * const { access_token } = await client.auth.login({
  *   email: 'user@example.com',
  *   password: 'secret',
@@ -30,7 +30,7 @@
 // ─── Request / Response types ────────────────────────────────────────────────
 
 /**
- * Credentials for {@link BrainStormClient.auth}`.login`.
+ * Credentials for {@link MeritClient.auth}`.login`.
  *
  * @remarks
  * `mfa_token` is required only for accounts with multi-factor authentication
@@ -45,7 +45,7 @@ export interface LoginDto {
   mfa_token?: string;
 }
 
-/** Payload for creating a new account via {@link BrainStormClient.auth}`.register`. */
+/** Payload for creating a new account via {@link MeritClient.auth}`.register`. */
 export interface RegisterDto {
   /** Email address; must be unique across the platform. */
   email: string;
@@ -57,7 +57,7 @@ export interface RegisterDto {
  * Token pair returned by `register` and `login`.
  *
  * @remarks
- * Pass `access_token` to {@link BrainStormClient.setToken} to authenticate
+ * Pass `access_token` to {@link MeritClient.setToken} to authenticate
  * subsequent calls. Store `refresh_token` securely — it is the argument to
  * `auth.logout`.
  */
@@ -86,7 +86,7 @@ export interface CourseDto {
   createdAt: string;
 }
 
-/** Payload for {@link BrainStormClient.courses}`.create`. Requires an instructor or admin role. */
+/** Payload for {@link MeritClient.courses}`.create`. Requires an instructor or admin role. */
 export interface CreateCourseDto {
   title: string;
   description: string;
@@ -98,7 +98,7 @@ export interface CreateCourseDto {
 }
 
 /**
- * Payload for {@link BrainStormClient.courses}`.update`.
+ * Payload for {@link MeritClient.courses}`.update`.
  *
  * @remarks
  * A partial update — omitted fields are left unchanged. Note that unlike
@@ -125,7 +125,7 @@ export interface CourseListResponse {
   limit: number;
 }
 
-/** Filters for {@link BrainStormClient.courses}`.list`. All fields are optional. */
+/** Filters for {@link MeritClient.courses}`.list`. All fields are optional. */
 export interface CourseQueryParams {
   /** Free-text search across title and description. */
   search?: string;
@@ -136,7 +136,7 @@ export interface CourseQueryParams {
   limit?: number;
 }
 
-/** Payload for {@link BrainStormClient.progress}`.record`. */
+/** Payload for {@link MeritClient.progress}`.record`. */
 export interface RecordProgressDto {
   /** UUID of the course being progressed. */
   courseId: string;
@@ -188,7 +188,7 @@ export interface UserDto {
   createdAt: string;
 }
 
-/** Payload for {@link BrainStormClient.users}`.updateProfile`. A partial update. */
+/** Payload for {@link MeritClient.users}`.updateProfile`. A partial update. */
 export interface UpdateUserDto {
   username?: string;
   /** Absolute URL of the avatar image. */
@@ -298,7 +298,7 @@ export function getStellarNetworkConfig(network: string | null | undefined): Ste
  *
  * @remarks
  * Exported so consumers can describe a transport in their own code — for
- * retries, logging, or a test double. Note that {@link BrainStormClient} does
+ * retries, logging, or a test double. Note that {@link MeritClient} does
  * **not** currently accept one: it always constructs its own `fetch`-based
  * adapter. Accepting an injected adapter is a planned additive change.
  *
@@ -318,7 +318,7 @@ export interface HttpAdapter {
 // ─── Default fetch-based HTTP client ──────────────────────────────────────────
 
 /**
- * `fetch`-based {@link HttpAdapter} used by {@link BrainStormClient}.
+ * `fetch`-based {@link HttpAdapter} used by {@link MeritClient}.
  *
  * @internal Not exported. Requires a global `fetch` (Node 18+, or a polyfill).
  */
@@ -391,7 +391,7 @@ class FetchHttpAdapter implements HttpAdapter {
 // ─── Resource clients ─────────────────────────────────────────────────────────
 
 /**
- * Authentication endpoints. Reached via {@link BrainStormClient.auth}.
+ * Authentication endpoints. Reached via {@link MeritClient.auth}.
  *
  * @remarks
  * This class is intentionally not exported; treat `client.auth` as its only
@@ -415,7 +415,7 @@ class AuthClient {
    *
    * @remarks
    * Does **not** set the token on the client — call
-   * {@link BrainStormClient.setToken} with the returned `access_token`.
+   * {@link MeritClient.setToken} with the returned `access_token`.
    *
    * @throws An `Error` carrying {@link ApiError} fields; `statusCode` is `401`
    * for bad credentials or a missing/incorrect `mfa_token`.
@@ -439,7 +439,7 @@ class AuthClient {
 }
 
 /**
- * Course catalogue and authoring endpoints. Reached via {@link BrainStormClient.courses}.
+ * Course catalogue and authoring endpoints. Reached via {@link MeritClient.courses}.
  *
  * @remarks Not exported; `client.courses` is the entry point.
  */
@@ -512,7 +512,7 @@ class CoursesClient {
 }
 
 /**
- * Learner progress endpoints. Reached via {@link BrainStormClient.progress}.
+ * Learner progress endpoints. Reached via {@link MeritClient.progress}.
  *
  * @remarks Not exported; `client.progress` is the entry point.
  */
@@ -543,7 +543,7 @@ class ProgressClient {
 }
 
 /**
- * User profile endpoints. Reached via {@link BrainStormClient.users}.
+ * User profile endpoints. Reached via {@link MeritClient.users}.
  *
  * @remarks Not exported; `client.users` is the entry point.
  */
@@ -573,7 +573,7 @@ class UsersClient {
 }
 
 /**
- * Stellar read endpoints. Reached via {@link BrainStormClient.stellar}.
+ * Stellar read endpoints. Reached via {@link MeritClient.stellar}.
  *
  * @remarks
  * Read-only. This SDK does **not** build, sign or submit Stellar or Soroban
@@ -601,10 +601,10 @@ class StellarClient {
 
 // ─── Main SDK client ──────────────────────────────────────────────────────────
 
-/** Constructor options for {@link BrainStormClient}. */
-export interface BrainStormClientOptions {
+/** Constructor options for {@link MeritClient}. */
+export interface MeritClientOptions {
   /**
-   * Base URL of the Brain-Storm API, e.g. `'https://api.brain-storm.com'`.
+   * Base URL of the Merit API, e.g. `'https://api.brain-storm.com'`.
    *
    * @remarks
    * Must **not** include the `/v1` prefix or a trailing slash — the SDK appends
@@ -616,23 +616,23 @@ export interface BrainStormClientOptions {
    *
    * @remarks
    * Use this when restoring a persisted session. For a fresh login, call
-   * {@link BrainStormClient.setToken} with the token from `auth.login`.
+   * {@link MeritClient.setToken} with the token from `auth.login`.
    */
   token?: string;
 }
 
 /**
- * Brain-Storm API client — the SDK's single entry point.
+ * Merit API client — the SDK's single entry point.
  *
  * @remarks
  * Groups the API by resource. Each namespace shares one HTTP adapter, so
- * {@link BrainStormClient.setToken} authenticates all of them at once.
+ * {@link MeritClient.setToken} authenticates all of them at once.
  *
  * Requires a global `fetch`: any browser, Node 18+, or React Native.
  *
  * @example
  * ```typescript
- * const client = new BrainStormClient({ baseURL: 'http://localhost:3000' });
+ * const client = new MeritClient({ baseURL: 'http://localhost:3000' });
  * const { access_token } = await client.auth.login({
  *   email: 'user@example.com',
  *   password: 'pass',
@@ -641,7 +641,7 @@ export interface BrainStormClientOptions {
  * const courses = await client.courses.list({ level: 'beginner' });
  * ```
  */
-export class BrainStormClient {
+export class MeritClient {
   /** Registration, login and logout. */
   readonly auth: AuthClient;
   /** Course catalogue reads plus authoring writes. */
@@ -656,9 +656,9 @@ export class BrainStormClient {
   private readonly httpAdapter: FetchHttpAdapter;
 
   /**
-   * @param options - See {@link BrainStormClientOptions}. `baseURL` is required.
+   * @param options - See {@link MeritClientOptions}. `baseURL` is required.
    */
-  constructor(options: BrainStormClientOptions) {
+  constructor(options: MeritClientOptions) {
     this.httpAdapter = new FetchHttpAdapter(options.baseURL, options.token);
     this.auth = new AuthClient(this.httpAdapter);
     this.courses = new CoursesClient(this.httpAdapter);
@@ -680,5 +680,5 @@ export class BrainStormClient {
   }
 }
 
-/** Convenience default export, identical to the named {@link BrainStormClient}. */
-export default BrainStormClient;
+/** Convenience default export, identical to the named {@link MeritClient}. */
+export default MeritClient;

@@ -1,6 +1,6 @@
 # Shared Test Factories
 
-This directory provides shared test factory helpers for the Brain-Storm monorepo, closing #1031.
+This directory provides shared test factory helpers for the Merit monorepo, closing #1031.
 
 ## Available Factories
 
@@ -26,7 +26,7 @@ import {
   CredentialFactory,
   ProgressFactory,
   PaymentFactory,
-} from '@brain-storm/types/test-utils';
+} from '@merit/types/test-utils';
 
 // Create a single object with defaults
 const user = UserFactory.create();
@@ -52,7 +52,7 @@ const payment = PaymentFactory.create({ userId, courseId, amount: 4999 });
 Stellar fixtures are also available for wallet and credential tests:
 
 ```typescript
-import { OnChainCredentialFactory, StellarBalanceFactory } from '@brain-storm/types/test-utils';
+import { OnChainCredentialFactory, StellarBalanceFactory } from '@merit/types/test-utils';
 
 const balance = StellarBalanceFactory.create({ asset_type: 'credit_alphanum4', asset_code: 'BST' });
 const credential = OnChainCredentialFactory.create({ courseId: 'course-456' });
@@ -70,7 +70,7 @@ const credential = OnChainCredentialFactory.create({ courseId: 'course-456' });
 
 ## Deterministic time and randomness (`#1531`)
 
-`@brain-storm/types/test-utils` also exports framework-agnostic helpers so a
+`@merit/types/test-utils` also exports framework-agnostic helpers so a
 suite never has to read the wall clock or call `Math.random` directly:
 
 ```typescript
@@ -79,7 +79,7 @@ import {
   SeededRandom,
   installDeterminism,
   withDeterminism,
-} from '@brain-storm/types/test-utils';
+} from '@merit/types/test-utils';
 
 const harness = installDeterminism({ now: '2024-01-01T00:00:00Z', seed: 42 });
 try {

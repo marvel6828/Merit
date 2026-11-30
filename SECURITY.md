@@ -9,7 +9,7 @@
 
 ## Responsible Disclosure Policy
 
-Brain-Storm takes security seriously. If you discover a potential vulnerability, we ask that you follow responsible disclosure:
+Merit takes security seriously. If you discover a potential vulnerability, we ask that you follow responsible disclosure:
 
 1. **Do not open a public GitHub issue** for security vulnerabilities.
 2. **Email us privately** at `security@brainstorm.app` with:
@@ -62,4 +62,4 @@ The following are **out of scope**:
 - MFA (TOTP) support for user accounts.
 - Helmet and CORS configured on the API.
 
-Thank you for helping keep Brain-Storm and its users safe!
+Thank you for helping keep Merit and its users safe!

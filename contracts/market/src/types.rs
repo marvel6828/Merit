@@ -1,6 +1,6 @@
 use soroban_sdk::{contracterror, contracttype, symbol_short, Address, String, Symbol};
 
-use brain_storm_shared::errors::SharedError;
+use merit_shared::errors::SharedError;
 
 #[contracterror]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, PartialOrd, Ord)]

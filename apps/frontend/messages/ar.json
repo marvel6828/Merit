@@ -1,6 +1,6 @@
 {
   "nav": {
-    "brand": "Brain-Storm",
+    "brand": "Merit",
     "courses": "الدورات",
     "dashboard": "لوحة التحكم",
     "credentials": "الشهادات",
@@ -17,7 +17,7 @@
     "siteNav": "التنقل في الموقع"
   },
   "home": {
-    "title": "Brain-Storm",
+    "title": "Merit",
     "description": "منصة تعليم البلوكتشين المبنية على شبكة Stellar. احصل على شهادات قابلة للتحقق على السلسلة أثناء تعلمك.",
     "browseCourses": "استعرض الدورات",
     "getStarted": "البدء الآن"

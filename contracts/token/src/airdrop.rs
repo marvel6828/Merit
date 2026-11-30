@@ -1,5 +1,5 @@
 use soroban_sdk::{contracttype, symbol_short, Address, Env, Symbol, Vec};
-use brain_storm_shared::access;
+use merit_shared::access;
 
 #[contracttype]
 #[derive(Clone)]

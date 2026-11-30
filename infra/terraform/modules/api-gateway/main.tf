@@ -1,7 +1,7 @@
 resource "aws_apigatewayv2_api" "main" {
-  name          = "${var.environment}-brain-storm-api"
+  name          = "${var.environment}-merit-api"
   protocol_type = "HTTP"
-  description   = "Brain-Storm HTTP API Gateway"
+  description   = "Merit HTTP API Gateway"
 
   cors_configuration {
     allow_origins = var.cors_allow_origins
@@ -38,7 +38,7 @@ resource "aws_apigatewayv2_stage" "default" {
 
 # VPC link to reach private ECS services
 resource "aws_apigatewayv2_vpc_link" "main" {
-  name               = "${var.environment}-brain-storm-vpc-link"
+  name               = "${var.environment}-merit-vpc-link"
   security_group_ids = [aws_security_group.vpc_link.id]
   subnet_ids         = var.private_subnet_ids
 
@@ -48,7 +48,7 @@ resource "aws_apigatewayv2_vpc_link" "main" {
 }
 
 resource "aws_security_group" "vpc_link" {
-  name        = "${var.environment}-brain-storm-apigw-vpc-link-sg"
+  name        = "${var.environment}-merit-apigw-vpc-link-sg"
   description = "Security group for API Gateway VPC Link"
   vpc_id      = var.vpc_id
 
@@ -60,7 +60,7 @@ resource "aws_security_group" "vpc_link" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-apigw-vpc-link-sg"
+    Name        = "${var.environment}-merit-apigw-vpc-link-sg"
     Environment = var.environment
   }
 }
@@ -107,7 +107,7 @@ resource "aws_apigatewayv2_authorizer" "jwt" {
   api_id           = aws_apigatewayv2_api.main.id
   authorizer_type  = "JWT"
   identity_sources = ["$request.header.Authorization"]
-  name             = "${var.environment}-brain-storm-jwt-authorizer"
+  name             = "${var.environment}-merit-jwt-authorizer"
 
   jwt_configuration {
     audience = var.jwt_audience
@@ -117,7 +117,7 @@ resource "aws_apigatewayv2_authorizer" "jwt" {
 
 # CloudWatch log group for API Gateway access logs
 resource "aws_cloudwatch_log_group" "api_gateway" {
-  name              = "/aws/apigateway/${var.environment}-brain-storm"
+  name              = "/aws/apigateway/${var.environment}-merit"
   retention_in_days = 90
 
   tags = {
@@ -128,7 +128,7 @@ resource "aws_cloudwatch_log_group" "api_gateway" {
 
 # Usage plan / throttling alarm
 resource "aws_cloudwatch_metric_alarm" "high_4xx" {
-  alarm_name          = "${var.environment}-brain-storm-apigw-4xx-high"
+  alarm_name          = "${var.environment}-merit-apigw-4xx-high"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 2
   metric_name         = "4XXError"
@@ -150,7 +150,7 @@ resource "aws_cloudwatch_metric_alarm" "high_4xx" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "high_5xx" {
-  alarm_name          = "${var.environment}-brain-storm-apigw-5xx-high"
+  alarm_name          = "${var.environment}-merit-apigw-5xx-high"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 2
   metric_name         = "5XXError"

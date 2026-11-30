@@ -1,7 +1,7 @@
 locals {
   repositories = {
-    backend  = "${var.environment}-brain-storm-backend"
-    frontend = "${var.environment}-brain-storm-frontend"
+    backend  = "${var.environment}-merit-backend"
+    frontend = "${var.environment}-merit-frontend"
   }
 }
 

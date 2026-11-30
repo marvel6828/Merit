@@ -1,4 +1,4 @@
-import type { StellarBalance } from '@brain-storm/types';
+import type { StellarBalance } from '@merit/types';
 
 export const MOCK_STELLAR_PUBLIC_KEY = 'GB' + 'A'.repeat(54);
 export const MOCK_STELLAR_TX_HASH = 'mock-stellar-transaction';

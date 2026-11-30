@@ -2,7 +2,7 @@
 
 ## Overview
 
-Performance testing ensures the Brain-Storm platform meets response time and throughput requirements under various load conditions. Tests include baselines, stress testing, and soak testing.
+Performance testing ensures the Merit platform meets response time and throughput requirements under various load conditions. Tests include baselines, stress testing, and soak testing.
 
 ## Running Tests
 

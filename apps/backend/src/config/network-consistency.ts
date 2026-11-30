@@ -9,7 +9,7 @@
  *
  * Called from the app bootstrap so a mismatched deployment refuses to start.
  */
-import { getStellarNetworkConfig, type StellarNetwork } from '@brain-storm/sdk';
+import { getStellarNetworkConfig, type StellarNetwork } from '@merit/sdk';
 
 export interface NetworkInputs {
   network?: string | null;

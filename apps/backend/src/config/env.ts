@@ -45,14 +45,14 @@ export const env: BootstrapEnv = {
   databasePort: parseInt(process.env.DATABASE_PORT || '5432', 10),
   databaseUser: process.env.DATABASE_USER,
   databasePassword: process.env.DATABASE_PASSWORD,
-  databaseName: process.env.DATABASE_NAME || 'brain-storm',
+  databaseName: process.env.DATABASE_NAME || 'merit',
 
   dbPoolMax: parseInt(process.env.DB_POOL_MAX || '20', 10),
   dbPoolMin: parseInt(process.env.DB_POOL_MIN || '5', 10),
   dbAcquireTimeout: parseInt(process.env.DB_ACQUIRE_TIMEOUT || '30000', 10),
   dbIdleTimeout: parseInt(process.env.DB_IDLE_TIMEOUT || '10000', 10),
 
-  otelServiceName: process.env.OTEL_SERVICE_NAME ?? 'brain-storm-api',
+  otelServiceName: process.env.OTEL_SERVICE_NAME ?? 'merit-api',
   otelEndpoint: process.env.OTEL_EXPORTER_OTLP_ENDPOINT ?? 'http://localhost:4318',
   otelTracesSampler: parseFloat(process.env.OTEL_TRACES_SAMPLER_ARG ?? '0.1'),
 };

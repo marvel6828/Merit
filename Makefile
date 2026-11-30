@@ -1,7 +1,7 @@
 .PHONY: setup dev test build lint lint-complexity lint-commit lint-naming lint-imports lint-utils quality-local clean docker-up docker-down export-openapi audit cargo-audit help
 
 help:
-	@echo "Brain-Storm Makefile"
+	@echo "Merit Makefile"
 	@echo "--------------------"
 	@echo "make setup           - Install dependencies, add wasm target, build contracts"
 	@echo "make dev             - Start backend and frontend in development mode"

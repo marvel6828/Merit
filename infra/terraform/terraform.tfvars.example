@@ -8,8 +8,8 @@ vpc_cidr         = "10.0.0.0/16"
 enable_flow_logs = true
 
 # ─── Database ─────────────────────────────────────────────────────────────────
-db_name           = "brainstorm"
-db_username       = "brainstorm_admin"
+db_name           = "merit"
+db_username       = "merit_admin"
 db_password       = "CHANGE_ME_use_secrets_manager_in_prod"
 db_instance_class = "db.t3.micro"   # db.t3.medium or larger for prod
 rds_multi_az      = false            # set true for prod
@@ -27,9 +27,9 @@ backend_image  = ""
 frontend_image = ""
 
 # Public URL the browser-side frontend JavaScript will use for API calls.
-# Set to your custom domain (e.g. "https://api.brainstorm.example.com")
+# Set to your custom domain (e.g. "https://api.merit.example.com")
 # or to the api_gateway_endpoint output after first apply.
-api_base_url = "https://api.brainstorm.example.com"
+api_base_url = "https://api.merit.example.com"
 
 ecs_backend_desired_count  = 2
 ecs_frontend_desired_count = 2
@@ -57,5 +57,5 @@ jwt_secret         = "CHANGE_ME_generate_with_openssl_rand_hex_64"
 stellar_secret_key = "CHANGE_ME_your_stellar_secret_key"
 
 # ─── Observability ────────────────────────────────────────────────────────────
-alert_sns_arns           = []  # ["arn:aws:sns:us-east-1:123456789012:brain-storm-alerts"]
-api_gateway_cors_origins = ["https://brainstorm.example.com"]
+alert_sns_arns           = []  # ["arn:aws:sns:us-east-1:123456789012:merit-alerts"]
+api_gateway_cors_origins = ["https://merit.example.com"]

@@ -1,4 +1,4 @@
-import type { ISODateString, AdminDashboardQuery, AdminAggregationQuery, ExportQuery } from '@brain-storm/types';
+import type { ISODateString, AdminDashboardQuery, AdminAggregationQuery, ExportQuery } from '@merit/types';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsOptional, IsDateString, IsNumber, Min, Max, IsIn } from 'class-validator';
 

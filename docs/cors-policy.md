@@ -2,7 +2,7 @@
 
 ## Overview
 
-Brain-Storm uses environment-aware CORS configuration. In **production**, only explicitly allowed origins are permitted. In **development**, all origins are allowed for convenience.
+Merit uses environment-aware CORS configuration. In **production**, only explicitly allowed origins are permitted. In **development**, all origins are allowed for convenience.
 
 ## Configuration
 

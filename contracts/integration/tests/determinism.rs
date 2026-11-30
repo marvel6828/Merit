@@ -9,7 +9,7 @@
 //! Run with:
 //!
 //! ```bash
-//! cargo test -p brain-storm-integration --test determinism
+//! cargo test -p merit-integration --test determinism
 //! ```
 
 use soroban_sdk::testutils::{Address as _, Ledger};

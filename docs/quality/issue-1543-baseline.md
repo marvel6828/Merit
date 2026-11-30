@@ -24,8 +24,8 @@ story or test exports, not runtime utilities.
 
 | Name | Locations | Implementation |
 | --- | --- | --- |
-| `EVENT_CATEGORIES` | `apps/backend/src/analytics/event-taxonomy.ts`, `apps/frontend/src/lib/analytics.ts` | **Identical** — consolidated into `@brain-storm/utils` |
-| `CORE_EVENTS` | `apps/backend/src/analytics/event-taxonomy.ts`, `apps/frontend/src/lib/analytics.ts` | **Identical** — consolidated into `@brain-storm/utils` |
+| `EVENT_CATEGORIES` | `apps/backend/src/analytics/event-taxonomy.ts`, `apps/frontend/src/lib/analytics.ts` | **Identical** — consolidated into `@merit/utils` |
+| `CORE_EVENTS` | `apps/backend/src/analytics/event-taxonomy.ts`, `apps/frontend/src/lib/analytics.ts` | **Identical** — consolidated into `@merit/utils` |
 | `toDate` | `apps/frontend/src/lib/date-utils.ts` (exported), `apps/frontend/src/lib/format.ts` (private) | **Identical** — consolidated (found by body-hash pass, not by the export-name scan) |
 | `scrubPII` | `apps/backend/src/analytics/event-taxonomy.ts`, `apps/frontend/src/lib/analytics.ts` (private) | Near-duplicate: backend also scrubbed `privateKey`. Consolidated with the superset field list. |
 | `getErrorMessage` | `apps/backend/src/test/http-test-helpers.ts`, `apps/frontend/src/lib/error-utils.ts`, `apps/frontend/src/lib/wallet/adapters/walletconnect.ts` | Different: supertest `Response` → `string`, generic `unknown` → `string`, WalletConnect error → `string \| null` |
@@ -79,7 +79,7 @@ story or test exports, not runtime utilities.
 
 ## What was fixed
 
-New package `@brain-storm/utils` (`packages/utils/src/`, kebab-case files, barrel index):
+New package `@merit/utils` (`packages/utils/src/`, kebab-case files, barrel index):
 
 - `analytics.ts` — `EVENT_CATEGORIES`, `CORE_EVENTS`, `EventType`, `PII_FIELDS`, `scrubPII`.
 - `date.ts` — `toDate`.
@@ -93,7 +93,7 @@ working:
 - `apps/frontend/src/lib/date-utils.ts` — imports and re-exports `toDate`.
 - `apps/frontend/src/lib/format.ts` — imports `toDate` instead of redefining it.
 
-Relative source paths (`../../../../packages/utils/src`) are used because no `@brain-storm/utils`
+Relative source paths (`../../../../packages/utils/src`) are used because no `@merit/utils`
 TypeScript path alias is proven in `apps/*/tsconfig.json`. If the integrator adds one, these four
 imports can be switched to the package name without changing behavior.
 
@@ -158,7 +158,7 @@ Add `"packages/utils"` to the root `workspaces` array (append after `"packages/t
 The workspace entry above and the `lint:utils` / `quality:local` npm scripts have been added
 by the integrator, and `scripts/check-duplicate-utils.sh` runs from `.husky/pre-commit` and
 the `code-quality-gates.yml` convention job. Consumers currently use a relative path into
-`packages/utils/src`; adding a `@brain-storm/utils` path mapping to the frontend/backend
+`packages/utils/src`; adding a `@merit/utils` path mapping to the frontend/backend
 tsconfigs is a follow-up so those imports can move to the package name.
 
 ## Verification note

@@ -1,6 +1,6 @@
 # Deployment Runbook
 
-Step-by-step guide for deploying Brain-Storm to production. Follow sections in order. Do not skip the pre-deployment checklist.
+Step-by-step guide for deploying Merit to production. Follow sections in order. Do not skip the pre-deployment checklist.
 
 **Audience:** Engineers with production access  
 **Estimated time:** 30–45 min (first deploy), 15–20 min (subsequent releases)
@@ -35,7 +35,7 @@ Complete every item before touching production. Check off as you go.
 
 - [ ] Database backup taken and verified restorable:
   ```bash
-  pg_dump -h $DATABASE_HOST -U $DATABASE_USER brain-storm \
+  pg_dump -h $DATABASE_HOST -U $DATABASE_USER merit \
     | gzip > backup-$(date +%Y%m%d-%H%M%S).sql.gz
   ```
 - [ ] Pending migrations reviewed (`apps/backend/src/migrations/`)
@@ -92,11 +92,11 @@ rustup target add wasm32-unknown-unknown   # if not already added
 Verify output — each contract should produce a `.wasm` file under `target/wasm32-unknown-unknown/release/`:
 
 ```
-brain_storm_analytics.wasm
-brain_storm_token.wasm
-brain_storm_certificate.wasm
-brain_storm_governance.wasm
-brain_storm_shared.wasm
+merit_analytics.wasm
+merit_token.wasm
+merit_certificate.wasm
+merit_governance.wasm
+merit_shared.wasm
 ```
 
 ### 2b. Run Contract Tests
@@ -212,7 +212,7 @@ The frontend is a Next.js static/SSR app. It is built and deployed independently
 **Step 1 — Build**
 
 ```bash
-NEXT_PUBLIC_API_URL=https://api.brain-storm.example.com \
+NEXT_PUBLIC_API_URL=https://api.merit.example.com \
 NEXT_PUBLIC_STELLAR_NETWORK=mainnet \
 NEXT_PUBLIC_GIT_COMMIT_SHA=$(git rev-parse HEAD) \
 npm run build --workspace=apps/frontend
@@ -231,7 +231,7 @@ Or push the built `.next/` output to your CDN / Vercel / static host.
 **Step 3 — Verify**
 
 ```bash
-curl -sf https://brain-storm.example.com | grep -q "Brain-Storm" && echo "✅ Frontend up"
+curl -sf https://merit.example.com | grep -q "Merit" && echo "✅ Frontend up"
 ```
 
 ---
@@ -243,7 +243,7 @@ Run these checks immediately after every deployment, in order.
 ### 5a. Backend Health Endpoint
 
 ```bash
-API_URL=https://api.brain-storm.example.com \
+API_URL=https://api.merit.example.com \
 MAX_RETRIES=30 \
 RETRY_INTERVAL=10 \
 ./scripts/health-check.sh
@@ -267,7 +267,7 @@ A `503` means one or more dependencies are unhealthy — check the `details` fie
 ### 5b. Smoke Test Key Endpoints
 
 ```bash
-BASE=https://api.brain-storm.example.com
+BASE=https://api.merit.example.com
 
 # Auth
 curl -sf -o /dev/null -w "%{http_code}" $BASE/v1/auth/login \
@@ -287,7 +287,7 @@ curl -sf -o /dev/null -w "%{http_code}" $BASE/metrics | grep -q 200 && echo "✅
 ### 5c. Stellar Connectivity
 
 ```bash
-curl -sf https://api.brain-storm.example.com/v1/stellar/network-status | jq '.horizon.status, .soroban.status'
+curl -sf https://api.merit.example.com/v1/stellar/network-status | jq '.horizon.status, .soroban.status'
 ```
 
 Both should return `"healthy"`.
@@ -295,13 +295,13 @@ Both should return `"healthy"`.
 ### 5d. Frontend
 
 ```bash
-curl -sf https://brain-storm.example.com | grep -q "Brain-Storm" && echo "✅ Frontend serving"
+curl -sf https://merit.example.com | grep -q "Merit" && echo "✅ Frontend serving"
 ```
 
 ### 5e. Database Migration Confirmation
 
 ```bash
-psql -h $DATABASE_HOST -U $DATABASE_USER -d brain-storm \
+psql -h $DATABASE_HOST -U $DATABASE_USER -d merit \
   -c "SELECT version, name, \"executedAt\" FROM migrations ORDER BY \"executedAt\" DESC LIMIT 5;"
 ```
 
@@ -361,7 +361,7 @@ Soroban contracts are immutable once deployed. "Rollback" means repointing the b
 If the contract has an `upgrade` function (Shared contract does), you can also redeploy the previous WASM:
 
 ```bash
-stellar contract install --wasm target/wasm32-unknown-unknown/release/brain_storm_shared.wasm \
+stellar contract install --wasm target/wasm32-unknown-unknown/release/merit_shared.wasm \
   --source $STELLAR_SECRET_KEY --network mainnet
 # Then invoke upgrade() with the old wasm hash
 ```
@@ -428,7 +428,7 @@ Configure these Prometheus alert rules in `infra/monitoring/prometheus.yml`:
 
 ```yaml
 groups:
-  - name: brainstorm
+  - name: merit
     rules:
       - alert: HighErrorRate
         expr: rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m]) > 0.01
@@ -443,7 +443,7 @@ groups:
           summary: 'Stellar RPC p95 latency above 2s'
 
       - alert: BackendDown
-        expr: up{job="brain-storm-backend"} == 0
+        expr: up{job="merit-backend"} == 0
         for: 1m
         annotations:
           summary: 'Backend is unreachable'

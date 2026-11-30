@@ -94,7 +94,7 @@ export class StellarService {
         issuerKeypair,
         [
           Operation.manageData({
-            name: `brain-storm:cert:${certificateHash.slice(0, 28)}`,
+            name: `merit:cert:${certificateHash.slice(0, 28)}`,
             value: recipientPublicKey,
           }),
         ],
@@ -227,7 +227,7 @@ export class StellarService {
       issuerKeypair,
       [
         Operation.manageData({
-          name: `brain-storm:credential:${courseId}`,
+          name: `merit:credential:${courseId}`,
           value: recipientPublicKey,
         }),
       ],
@@ -247,7 +247,7 @@ export class StellarService {
       issuerKeypair,
       [
         Operation.manageData({
-          name: `brain-storm:credential:${courseId}`,
+          name: `merit:credential:${courseId}`,
           value: recipientPublicKey,
         }),
       ],

@@ -11,7 +11,7 @@ groups:
       # (daily schedule at 02:00 UTC + 2h tolerance)
       - alert: DatabaseBackupOverdue
         expr: |
-          (time() - brain_storm_last_successful_backup_timestamp_seconds) > 93600
+          (time() - merit_last_successful_backup_timestamp_seconds) > 93600
         for: 10m
         labels:
           severity: critical
@@ -28,7 +28,7 @@ groups:
       # Alert when the most recent restore drill failed
       - alert: DatabaseRestoreDrillFailed
         expr: |
-          brain_storm_last_restore_drill_success == 0
+          merit_last_restore_drill_success == 0
         for: 5m
         labels:
           severity: critical
@@ -44,7 +44,7 @@ groups:
       # Alert when restore drill hasn't run in more than 8 days
       - alert: DatabaseRestoreDrillOverdue
         expr: |
-          (time() - brain_storm_last_restore_drill_timestamp_seconds) > 691200
+          (time() - merit_last_restore_drill_timestamp_seconds) > 691200
         for: 10m
         labels:
           severity: warning
@@ -60,4 +60,4 @@ groups:
     rules:
       - record: backup:age_hours
         expr: |
-          (time() - brain_storm_last_successful_backup_timestamp_seconds) / 3600
+          (time() - merit_last_successful_backup_timestamp_seconds) / 3600

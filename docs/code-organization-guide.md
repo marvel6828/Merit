@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines the improved code organization structure for Brain-Storm backend.
+This document outlines the improved code organization structure for Merit backend.
 
 ## Directory Structure
 

@@ -7,12 +7,12 @@ import {
   Memo,
   xdr,
 } from '@stellar/stellar-sdk';
-import type { ParsedTransaction, ParsedOperation, ValidationResult } from '@brain-storm/types';
+import type { ParsedTransaction, ParsedOperation, ValidationResult } from '@merit/types';
 
 import { getBstContractId, getStellarNetworkName } from '../config';
 
 // Re-export so existing consumers of this module keep working without changes.
-export type { ParsedTransaction, ParsedOperation, ValidationResult } from '@brain-storm/types';
+export type { ParsedTransaction, ParsedOperation, ValidationResult } from '@merit/types';
 
 const EXPECTED_NETWORK = getStellarNetworkName();
 

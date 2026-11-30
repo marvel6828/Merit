@@ -1,6 +1,6 @@
 # Local Development Setup Guide
 
-Welcome to the **Brain-Storm** monorepo! This guide walks you through setting up the entire development environment from a fresh clone, explaining how each workspace component fits together.
+Welcome to the **Merit** monorepo! This guide walks you through setting up the entire development environment from a fresh clone, explaining how each workspace component fits together.
 
 ---
 
@@ -29,20 +29,20 @@ Welcome to the **Brain-Storm** monorepo! This guide walks you through setting up
 
 ## Monorepo Architecture Overview
 
-The Brain-Storm platform is organized as a multi-tier monorepo:
+The Merit platform is organized as a multi-tier monorepo:
 
 ```
-Brain-Storm/
+Merit/
 ├── apps/
 │   ├── backend/             # NestJS REST API, TypeORM, WebSockets, Soroban RPC client
 │   └── frontend/            # Next.js 14 (App Router) web application with Tailwind & Freighter
 ├── packages/
 │   ├── types/               # Shared TypeScript domain types and DTO interfaces
-│   ├── sdk/                 # Typed REST API client library (@brain-storm/sdk)
+│   ├── sdk/                 # Typed REST API client library (@merit/sdk)
 │   └── mobile-app/          # React Native mobile application
 ├── contracts/               # 19 Soroban smart contract crates (Rust/WASM)
 │   ├── analytics/           # Learner progress and platform metrics
-│   ├── token/               # Brain-Storm Token (BST) SEP-41 implementation
+│   ├── token/               # Merit Token (BST) SEP-41 implementation
 │   ├── certificate/         # Soulbound course completion certificates
 │   ├── badges/              # Skill badges and achievements
 │   ├── governance/          # On-chain proposals and BST-weighted voting
@@ -77,8 +77,8 @@ Ensure the following tools are installed with versions matching the project conf
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/BrainTease/Brain-Storm.git
-cd Brain-Storm
+git clone https://github.com/BrainTease/Brain-Storm.git Merit
+cd Merit
 ```
 
 ### 2. Environment Configuration
@@ -240,7 +240,7 @@ These variables configure the NestJS server, database connections, auth, and Ste
 | `DATABASE_PORT`         | `5432`                                        | PostgreSQL port                                       |   Yes    |
 | `DATABASE_USER`         | `postgres`                                    | Database username                                     |   Yes    |
 | `DATABASE_PASSWORD`     | `postgres`                                    | Database password                                     |   Yes    |
-| `DATABASE_NAME`         | `brain-storm`                                 | Database name                                         |   Yes    |
+| `DATABASE_NAME`         | `merit`                                 | Database name                                         |   Yes    |
 | `REDIS_URL`             | `redis://localhost:6379`                      | Redis connection URL                                  |   Yes    |
 | `JWT_SECRET`            | `<32-char-random-secret>`                     | Secret key for signing and verifying JWT tokens       |   Yes    |
 | `GOOGLE_CLIENT_ID`      | `your_google_client_id`                       | Google OAuth client ID for social login               |    No    |
@@ -319,7 +319,7 @@ These variables configure the Next.js client application (prefixed with `NEXT_PU
 
 ### 3. Packages Import Not Found in Backend/Frontend
 
-**Error:** `Cannot find module '@brain-storm/types'` or `@brain-storm/sdk`
+**Error:** `Cannot find module '@merit/types'` or `@merit/sdk`
 **Fix:** Build the package first: `npm run build --workspace=packages/types` and `npm run build --workspace=packages/sdk`.
 
 ### 4. Port Conflict on 3000 or 3001

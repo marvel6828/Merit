@@ -2,7 +2,7 @@
 /**
  * packages/sdk/scripts/generate-docs.js
  *
- * Generates comprehensive API reference documentation for @brain-storm/sdk
+ * Generates comprehensive API reference documentation for @merit/sdk
  * public surface from packages/sdk/src/index.ts.
  *
  * Output is written to docs/api/sdk/
@@ -24,13 +24,13 @@ function ensureDirectoryExists(dir) {
 }
 
 function generateIndexMarkdown() {
-  return `# @brain-storm/sdk — API Reference
+  return `# @merit/sdk — API Reference
 
-> Generated API reference for the public surface of the \`@brain-storm/sdk\` package.
+> Generated API reference for the public surface of the \`@merit/sdk\` package.
 
-The \`@brain-storm/sdk\` package provides a fully-typed, zero-dependency client for the Brain-Storm REST API. It is consumed by \`apps/frontend\`, \`packages/mobile-app\`, and third-party integrations to interact with courses, learner progress, user authentication, profiles, and Stellar account queries.
+The \`@merit/sdk\` package provides a fully-typed, zero-dependency client for the Merit REST API. It is consumed by \`apps/frontend\`, \`packages/mobile-app\`, and third-party integrations to interact with courses, learner progress, user authentication, profiles, and Stellar account queries.
 
-- **Package Name:** \`@brain-storm/sdk\`
+- **Package Name:** \`@merit/sdk\`
 - **Source of Truth:** [\`packages/sdk/src/index.ts\`](../../../packages/sdk/src/index.ts)
 - **Target Runtime:** Browser, Node.js (18+), React Native (with global \`fetch\`)
 - **Versioning Policy:** [SDK Versioning Guide](../sdk-versioning.md)
@@ -43,12 +43,12 @@ The \`@brain-storm/sdk\` package provides a fully-typed, zero-dependency client 
 2. [Quick Start](#quick-start)
 3. [Public Surface Summary](#public-surface-summary)
 4. [Client Classes](#client-classes)
-   - [\`BrainStormClient\`](./classes/BrainStormClient.md)
-   - [\`client.auth\` (AuthClient)](./classes/BrainStormClient.md#authclient-namespace-clientauth)
-   - [\`client.courses\` (CoursesClient)](./classes/BrainStormClient.md#coursesclient-namespace-clientcourses)
-   - [\`client.progress\` (ProgressClient)](./classes/BrainStormClient.md#progressclient-namespace-clientprogress)
-   - [\`client.users\` (UsersClient)](./classes/BrainStormClient.md#usersclient-namespace-clientusers)
-   - [\`client.stellar\` (StellarClient)](./classes/BrainStormClient.md#stellarclient-namespace-clientstellar)
+   - [\`MeritClient\`](./classes/MeritClient.md)
+   - [\`client.auth\` (AuthClient)](./classes/MeritClient.md#authclient-namespace-clientauth)
+   - [\`client.courses\` (CoursesClient)](./classes/MeritClient.md#coursesclient-namespace-clientcourses)
+   - [\`client.progress\` (ProgressClient)](./classes/MeritClient.md#progressclient-namespace-clientprogress)
+   - [\`client.users\` (UsersClient)](./classes/MeritClient.md#usersclient-namespace-clientusers)
+   - [\`client.stellar\` (StellarClient)](./classes/MeritClient.md#stellarclient-namespace-clientstellar)
 5. [Data Transfer Objects (DTOs) & Types](#data-transfer-objects-dtos--types)
    - [Full Types and DTOs Reference](./interfaces/types-and-dtos.md)
 6. [Error Handling](#error-handling)
@@ -59,9 +59,9 @@ The \`@brain-storm/sdk\` package provides a fully-typed, zero-dependency client 
 
 \`\`\`bash
 # Monorepo workspace installation:
-npm install @brain-storm/sdk --workspace=apps/frontend
+npm install @merit/sdk --workspace=apps/frontend
 # or
-npm install @brain-storm/sdk --workspace=packages/mobile-app
+npm install @merit/sdk --workspace=packages/mobile-app
 \`\`\`
 
 ---
@@ -69,10 +69,10 @@ npm install @brain-storm/sdk --workspace=packages/mobile-app
 ## Quick Start
 
 \`\`\`typescript
-import { BrainStormClient } from '@brain-storm/sdk';
+import { MeritClient } from '@merit/sdk';
 
 // 1. Initialize client
-const client = new BrainStormClient({
+const client = new MeritClient({
   baseURL: 'https://api.brain-storm.com', // no trailing slash or /v1 prefix
 });
 
@@ -109,8 +109,8 @@ Every export from \`packages/sdk/src/index.ts\` is strictly governed by the sema
 ### Main Client
 | Export | Kind | Description |
 |---|---|---|
-| [\`BrainStormClient\`](./classes/BrainStormClient.md) | \`class\` | Primary entry point grouping all resource namespaces. |
-| \`default\` | re-export | Default export alias for \`BrainStormClient\`. |
+| [\`MeritClient\`](./classes/MeritClient.md) | \`class\` | Primary entry point grouping all resource namespaces. |
+| \`default\` | re-export | Default export alias for \`MeritClient\`. |
 
 ### Namespaces & Methods
 | Namespace | Methods | Description |
@@ -124,7 +124,7 @@ Every export from \`packages/sdk/src/index.ts\` is strictly governed by the sema
 ### Types & Interfaces
 | Type / Interface | Description |
 |---|---|
-| [\`BrainStormClientOptions\`](./interfaces/types-and-dtos.md#brainstormclientoptions) | Constructor configuration options (\`baseURL\`, \`token\`) |
+| [\`MeritClientOptions\`](./interfaces/types-and-dtos.md#meritclientoptions) | Constructor configuration options (\`baseURL\`, \`token\`) |
 | [\`LoginDto\`](./interfaces/types-and-dtos.md#logindto) | Payload for user login with optional MFA TOTP token |
 | [\`RegisterDto\`](./interfaces/types-and-dtos.md#registerdto) | Payload for user registration |
 | [\`AuthResponse\`](./interfaces/types-and-dtos.md#authresponse) | Access and refresh token pair |
@@ -148,7 +148,7 @@ Every export from \`packages/sdk/src/index.ts\` is strictly governed by the sema
 When an API call returns a non-2xx HTTP response, the SDK throws an \`Error\` whose properties conform to [\`ApiError\`](./interfaces/types-and-dtos.md#apierror):
 
 \`\`\`typescript
-import { ApiError } from '@brain-storm/sdk';
+import { ApiError } from '@merit/sdk';
 
 try {
   const course = await client.courses.get('invalid-uuid');
@@ -164,14 +164,14 @@ try {
 }
 
 function generateClassesMarkdown() {
-  return `# Class: \`BrainStormClient\`
+  return `# Class: \`MeritClient\`
 
 The primary entry point for all SDK operations. Groups API operations into resource-specific namespaces.
 
 \`\`\`typescript
-import { BrainStormClient } from '@brain-storm/sdk';
+import { MeritClient } from '@merit/sdk';
 
-const client = new BrainStormClient({
+const client = new MeritClient({
   baseURL: 'https://api.brain-storm.com',
   token: 'initial-jwt-bearer-token', // optional
 });
@@ -181,12 +181,12 @@ const client = new BrainStormClient({
 
 ## Constructor
 
-### \`new BrainStormClient(options: BrainStormClientOptions)\`
+### \`new MeritClient(options: MeritClientOptions)\`
 
-Creates a new instance of the Brain-Storm API client.
+Creates a new instance of the Merit API client.
 
 #### Parameters
-- \`options.baseURL\` (\`string\`, **required**): Base URL of the Brain-Storm REST backend without trailing slash (e.g. \`'http://localhost:3000'\` or \`'https://api.brain-storm.com'\`).
+- \`options.baseURL\` (\`string\`, **required**): Base URL of the Merit REST backend without trailing slash (e.g. \`'http://localhost:3000'\` or \`'https://api.brain-storm.com'\`).
 - \`options.token\` (\`string\`, optional): Initial JWT bearer token to use for authorization headers.
 
 ---
@@ -279,14 +279,14 @@ Fetches native XLM and token balances for a Stellar account. Balances are return
 function generateTypesMarkdown() {
   return `# DTOs & Types Reference
 
-Complete reference for all Data Transfer Objects (DTOs), payload types, and response models exported by \`@brain-storm/sdk\`.
+Complete reference for all Data Transfer Objects (DTOs), payload types, and response models exported by \`@merit/sdk\`.
 
 ---
 
 ## Table of Contents
 
 - [Client Options & Config](#client-options--config)
-  - [\`BrainStormClientOptions\`](#brainstormclientoptions)
+  - [\`MeritClientOptions\`](#meritclientoptions)
   - [\`HttpAdapter\`](#httpadapter)
 - [Authentication Models](#authentication-models)
   - [\`LoginDto\`](#logindto)
@@ -313,9 +313,9 @@ Complete reference for all Data Transfer Objects (DTOs), payload types, and resp
 
 ## Client Options & Config
 
-### \`BrainStormClientOptions\`
+### \`MeritClientOptions\`
 \`\`\`typescript
-export interface BrainStormClientOptions {
+export interface MeritClientOptions {
   baseURL: string;
   token?: string;
 }
@@ -511,7 +511,7 @@ function main() {
 
   fs.writeFileSync(path.join(DOCS_OUT_DIR, 'README.md'), generateIndexMarkdown(), 'utf8');
   fs.writeFileSync(
-    path.join(DOCS_OUT_DIR, 'classes', 'BrainStormClient.md'),
+    path.join(DOCS_OUT_DIR, 'classes', 'MeritClient.md'),
     generateClassesMarkdown(),
     'utf8'
   );

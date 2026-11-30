@@ -1,6 +1,6 @@
 # Automated API Documentation Guide
 
-This document describes the automated API documentation generation and deployment pipeline for Brain-Storm.
+This document describes the automated API documentation generation and deployment pipeline for Merit.
 
 ## Overview
 
@@ -199,23 +199,23 @@ Lives in **`packages/sdk`** (not `packages/sdk-typescript/`).
 **Installation**:
 
 ```bash
-npm install @brain-storm/sdk
+npm install @merit/sdk
 ```
 
 **Usage**:
 
 ```typescript
-import { BrainStormClient } from '@brain-storm/sdk';
+import { MeritClient } from '@merit/sdk';
 
-const client = new BrainStormClient({ baseURL: 'https://api.brain-storm.com' });
+const client = new MeritClient({ baseURL: 'https://api.brain-storm.com' });
 const { data: courses } = await client.courses.list();
 ```
 
-There is no `CoursesApi` export — the API is grouped into namespaces on a single `BrainStormClient`. Full surface: [`api/sdk-reference.md`](./api/sdk-reference.md). Versioning: [`api/sdk-versioning.md`](./api/sdk-versioning.md).
+There is no `CoursesApi` export — the API is grouped into namespaces on a single `MeritClient`. Full surface: [`api/sdk-reference.md`](./api/sdk-reference.md). Versioning: [`api/sdk-versioning.md`](./api/sdk-versioning.md).
 
 ### Python SDK
 
-Not implemented. There is no `packages/sdk-python/` and no `brain-storm-sdk` package on PyPI.
+Not implemented. There is no `packages/sdk-python/` and no `merit-sdk` package on PyPI.
 
 ## Documentation Versioning
 
@@ -302,7 +302,7 @@ Documentation is automatically deployed to GitHub Pages when:
 - Code is pushed to `main` branch
 - API changes are detected
 
-**Access**: `https://your-org.github.io/Brain-Storm/`
+**Access**: `https://your-org.github.io/Merit/`
 
 ### Custom Domain Deployment
 

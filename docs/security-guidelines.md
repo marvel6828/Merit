@@ -1,6 +1,6 @@
 # Security Best Practices Guide
 
-Comprehensive security guidelines for developers working on Brain-Storm.
+Comprehensive security guidelines for developers working on Merit.
 
 ---
 
@@ -253,7 +253,7 @@ if (decoded.header.alg === 'none') {
 @UseGuards(JwtAuthGuard)
 setupMfa(@Req() req: Request) {
   const secret = speakeasy.generateSecret({
-    name: `Brain-Storm (${req.user.email})`,
+    name: `Merit (${req.user.email})`,
   });
   return { qrCode: secret.qr_code };
 }

@@ -17,11 +17,11 @@
 #   ENVIRONMENT      — deployment environment (production/staging)
 #
 # Secrets fetched (AWS Secrets Manager paths):
-#   /{env}/brain-storm/db-password     → DATABASE_PASSWORD
-#   /{env}/brain-storm/jwt-secret      → JWT_SECRET
-#   /{env}/brain-storm/stellar-secret  → STELLAR_SECRET_KEY
-#   /{env}/brain-storm/smtp-password   → SMTP_PASSWORD
-#   /{env}/brain-storm/admin-api-key   → ADMIN_API_KEY
+#   /{env}/merit/db-password     → DATABASE_PASSWORD
+#   /{env}/merit/jwt-secret      → JWT_SECRET
+#   /{env}/merit/stellar-secret  → STELLAR_SECRET_KEY
+#   /{env}/merit/smtp-password   → SMTP_PASSWORD
+#   /{env}/merit/admin-api-key   → ADMIN_API_KEY
 
 set -euo pipefail
 
@@ -68,11 +68,11 @@ fetch_secret() {
 
 log "Injecting secrets for environment: $ENVIRONMENT"
 
-fetch_secret "/${ENVIRONMENT}/brain-storm/db-password"    DATABASE_PASSWORD
-fetch_secret "/${ENVIRONMENT}/brain-storm/jwt-secret"     JWT_SECRET
-fetch_secret "/${ENVIRONMENT}/brain-storm/stellar-secret" STELLAR_SECRET_KEY
-fetch_secret "/${ENVIRONMENT}/brain-storm/smtp-password"  SMTP_PASSWORD
-fetch_secret "/${ENVIRONMENT}/brain-storm/admin-api-key"  ADMIN_API_KEY
+fetch_secret "/${ENVIRONMENT}/merit/db-password"    DATABASE_PASSWORD
+fetch_secret "/${ENVIRONMENT}/merit/jwt-secret"     JWT_SECRET
+fetch_secret "/${ENVIRONMENT}/merit/stellar-secret" STELLAR_SECRET_KEY
+fetch_secret "/${ENVIRONMENT}/merit/smtp-password"  SMTP_PASSWORD
+fetch_secret "/${ENVIRONMENT}/merit/admin-api-key"  ADMIN_API_KEY
 
 log "All secrets injected successfully"
 

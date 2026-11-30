@@ -10,9 +10,9 @@ echo "Seeding staging environment with dataset: $SEED_TYPE"
 
 : "${DATABASE_HOST:=localhost}"
 : "${DATABASE_PORT:=5432}"
-: "${DATABASE_USER:=brain-storm-staging}"
+: "${DATABASE_USER:=merit-staging}"
 : "${DATABASE_PASSWORD:?DATABASE_PASSWORD must be set}"
-: "${DATABASE_NAME:=brain-storm-staging}"
+: "${DATABASE_NAME:=merit-staging}"
 
 export DATABASE_HOST DATABASE_PORT DATABASE_USER DATABASE_PASSWORD DATABASE_NAME
 

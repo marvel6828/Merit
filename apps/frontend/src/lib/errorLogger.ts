@@ -16,15 +16,3 @@ export function logError(error: unknown, context: LogContext = {}): void {
     extra: context.extra,
   });
 }
-
-export function logMessage(
-  message: string,
-  level: 'info' | 'warning' | 'error' = 'info',
-  context: LogContext = {}
-): void {
-  Sentry.captureMessage(message, {
-    level,
-    tags: { source: context.source ?? 'app', ...context.tags },
-    extra: context.extra,
-  });
-}

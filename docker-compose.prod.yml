@@ -9,11 +9,11 @@ services:
       file: docker-compose.base.yml
       service: postgres
     environment:
-      POSTGRES_DB: brain-storm
+      POSTGRES_DB: merit
       POSTGRES_USER: ${DATABASE_USER}
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
     networks:
-      - brain-storm-prod
+      - merit-prod
     deploy:
       resources:
         limits:
@@ -28,7 +28,7 @@ services:
       file: docker-compose.base.yml
       service: redis
     networks:
-      - brain-storm-prod
+      - merit-prod
     deploy:
       resources:
         limits:
@@ -49,7 +49,7 @@ services:
       DATABASE_PORT: 5432
       DATABASE_USER: ${DATABASE_USER}
       DATABASE_PASSWORD: ${DATABASE_PASSWORD}
-      DATABASE_NAME: brain-storm
+      DATABASE_NAME: merit
       REDIS_URL: redis://redis:6379
       JWT_SECRET: ${JWT_SECRET}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
@@ -60,7 +60,7 @@ services:
       ANALYTICS_CONTRACT_ID: ${ANALYTICS_CONTRACT_ID}
       TOKEN_CONTRACT_ID: ${TOKEN_CONTRACT_ID}
     networks:
-      - brain-storm-prod
+      - merit-prod
     deploy:
       resources:
         limits:
@@ -83,7 +83,7 @@ services:
       NODE_ENV: production
       PORT: 3001
     networks:
-      - brain-storm-prod
+      - merit-prod
     deploy:
       resources:
         limits:
@@ -98,6 +98,6 @@ volumes:
   redis_data:
 
 networks:
-  brain-storm-prod:
-    name: brain-storm-prod
+  merit-prod:
+    name: merit-prod
     driver: bridge

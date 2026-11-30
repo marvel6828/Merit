@@ -1,8 +1,8 @@
 #![no_std]
 use soroban_sdk::{contract, contractimpl, symbol_short, Address, Env, IntoVal, String, Symbol};
 
-use brain_storm_shared::access;
-use brain_storm_shared::events as shared_events;
+use merit_shared::access;
+use merit_shared::events as shared_events;
 
 pub mod legacy;
 pub mod types;

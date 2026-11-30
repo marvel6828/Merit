@@ -47,7 +47,7 @@ const DEFAULT_PREFERENCES: NotificationPreferences = {
   general: true,
 };
 
-const PREFS_STORAGE_KEY = 'brainstorm-notification-prefs';
+const PREFS_STORAGE_KEY = 'merit-notification-prefs';
 
 export const TYPE_ICONS: Record<NotificationType, string> = {
   enrollment: '📚',
@@ -74,7 +74,7 @@ export const TYPE_LABELS: Record<NotificationType, string> = {
 function loadPreferences(): NotificationPreferences {
   if (typeof window === 'undefined') return DEFAULT_PREFERENCES;
   try {
-    const stored = localStorage.getItem(PREFS_STORAGE_KEY);
+    const stored = localStorage.getItem(PREFS_STORAGE_KEY) ?? localStorage.getItem('brainstorm-notification-prefs');
     if (stored) return { ...DEFAULT_PREFERENCES, ...JSON.parse(stored) };
   } catch {
     // ignore

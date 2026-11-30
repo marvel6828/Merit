@@ -158,7 +158,7 @@ jobs:
           FAILED=()
 
           for wasm in wasm-artifacts/*.wasm; do
-            CONTRACT_NAME=$(basename "$wasm" .wasm | sed 's/brain_storm_//')
+            CONTRACT_NAME=$(basename "$wasm" .wasm | sed 's/merit_//')
             echo "Deploying $CONTRACT_NAME..."
 
             CONTRACT_ID=$(stellar contract deploy \
@@ -189,7 +189,7 @@ jobs:
       - name: Verify deployments
         run: |
           for wasm in wasm-artifacts/*.wasm; do
-            CONTRACT_NAME=$(basename "$wasm" .wasm | sed 's/brain_storm_//')
+            CONTRACT_NAME=$(basename "$wasm" .wasm | sed 's/merit_//')
             CONTRACT_ID="${{ steps.deploy.outputs[CONTRACT_NAME] }}"
 
             if [ -n "$CONTRACT_ID" ]; then
@@ -204,7 +204,7 @@ jobs:
         run: |
           cd scripts
           for wasm in ../wasm-artifacts/*.wasm; do
-            CONTRACT_NAME=$(basename "$wasm" .wasm | sed 's/brain_storm_//')
+            CONTRACT_NAME=$(basename "$wasm" .wasm | sed 's/merit_//')
             CONTRACT_ID="${{ steps.deploy.outputs[CONTRACT_NAME] }}"
             if [ -n "$CONTRACT_ID" ]; then
               jq ".testnet.\"$CONTRACT_NAME\" = \"$CONTRACT_ID\"" deployed-contracts.json \

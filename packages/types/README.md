@@ -1,6 +1,6 @@
-# @brain-storm/types
+# @merit/types
 
-Shared TypeScript types, DTOs, and interfaces for the Brain-Storm platform.
+Shared TypeScript types, DTOs, and interfaces for the Merit platform.
 
 ## Usage
 
@@ -10,7 +10,7 @@ import type {
   CreateCourseDto,
   PaginatedResponse,
   AppErrorResponse,
-} from '@brain-storm/types';
+} from '@merit/types';
 ```
 
 ## Type Categories
@@ -92,7 +92,7 @@ import {
   CourseFactory,
   EnrollmentFactory,
   QuizFactory,
-} from '@brain-storm/types/test-utils';
+} from '@merit/types/test-utils';
 ```
 
 The subpath is declared in `package.json` under `exports["./test-utils"]` and

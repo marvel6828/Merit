@@ -99,7 +99,7 @@ jobs:
       postgres:
         image: postgres:15-alpine
         env:
-          POSTGRES_DB: brain_storm_drill
+          POSTGRES_DB: merit_drill
           POSTGRES_USER: drill_user
           POSTGRES_PASSWORD: drill_password
         ports:
@@ -131,7 +131,7 @@ jobs:
           DATABASE_HOST: localhost
           DATABASE_USER: drill_user
           DATABASE_PASSWORD: drill_password
-          DATABASE_NAME: brain_storm_drill
+          DATABASE_NAME: merit_drill
         run: |
           set -euo pipefail
 
@@ -151,10 +151,10 @@ jobs:
             -pass "pass:$BACKUP_ENCRYPTION_KEY"
 
           # Reset the drill schema
-          PGPASSWORD=drill_password psql -h localhost -U drill_user -d brain_storm_drill \
+          PGPASSWORD=drill_password psql -h localhost -U drill_user -d merit_drill \
             -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;" >/dev/null
 
-          zcat "$DECRYPTED" | PGPASSWORD=drill_password psql -h localhost -U drill_user -d brain_storm_drill
+          zcat "$DECRYPTED" | PGPASSWORD=drill_password psql -h localhost -U drill_user -d merit_drill
 
           echo "LATEST_BACKUP_KEY=$LATEST_KEY" >> $GITHUB_ENV
           rm -f "$ENCRYPTED" "$DECRYPTED"
@@ -166,7 +166,7 @@ jobs:
 
           check() {
             local label=$1; local query=$2; local min=${3:-0}
-            count=$(PGPASSWORD=drill_password psql -h localhost -U drill_user -d brain_storm_drill \
+            count=$(PGPASSWORD=drill_password psql -h localhost -U drill_user -d merit_drill \
               -t -c "$query" | tr -d ' ')
             if [ "$count" -ge "$min" ]; then
               echo "PASS [$label]: $count rows"

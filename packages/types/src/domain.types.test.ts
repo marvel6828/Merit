@@ -4,7 +4,7 @@
  *
  * These types are the single source of truth for the domain interfaces across
  * `apps/frontend`, `apps/backend`, and `packages/sdk`. Every workspace must
- * import them from `@brain-storm/types` rather than redefining them locally.
+ * import them from `@merit/types` rather than redefining them locally.
  */
 
 import {

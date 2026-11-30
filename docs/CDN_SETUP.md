@@ -9,7 +9,7 @@
 
 ## Overview
 
-Brain-Storm serves two classes of cacheable content:
+Merit serves two classes of cacheable content:
 
 | Class                                  | Where         | TTL strategy                       |
 | -------------------------------------- | ------------- | ---------------------------------- |

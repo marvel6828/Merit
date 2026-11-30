@@ -1,5 +1,5 @@
 {
-  "name": "@brain-storm/backend",
+  "name": "@merit/backend",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -39,7 +39,7 @@
   "dependencies": {
     "@aws-sdk/client-comprehend": "^3.758.0",
     "@aws-sdk/s3-request-presigner": "^3.758.0",
-    "@brain-storm/types": "*",
+    "@merit/types": "*",
     "@elastic/elasticsearch": "^8.17.0",
     "@nest-lab/throttler-storage-redis": "^1.2.0",
     "@nestjs/axios": "^4.0.1",

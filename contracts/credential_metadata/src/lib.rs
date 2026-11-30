@@ -7,7 +7,7 @@ use soroban_sdk::{contract, contractimpl, Address, Bytes, Env, String};
 
 mod types;
 pub use types::*;
-use brain_storm_shared::{access, ttl, validation as shared_validation};
+use merit_shared::{access, ttl, validation as shared_validation};
 
 pub mod linkage;
 pub mod validation;

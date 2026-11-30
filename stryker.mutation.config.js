@@ -1,7 +1,7 @@
 // @ts-check
 /** @type {import('@stryker-mutator/api').StrykerOptions} */
 const config = {
-  _comment: 'Comprehensive mutation testing configuration for Brain-Storm',
+  _comment: 'Comprehensive mutation testing configuration for Merit',
   packageManager: 'npm',
   reporters: ['html', 'clear-text', 'progress', 'json', 'dashboard'],
   htmlReporter: {
@@ -13,7 +13,7 @@ const config = {
   dashboardReporter: {
     project: 'github.com/BrainTease/Brain-Storm',
     version: process.env.GITHUB_SHA || 'local',
-    module: 'brain-storm',
+    module: 'merit',
   },
   testRunner: 'jest',
   jest: {

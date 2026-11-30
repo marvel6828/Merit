@@ -5,7 +5,7 @@ const mockLinking = {
     const params = options?.queryParams
       ? '?' + Object.entries(options.queryParams).map(([k, v]) => `${k}=${v}`).join('&')
       : '';
-    return `brainstorm://${path}${params}`;
+    return `merit://${path}${params}`;
   }),
   openURL: jest.fn(() => Promise.resolve()),
   addEventListener: jest.fn((event, callback) => {
@@ -20,7 +20,7 @@ const mockLinking = {
   }),
   parse: jest.fn((url) => {
     const [pathAndQuery] = url.split('?');
-    const path = pathAndQuery.replace('brainstorm://', '');
+    const path = pathAndQuery.replace('merit://', '');
     const queryString = url.split('?')[1] || '';
     const queryParams = {};
     if (queryString) {

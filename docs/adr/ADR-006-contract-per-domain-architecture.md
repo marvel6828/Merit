@@ -4,7 +4,7 @@
 
 **Date:** 2026-07-25
 
-**Author(s):** Brain-Storm maintainers
+**Author(s):** Merit maintainers
 
 ---
 
@@ -28,7 +28,7 @@ Grepping every contract for `invoke_contract` and the `#[contractclient]` macro 
 
 | Caller                                | Callee                 | Mechanism                                                                                                                                    | Call                                                     | Why                                                                                                                                                 |
 | ------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `credential_metadata::issue_with_nft` | `nft::mint_course_nft` | Locally-declared `#[contractclient]` stub (`contracts/credential_metadata/src/linkage.rs`) — **not** a crate dependency on `brain-storm-nft` | Mint a linked NFT atomically when a credential is issued | Issuing the credential record and minting its NFT must succeed or fail together (issue #635); a stub avoids coupling the two crates at compile time |
+| `credential_metadata::issue_with_nft` | `nft::mint_course_nft` | Locally-declared `#[contractclient]` stub (`contracts/credential_metadata/src/linkage.rs`) — **not** a crate dependency on `merit-nft` | Mint a linked NFT atomically when a credential is issued | Issuing the credential record and minting its NFT must succeed or fail together (issue #635); a stub avoids coupling the two crates at compile time |
 | `governance`                          | `token::balance`       | `env.invoke_contract` (dynamic, untyped)                                                                                                     | Read a voter's BST balance to weight a vote              | Voting power is derived from live token balance, not a duplicated ledger inside governance                                                          |
 | `grants`                              | `token::transfer`      | `env.invoke_contract` (dynamic, untyped)                                                                                                     | Disburse milestone funds to a grant applicant            | Fund release must move real BST, which only the token contract can authorize                                                                        |
 
@@ -136,4 +136,4 @@ Everything outside those three edges — e.g. a marketplace purchase that touche
 
 | Date       | Author                  | Change                                                                                             |
 | ---------- | ----------------------- | -------------------------------------------------------------------------------------------------- |
-| 2026-07-25 | Brain-Storm maintainers | Initial proposal, derived from git history and static analysis of `contracts/*/src` for issue #762 |
+| 2026-07-25 | Merit maintainers | Initial proposal, derived from git history and static analysis of `contracts/*/src` for issue #762 |

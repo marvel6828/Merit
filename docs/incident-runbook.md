@@ -1,6 +1,6 @@
 # Incident Runbook
 
-Actionable playbooks for on-call engineers responding to Brain-Storm alerts.
+Actionable playbooks for on-call engineers responding to Merit alerts.
 
 **On-call rotation:** Managed in PagerDuty — see [On-Call Escalation](#on-call-escalation-policy).
 
@@ -77,7 +77,7 @@ redis-cli -h $REDIS_HOST ping
 curl http://localhost:3000/admin/queues
 
 # Check worker pod status (Kubernetes)
-kubectl get pods -n brain-storm -l app=worker
+kubectl get pods -n merit -l app=worker
 
 # View recent failed jobs (Redis)
 redis-cli -h $REDIS_HOST llen bull:<queue-name>:failed
@@ -90,7 +90,7 @@ redis-cli -h $REDIS_HOST llen bull:<queue-name>:failed
 3. **Inspect failed jobs** — use Bull Board or Redis CLI to inspect failure reasons.
 4. **Scale workers** if queue depth is growing faster than draining:
    ```bash
-   kubectl scale deployment brain-storm-worker --replicas=4 -n brain-storm
+   kubectl scale deployment merit-worker --replicas=4 -n merit
    ```
 5. **Retry failed jobs** via Bull Board or:
    ```bash
@@ -115,7 +115,7 @@ redis-cli -h $REDIS_HOST llen bull:<queue-name>:failed
 
 ```bash
 # Check indexer service logs
-kubectl logs -n brain-storm -l app=stellar-indexer --tail=100
+kubectl logs -n merit -l app=stellar-indexer --tail=100
 
 # Check current Stellar network ledger vs. indexed ledger
 curl https://horizon.stellar.org/ledgers?order=desc&limit=1
@@ -130,7 +130,7 @@ curl $STELLAR_HORIZON_URL/health
 1. **Check Horizon endpoint** — if Horizon is unreachable, the indexer will stall.
 2. **Restart indexer** if it has crashed:
    ```bash
-   kubectl rollout restart deployment/stellar-indexer -n brain-storm
+   kubectl rollout restart deployment/stellar-indexer -n merit
    ```
 3. **Check rate limits** — if using a public Horizon endpoint, consider switching to a dedicated node.
 4. **Fast-forward** if lag > 1000 blocks: allow the indexer to catch up; it will process at ~100 ledgers/s.
@@ -151,10 +151,10 @@ curl $STELLAR_HORIZON_URL/health
 
 ```bash
 # Tail recent error logs
-kubectl logs -n brain-storm -l app=backend --tail=200 | grep '"level":"error"'
+kubectl logs -n merit -l app=backend --tail=200 | grep '"level":"error"'
 
 # Check Sentry for new exceptions
-# https://sentry.io/organizations/brain-storm/issues/
+# https://sentry.io/organizations/merit/issues/
 
 # Check DB health
 psql -h $DATABASE_HOST -U $DATABASE_USER -c "SELECT count(*) FROM pg_stat_activity WHERE state='active';"
@@ -194,7 +194,7 @@ redis-cli -h $REDIS_HOST INFO stats | grep -E "keyspace_hits|keyspace_misses"
 3. If cache cold: Redis may have been restarted; latency will normalise as cache warms.
 4. Scale backend replicas if under load:
    ```bash
-   kubectl scale deployment backend --replicas=4 -n brain-storm
+   kubectl scale deployment backend --replicas=4 -n merit
    ```
 
 ---
@@ -205,11 +205,11 @@ redis-cli -h $REDIS_HOST INFO stats | grep -E "keyspace_hits|keyspace_misses"
 
 ### Resolution Steps
 
-1. Check pod status: `kubectl get pods -n brain-storm -l app=backend`
-2. Describe failing pod: `kubectl describe pod <pod-name> -n brain-storm`
-3. Check logs: `kubectl logs <pod-name> -n brain-storm --previous`
+1. Check pod status: `kubectl get pods -n merit -l app=backend`
+2. Describe failing pod: `kubectl describe pod <pod-name> -n merit`
+3. Check logs: `kubectl logs <pod-name> -n merit --previous`
 4. Common causes: OOM kill (increase memory limits), failed DB migration, missing env var.
-5. Rollback if recent deploy: `kubectl rollout undo deployment/backend -n brain-storm`
+5. Rollback if recent deploy: `kubectl rollout undo deployment/backend -n merit`
 
 ---
 
@@ -222,7 +222,7 @@ redis-cli -h $REDIS_HOST INFO stats | grep -E "keyspace_hits|keyspace_misses"
 1. Check for connection leaks: look for idle connections > 5 min.
 2. Restart backend replicas to reset connection pools:
    ```bash
-   kubectl rollout restart deployment/backend -n brain-storm
+   kubectl rollout restart deployment/backend -n merit
    ```
 3. Increase `max_connections` in RDS parameter group if legitimate traffic spike.
 4. Enable PgBouncer if not already in use.
@@ -244,7 +244,7 @@ redis-cli -h $REDIS_HOST INFO stats | grep -E "keyspace_hits|keyspace_misses"
 
 ```bash
 # Check contract event monitor
-kubectl logs -n brain-storm -l app=contract-monitor --tail=100
+kubectl logs -n merit -l app=contract-monitor --tail=100
 
 # Check Stellar transaction status
 stellar-cli transactions list --network $STELLAR_NETWORK --limit 10

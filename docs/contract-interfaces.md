@@ -1,4 +1,4 @@
-# Brain-Storm Smart Contract Reference
+# Merit Smart Contract Reference
 
 Complete interface documentation for all Soroban smart contracts on the Stellar network.
 
@@ -37,7 +37,7 @@ Complete interface documentation for all Soroban smart contracts on the Stellar 
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    Brain-Storm Contracts                     │
+│                    Merit Contracts                     │
 │                                                             │
 │  ┌───────────┐   ┌──────────┐   ┌──────────────────────┐   │
 │  │ Analytics │   │  Token   │   │     Certificate      │   │
@@ -576,7 +576,7 @@ The crate serves two roles. `SharedContract` (behind the default-on `contract` C
 
 ## `contracts/integration` — Not a Contract
 
-`contracts/integration` has no `src/lib.rs` and no `#[contract]` struct — it is a `[dev-dependencies]`-only crate (path-depending on `brain-storm-analytics`, `brain-storm-token`, and `brain-storm-shared`) whose sole purpose is `tests/integration.rs`: deploying those three contracts into one Soroban test `Env` and scripting an end-to-end register → progress → reward flow. It is never compiled to WASM or deployed. See [ADR-008](./adr/ADR-008-registry-integration-separation.md) for the full rationale, and `contracts/integration/README.md` for how to run it locally (`cargo test --test integration -- --test-threads=1` against a local Stellar sandbox).
+`contracts/integration` has no `src/lib.rs` and no `#[contract]` struct — it is a `[dev-dependencies]`-only crate (path-depending on `merit-analytics`, `merit-token`, and `merit-shared`) whose sole purpose is `tests/integration.rs`: deploying those three contracts into one Soroban test `Env` and scripting an end-to-end register → progress → reward flow. It is never compiled to WASM or deployed. See [ADR-008](./adr/ADR-008-registry-integration-separation.md) for the full rationale, and `contracts/integration/README.md` for how to run it locally (`cargo test --test integration -- --test-threads=1` against a local Stellar sandbox).
 
 ---
 
@@ -591,7 +591,7 @@ Verified by grepping every `contracts/*/src/*.rs` for `invoke_contract` and `#[c
 - Admin-gated functions additionally compare the passed address against a stored `Admin` (or, in `registry`, `Admin`-or-curator-set) value **after** calling `require_auth()`: `require_auth()` proves the caller controls that address; the storage comparison proves that address is _allowed_ to perform the action. Both checks are required — `require_auth()` alone does not enforce authorization.
 - Since issue #825 both halves live in [`contracts/shared/src/access.rs`](../contracts/shared/src/access.rs) rather than being copied inline. Use `access::require_admin(&env, &caller, &DataKey::Admin)` in new code; it takes the storage key as a generic parameter so each contract keeps its own `DataKey` enum. The other helpers are `require_authority` (a non-admin authority slot such as `dispute`'s arbiter), `require_admin_or` (admin _or_ a named party, e.g. an escrow payer), `require_owner` (per-resource ownership), `is_admin` (predicate, no auth and no panic — for building compound checks), and `read_authority` (the raw read, with a `"Not initialized"` message instead of a bare `.unwrap()`).
 - Admin-check failures panic with `"Unauthorized: admin required"`, authority-slot failures with `"Unauthorized: authority required"`, and ownership failures with `"Unauthorized: owner required"`. `registry` and `reputation` keep their own compound messages.
-- Depend on `brain-storm-shared` with `default-features = false`. Its `contract` feature compiles `SharedContract`'s `#[contractimpl]` block, which — if linked into another contract's wasm — would export `assign_role`, `upgrade`, and `pause_contract` from that contract, acting on its storage.
+- Depend on `merit-shared` with `default-features = false`. Its `contract` feature compiles `SharedContract`'s `#[contractimpl]` block, which — if linked into another contract's wasm — would export `assign_role`, `upgrade`, and `pause_contract` from that contract, acting on its storage.
 - `market`, `registry`, and `shared` each implement their own local `pause`/`unpause`/`is_paused` — there is no shared on-chain pause registry. See [ADR-007](./adr/ADR-007-shared-crate-for-common-code.md) for why this pattern is currently copied per-contract rather than centralized.
 
 ### Error propagation across contract boundaries
@@ -603,7 +603,7 @@ Verified by grepping every `contracts/*/src/*.rs` for `invoke_contract` and `#[c
 ### Shared token-interface assumptions
 
 - `governance` and `grants` both call into `token` via **untyped** `env.invoke_contract(&token_contract, &symbol_short!("balance" | "transfer"), args)` rather than a generated typed client. This means neither contract depends on `token`'s crate at compile time, but also means neither gets compile-time verification that `token`'s `balance`/`transfer` signature hasn't changed — a `token` interface change could silently break `governance` or `grants` at runtime. When changing `token::balance` or `token::transfer`'s signature, grep `contracts/governance/src/lib.rs` and `contracts/grants/src/lib.rs` for `invoke_contract` and update the call sites manually.
-- `credential_metadata`'s call into `nft` uses a typed but **locally-declared** `#[contractclient]` stub (`contracts/credential_metadata/src/linkage.rs`'s `nft_contract_client` module) rather than importing the real `brain-storm-nft` crate — the stub's doc comment explains this is deliberate: "we declare a minimal stub here so the credential_metadata crate compiles without depending on the nft crate directly." If `nft::mint_course_nft`'s signature changes, this stub must be updated by hand to match; it will not fail to compile if it drifts, only fail at runtime.
+- `credential_metadata`'s call into `nft` uses a typed but **locally-declared** `#[contractclient]` stub (`contracts/credential_metadata/src/linkage.rs`'s `nft_contract_client` module) rather than importing the real `merit-nft` crate — the stub's doc comment explains this is deliberate: "we declare a minimal stub here so the credential_metadata crate compiles without depending on the nft crate directly." If `nft::mint_course_nft`'s signature changes, this stub must be updated by hand to match; it will not fail to compile if it drifts, only fail at runtime.
 - No contract in this codebase assumes a SEP-0041-standard `Client` for calling `token` generically — only the exact `balance`/`transfer` function names and argument shapes `governance`/`grants` already use are relied upon.
 
 ---
@@ -711,7 +711,7 @@ Events are emitted by the contract address. Off-chain indexers should verify the
 
 ## Upgrade Guide
 
-Brain-Storm contracts use Soroban's built-in `update_current_contract_wasm` mechanism gated through the Governance contract.
+Merit contracts use Soroban's built-in `update_current_contract_wasm` mechanism gated through the Governance contract.
 
 ### Process
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Brain-Storm mobile app is built with React Native using Expo. It provides access to courses, wallet integration for Stellar blockchain, and push notifications.
+Merit mobile app is built with React Native using Expo. It provides access to courses, wallet integration for Stellar blockchain, and push notifications.
 
 ## Project Structure
 
@@ -55,7 +55,7 @@ packages/
 
 - Shared design tokens (colors, typography, spacing)
 - Consistent styling across components
-- Reusable theme from `@brain-storm/types`
+- Reusable theme from `@merit/types`
 
 ## Authentication Flow
 
@@ -143,8 +143,8 @@ The app connects to Stellar testnet by default. Test transactions:
 
 Supported schemes:
 
-- `brainstorm://courses/:id` - Open course detail
-- `brainstorm://profile` - Open profile
+- `merit://courses/:id` - Open course detail
+- `merit://profile` - Open profile
 - `stellar://connect` - Wallet connection
 - `stellar://sign` - Transaction signing
 
@@ -152,7 +152,7 @@ Supported schemes:
 
 The app includes offline capabilities:
 
-- Cached course data via `@brain-storm/mobile/cache`
+- Cached course data via `@merit/mobile/cache`
 - Network status detection
 - Queued actions when offline
 - Auto-sync when connection restored

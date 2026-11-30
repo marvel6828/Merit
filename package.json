@@ -1,8 +1,8 @@
 {
-  "name": "brain-storm",
+  "name": "merit",
   "version": "1.0.0",
   "private": true,
-  "description": "Brain-Storm - Blockchain Education Platform on Stellar",
+  "description": "Merit - Blockchain Education Platform on Stellar",
   "workspaces": [
     "apps/backend",
     "apps/frontend",

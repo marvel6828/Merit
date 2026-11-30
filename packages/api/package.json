@@ -1,5 +1,5 @@
 {
-  "name": "@brain-storm/api",
+  "name": "@merit/api",
   "version": "1.0.0",
   "private": true,
   "description": "Express API service \u2014 response envelope + user routes",

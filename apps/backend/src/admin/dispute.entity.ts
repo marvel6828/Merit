@@ -6,9 +6,9 @@ import {
   UpdateDateColumn,
   Index,
 } from 'typeorm';
-import { DisputeStatus, DisputeType } from '@brain-storm/types';
+import { DisputeStatus, DisputeType } from '@merit/types';
 
-export { DisputeStatus, DisputeType } from '@brain-storm/types';
+export { DisputeStatus, DisputeType } from '@merit/types';
 
 @Entity('disputes')
 @Index(['status'])

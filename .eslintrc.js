@@ -33,7 +33,7 @@ module.exports = {
           // External packages
           ['^@?\\w'],
           // Internal packages (alphabetical)
-          ['^@brain-storm/'],
+          ['^@merit/'],
           // Relative imports
           ['^\\.\\.(?!/?$)', '^\\.\\./?$'],
           ['^\\./(?=.*/)(?!/?$)', '^\\.(?!/?$)', '^\\./?$'],

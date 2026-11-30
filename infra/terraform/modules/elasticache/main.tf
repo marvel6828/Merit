@@ -1,15 +1,15 @@
 resource "aws_elasticache_subnet_group" "main" {
-  name       = "${var.environment}-brain-storm-redis-subnet"
+  name       = "${var.environment}-merit-redis-subnet"
   subnet_ids = var.private_subnet_ids
 
   tags = {
-    Name        = "${var.environment}-brain-storm-redis-subnet"
+    Name        = "${var.environment}-merit-redis-subnet"
     Environment = var.environment
   }
 }
 
 resource "aws_security_group" "redis" {
-  name        = "${var.environment}-brain-storm-redis-sg"
+  name        = "${var.environment}-merit-redis-sg"
   description = "Security group for ElastiCache Redis"
   vpc_id      = var.vpc_id
 
@@ -29,14 +29,14 @@ resource "aws_security_group" "redis" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-redis-sg"
+    Name        = "${var.environment}-merit-redis-sg"
     Environment = var.environment
   }
 }
 
 resource "aws_elasticache_replication_group" "main" {
-  replication_group_id = "${var.environment}-brain-storm-redis"
-  description          = "Redis cluster for Brain Storm ${var.environment}"
+  replication_group_id = "${var.environment}-merit-redis"
+  description          = "Redis cluster for Merit ${var.environment}"
 
   engine               = "redis"
   engine_version       = "7.1"
@@ -65,17 +65,17 @@ resource "aws_elasticache_replication_group" "main" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-redis"
+    Name        = "${var.environment}-merit-redis"
     Environment = var.environment
   }
 }
 
 resource "aws_cloudwatch_log_group" "redis" {
-  name              = "/elasticache/${var.environment}-brain-storm/redis"
+  name              = "/elasticache/${var.environment}-merit/redis"
   retention_in_days = 14
 
   tags = {
-    Name        = "${var.environment}-brain-storm-redis-logs"
+    Name        = "${var.environment}-merit-redis-logs"
     Environment = var.environment
   }
 }

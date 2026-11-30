@@ -3,7 +3,7 @@
  *
  * Previously used inline `{ id: 'enroll-1', userId, courseId } as Enrollment`
  * constructs.  Now all test data is seeded via EnrollmentFactory and UserFactory
- * from the shared @brain-storm/types/test-utils module so that shape changes in
+ * from the shared @merit/types/test-utils module so that shape changes in
  * shared types propagate automatically.
  *
  * Note: EnrollmentsService uses ENROLLMENTS_REPOSITORY_TOKEN (repository pattern)
@@ -12,7 +12,7 @@
  *
  * Closes #1193.
  */
-import { EnrollmentFactory, UserFactory, CourseFactory } from '@brain-storm/types/test-utils';
+import { EnrollmentFactory, UserFactory, CourseFactory } from '@merit/types/test-utils';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Test, TestingModule } from '@nestjs/testing';

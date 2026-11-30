@@ -1,6 +1,6 @@
 # Monitoring & Observability
 
-Brain-Storm ships a full observability stack: **Prometheus metrics**, **OpenTelemetry distributed tracing**, and **Grafana dashboards**.
+Merit ships a full observability stack: **Prometheus metrics**, **OpenTelemetry distributed tracing**, and **Grafana dashboards**.
 
 ## Stack
 
@@ -49,7 +49,7 @@ OTel tracing is bootstrapped in `apps/backend/src/tracing.ts` and initialised be
 | Variable                      | Default                   | Description            |
 | ----------------------------- | ------------------------- | ---------------------- |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | `http://localhost:4318`   | OTel Collector URL     |
-| `OTEL_SERVICE_NAME`           | `brain-storm-api`         | Service name in traces |
+| `OTEL_SERVICE_NAME`           | `merit-api`         | Service name in traces |
 | `OTEL_TRACES_SAMPLER_ARG`     | `0.1` (prod), `1.0` (dev) | Sampling ratio         |
 
 Auto-instrumented: HTTP, PostgreSQL (`pg`), Redis (`ioredis`), BullMQ, NestJS.
@@ -60,10 +60,10 @@ Dashboards are provisioned automatically from `infra/monitoring/grafana/dashboar
 
 | Dashboard            | UID                        | Covers                                                                                |
 | -------------------- | -------------------------- | ------------------------------------------------------------------------------------- |
-| API Observability    | `brainstorm-observability` | Throughput, error rate, latency (p50/p95), Stellar RPC, credentials, BST tokens, heap |
-| NestJS Metrics       | `brainstorm-nestjs`        | HTTP request rate, status codes                                                       |
-| Performance Overview | `brainstorm-perf`          | End-to-end performance                                                                |
-| Contracts Monitoring | `brainstorm-contracts`     | Soroban contract events                                                               |
+| API Observability    | `merit-observability` | Throughput, error rate, latency (p50/p95), Stellar RPC, credentials, BST tokens, heap |
+| NestJS Metrics       | `merit-nestjs`        | HTTP request rate, status codes                                                       |
+| Performance Overview | `merit-perf`          | End-to-end performance                                                                |
+| Contracts Monitoring | `merit-contracts`     | Soroban contract events                                                               |
 
 ## Alerts
 

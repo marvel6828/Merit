@@ -1,8 +1,8 @@
 # Database Schema Documentation
 
-PostgreSQL database for the Brain-Storm backend. Managed via TypeORM with explicit migrations (`synchronize: false` in all environments).
+PostgreSQL database for the Merit backend. Managed via TypeORM with explicit migrations (`synchronize: false` in all environments).
 
-**Database:** `brain-storm` (default)  
+**Database:** `merit` (default)
 **ORM:** TypeORM  
 **Migration runner:** `npm run typeorm:run` — see [migrations.md](./migrations.md) for workflow details.
 
@@ -683,7 +683,7 @@ PostgreSQL WAL (Write-Ahead Logging) enables recovery to any point in time withi
 
 ```bash
 # Restore to a specific timestamp
-pg_restore --data-only --dbname=brain-storm /path/to/backup.sql
+pg_restore --data-only --dbname=merit /path/to/backup.sql
 ```
 
 ### Verification Queries

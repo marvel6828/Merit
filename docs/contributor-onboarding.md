@@ -1,6 +1,6 @@
 # Contributor Onboarding Guide
 
-Welcome to Brain-Storm! This guide gets you from zero to your first merged pull request. It assumes basic familiarity with Git and TypeScript but no prior knowledge of the codebase.
+Welcome to Merit! This guide gets you from zero to your first merged pull request. It assumes basic familiarity with Git and TypeScript but no prior knowledge of the codebase.
 
 ---
 
@@ -18,7 +18,7 @@ Welcome to Brain-Storm! This guide gets you from zero to your first merged pull 
 ## 1. Project Structure
 
 ```
-brain-storm/
+merit/
 ├── apps/
 │   ├── backend/               # NestJS REST API (TypeScript)
 │   │   └── src/
@@ -87,8 +87,8 @@ sudo mv stellar /usr/local/bin/
 ### Automated setup (recommended)
 
 ```bash
-git clone https://github.com/BrainTease/Brain-Storm.git
-cd Brain-Storm
+git clone https://github.com/BrainTease/Brain-Storm.git Merit
+cd Merit
 ./scripts/setup.sh
 ```
 
@@ -98,8 +98,8 @@ The script checks prerequisites, copies `.env.example` → `.env`, installs Node
 
 ```bash
 # 1. Clone and configure
-git clone https://github.com/BrainTease/Brain-Storm.git
-cd Brain-Storm
+git clone https://github.com/BrainTease/Brain-Storm.git Merit
+cd Merit
 cp .env.example .env          # then edit .env — see below
 
 # 2. Start database services
@@ -166,8 +166,8 @@ Browse [good first issues](https://github.com/BrainTease/Brain-Storm/issues?q=is
 
 ```bash
 # Fork on GitHub, then:
-git clone https://github.com/<your-username>/Brain-Storm.git
-cd Brain-Storm
+git clone https://github.com/<your-username>/Merit.git
+cd Merit
 git remote add upstream https://github.com/BrainTease/Brain-Storm.git
 git checkout -b feat/course-category
 ```

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Establishes the foundational infrastructure for implementing the repository pattern across the Brain-Storm backend, improving testability and maintaining consistent data access patterns.
+Establishes the foundational infrastructure for implementing the repository pattern across the Merit backend, improving testability and maintaining consistent data access patterns.
 
 ## What This PR Does
 

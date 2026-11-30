@@ -88,7 +88,7 @@ export function ErrorFallback({ error, reset, title, description }: ErrorFallbac
   }, [reset]);
 
   const reportIssue = useCallback(() => {
-    const subject = encodeURIComponent('Error Report from Brain Storm App');
+    const subject = encodeURIComponent('Error Report from Merit App');
     const body = encodeURIComponent(
       `Error: ${error?.message || 'Unknown error'}\n\nStack:\n${error?.stack || 'N/A'}`
     );

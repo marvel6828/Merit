@@ -31,9 +31,9 @@ jobs:
       postgres:
         image: postgres:15
         env:
-          POSTGRES_DB: brainstorm
-          POSTGRES_USER: brainstorm
-          POSTGRES_PASSWORD: brainstorm
+          POSTGRES_DB: merit
+          POSTGRES_USER: merit
+          POSTGRES_PASSWORD: merit
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -73,9 +73,9 @@ jobs:
           NODE_ENV: test
           DATABASE_HOST: localhost
           DATABASE_PORT: '5432'
-          DATABASE_NAME: brainstorm
-          DATABASE_USER: brainstorm
-          DATABASE_PASSWORD: brainstorm
+          DATABASE_NAME: merit
+          DATABASE_USER: merit
+          DATABASE_PASSWORD: merit
           JWT_SECRET: ci-secret
           REDIS_URL: redis://localhost:6379
           STELLAR_NETWORK: testnet
@@ -128,7 +128,7 @@ jobs:
         run: |
           npm install -g redoc-cli
           mkdir -p docs/api/dist
-          redoc-cli build apps/backend/openapi.json -o docs/api/dist/redoc.html --title "Brain-Storm API Documentation"
+          redoc-cli build apps/backend/openapi.json -o docs/api/dist/redoc.html --title "Merit API Documentation"
 
       - name: Generate Swagger UI
         run: |
@@ -266,7 +266,7 @@ jobs:
             -i apps/backend/openapi.json \
             -g typescript-fetch \
             -o packages/sdk-typescript \
-            --additional-properties=npmName=@brain-storm/sdk,npmVersion=1.0.0
+            --additional-properties=npmName=@merit/sdk,npmVersion=1.0.0
 
       - name: Generate Python SDK
         run: |
@@ -274,7 +274,7 @@ jobs:
             -i apps/backend/openapi.json \
             -g python \
             -o packages/sdk-python \
-            --additional-properties=packageName=brain_storm_sdk,packageVersion=1.0.0
+            --additional-properties=packageName=merit_sdk,packageVersion=1.0.0
 
       - name: Upload SDK artifacts
         uses: actions/upload-artifact@v4

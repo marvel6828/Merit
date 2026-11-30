@@ -1,5 +1,5 @@
 resource "aws_security_group" "alb" {
-  name        = "${var.environment}-brain-storm-alb-sg"
+  name        = "${var.environment}-merit-alb-sg"
   description = "Security group for Application Load Balancer"
   vpc_id      = var.vpc_id
 
@@ -27,13 +27,13 @@ resource "aws_security_group" "alb" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-alb-sg"
+    Name        = "${var.environment}-merit-alb-sg"
     Environment = var.environment
   }
 }
 
 resource "aws_lb" "main" {
-  name               = "${var.environment}-brain-storm-alb"
+  name               = "${var.environment}-merit-alb"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb.id]
@@ -49,18 +49,18 @@ resource "aws_lb" "main" {
   }
 
   tags = {
-    Name        = "${var.environment}-brain-storm-alb"
+    Name        = "${var.environment}-merit-alb"
     Environment = var.environment
   }
 }
 
 # S3 bucket for ALB access logs
 resource "aws_s3_bucket" "alb_logs" {
-  bucket        = "${var.environment}-brain-storm-alb-logs-${var.account_id}"
+  bucket        = "${var.environment}-merit-alb-logs-${var.account_id}"
   force_destroy = var.environment != "prod"
 
   tags = {
-    Name        = "${var.environment}-brain-storm-alb-logs"
+    Name        = "${var.environment}-merit-alb-logs"
     Environment = var.environment
   }
 }

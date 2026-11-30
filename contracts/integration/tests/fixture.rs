@@ -1,4 +1,4 @@
-/// Shared test fixture for Brain-Storm integration tests (#1012).
+/// Shared test fixture for Merit integration tests (#1012).
 ///
 /// Consolidates all environment / account / contract setup so individual test
 /// files never repeat boilerplate.  Every test that needs a deployed contract
@@ -18,9 +18,9 @@
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, Symbol};
 
-use brain_storm_analytics::{AnalyticsContract, AnalyticsContractClient};
-use brain_storm_shared::{Role, SharedContract, SharedContractClient};
-use brain_storm_token::{TokenContract, TokenContractClient};
+use merit_analytics::{AnalyticsContract, AnalyticsContractClient};
+use merit_shared::{Role, SharedContract, SharedContractClient};
+use merit_token::{TokenContract, TokenContractClient};
 
 // =============================================================================
 // Public constants
@@ -33,7 +33,7 @@ pub const DEFAULT_COURSE: fn(&Env) -> Symbol = |_env| symbol_short!("RUST101");
 // TestFixture
 // =============================================================================
 
-/// A fully-deployed, initialised Brain-Storm contract suite.
+/// A fully-deployed, initialised Merit contract suite.
 ///
 /// Create once per test with [`TestFixture::new`] and access all contracts and
 /// pre-funded accounts via the public fields.

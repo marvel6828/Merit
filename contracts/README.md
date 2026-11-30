@@ -1,4 +1,4 @@
-# Brain-Storm Soroban Contracts
+# Merit Soroban Contracts
 
 Each directory under `contracts/` is an independent Soroban crate. For the reasons behind the split, see [ADR-006](../docs/adr/ADR-006-contract-per-domain-architecture.md).
 

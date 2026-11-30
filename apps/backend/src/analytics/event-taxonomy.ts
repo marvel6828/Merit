@@ -1,5 +1,5 @@
 /**
- * Event Taxonomy for Brain-Storm Analytics
+ * Event Taxonomy for Merit Analytics
  *
  * Defines a privacy-respecting event schema and naming convention.
  * All events follow: category_action format

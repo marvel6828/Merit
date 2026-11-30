@@ -21,7 +21,7 @@ jobs:
       postgres:
         image: postgres:15
         env:
-          POSTGRES_DB: brain-storm-test
+          POSTGRES_DB: merit-test
           POSTGRES_USER: test
           POSTGRES_PASSWORD: test
         options: >-
@@ -62,7 +62,7 @@ jobs:
         env:
           DATABASE_HOST: localhost
           DATABASE_PORT: 5432
-          DATABASE_NAME: brain-storm-test
+          DATABASE_NAME: merit-test
           DATABASE_USER: test
           DATABASE_PASSWORD: test
           REDIS_HOST: localhost

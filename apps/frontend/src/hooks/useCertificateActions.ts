@@ -65,7 +65,7 @@ export function useCertificateActions(certificate: Certificate) {
 
   /* ── Share: X / Twitter ── */
   const shareTwitter = () => {
-    const text = `I just earned a certificate for "${certificate.courseName}"! 🎓 #BrainStorm #Blockchain`;
+    const text = `I just earned a certificate for "${certificate.courseName}"! 🎓 #Merit #Blockchain`;
     const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(certUrl)}`;
     window.open(twitterUrl, '_blank', 'width=600,height=600');
   };

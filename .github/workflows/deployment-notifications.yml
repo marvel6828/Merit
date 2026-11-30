@@ -49,7 +49,7 @@ jobs:
                   { \"title\": \"Status\",      \"value\": \"${{ github.event.deployment_status.state }}\", \"short\": true },
                   { \"title\": \"URL\",         \"value\": \"${{ steps.vars.outputs.url }}\",         \"short\": false }
                 ],
-                \"footer\": \"Brain-Storm CI\",
+                \"footer\": \"Merit CI\",
                 \"ts\": $(date +%s)
               }]
             }"

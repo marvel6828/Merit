@@ -1,6 +1,6 @@
 # Automated Compliance Checking
 
-This document describes the automated compliance checking system for Brain-Storm.
+This document describes the automated compliance checking system for Merit.
 
 ## Overview
 
@@ -322,10 +322,10 @@ The compliance dashboard provides:
 
 ```bash
 # Run compliance check daily at 3 AM
-0 3 * * * /workspaces/Brain-Storm/scripts/compliance-check.sh dev > /var/log/compliance-check.log 2>&1
+0 3 * * * /workspaces/Merit/scripts/compliance-check.sh dev > /var/log/compliance-check.log 2>&1
 
 # Generate dashboard daily at 3:30 AM
-30 3 * * * /workspaces/Brain-Storm/scripts/generate-compliance-dashboard.sh compliance-report.json compliance-dashboard.html
+30 3 * * * /workspaces/Merit/scripts/generate-compliance-dashboard.sh compliance-report.json compliance-dashboard.html
 ```
 
 ### GitHub Actions Workflow

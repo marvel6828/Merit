@@ -22,7 +22,7 @@ if [ -z "${STELLAR_SECRET_KEY:-}" ]; then
     exit 1
 fi
 
-WASM_FILE="target/wasm32-unknown-unknown/release/brain_storm_${CONTRACT_NAME}.wasm"
+WASM_FILE="target/wasm32-unknown-unknown/release/merit_${CONTRACT_NAME}.wasm"
 
 if [ ! -f "$WASM_FILE" ]; then
     echo "Error: WASM file not found at $WASM_FILE. Run ./scripts/build.sh first." >&2

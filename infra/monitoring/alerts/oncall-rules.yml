@@ -25,9 +25,9 @@ groups:
     interval: 30s
     rules:
       # Simulated incident test alert — fire this in staging to verify routing.
-      # To trigger: set the metric brain_storm_test_incident_active to 1 in staging.
+      # To trigger: set the metric merit_test_incident_active to 1 in staging.
       - alert: SimulatedIncidentTest
-        expr: brain_storm_test_incident_active{env="staging"} == 1
+        expr: merit_test_incident_active{env="staging"} == 1
         for: 1m
         labels:
           severity: critical

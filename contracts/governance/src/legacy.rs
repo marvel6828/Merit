@@ -5,7 +5,7 @@
 
 use soroban_sdk::{symbol_short, Address, Env, IntoVal, String, Symbol};
 
-use brain_storm_shared::access;
+use merit_shared::access;
 
 use crate::types::{
     DataKey, ProposalRecord, UpgradeProposalRecord, PROPOSAL_CREATED, PROPOSAL_EXECUTED,

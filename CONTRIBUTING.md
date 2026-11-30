@@ -1,6 +1,6 @@
-# Contributing to Brain-Storm
+# Contributing to Merit
 
-Thank you for your interest in contributing to Brain-Storm! We welcome contributions from the community to help make blockchain education accessible to everyone.
+Thank you for your interest in contributing to Merit! We welcome contributions from the community to help make blockchain education accessible to everyone.
 
 ## Code of Conduct
 
@@ -9,7 +9,7 @@ All contributors are expected to follow our [Code of Conduct](CODE_OF_CONDUCT.md
 ## Getting Started
 
 1. **Fork the repository** on GitHub.
-2. **Clone your fork** locally: `git clone https://github.com/<your-username>/Brain-Storm.git`
+2. **Clone your fork** locally: `git clone https://github.com/<your-username>/Merit.git`
 3. **Follow the [Developer Setup Guide](docs/SETUP.md)** to set up your environment (see also the [setup notes](docs/contributing/setup.md)).
 4. **Create a new branch** from `main` for your change (see naming conventions below).
 5. Make your changes, add tests, and open a pull request.
@@ -400,7 +400,7 @@ import {
   CredentialFactory,
   ProgressFactory,
   PaymentFactory,
-} from '@brain-storm/types/test-utils';
+} from '@merit/types/test-utils';
 ```
 
 ### Basic usage
@@ -570,7 +570,7 @@ All fixes from these scripts are already committed to the codebase. The scripts 
 Tests must not depend on the wall clock, the machine's timezone, or
 `Math.random`. Use the shared helpers in
 `packages/types/src/test-utils/determinism.ts` (exported as
-`@brain-storm/types/test-utils`) instead.
+`@merit/types/test-utils`) instead.
 
 ### Vitest / Jest (Node)
 
@@ -580,7 +580,7 @@ import {
   SeededRandom,
   installDeterminism,
   withDeterminism,
-} from '@brain-storm/types/test-utils';
+} from '@merit/types/test-utils';
 
 it('expires after 15 minutes', () => {
   const harness = installDeterminism({ now: '2024-01-01T00:00:00Z', seed: 42 });
@@ -655,7 +655,7 @@ npm run test --workspace=packages/types
 cd apps/frontend && npx playwright test
 
 # Cargo
-cargo test -p brain-storm-integration --test determinism
+cargo test -p merit-integration --test determinism
 
 # Determinism check: the focused suite must pass 20 consecutive local runs
 cd apps/frontend

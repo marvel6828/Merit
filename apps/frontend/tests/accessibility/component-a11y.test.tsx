@@ -74,7 +74,7 @@ describe('Component Accessibility', () => {
             <h1>Welcome</h1>
           </main>
           <footer>
-            <p>&copy; 2024 Brain-Storm</p>
+            <p>&copy; 2024 Merit</p>
           </footer>
         </div>
       );

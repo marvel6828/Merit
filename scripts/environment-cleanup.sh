@@ -75,7 +75,7 @@ echo ""
 echo "🪣 Checking S3 buckets..."
 BUCKETS=$(aws s3api list-buckets \
   --query "Buckets[].Name" \
-  --output text | tr ' ' '\n' | grep "brain-storm-$ENVIRONMENT" || true)
+  --output text | tr ' ' '\n' | grep "merit-$ENVIRONMENT" || true)
 
 if [ -n "$BUCKETS" ]; then
   for bucket in $BUCKETS; do

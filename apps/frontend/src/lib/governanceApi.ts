@@ -68,21 +68,6 @@ export async function submitVote(
 }
 
 /**
- * Fetch proposal voting stats
- */
-export async function fetchProposalStats(proposalId: string): Promise<
-  ApiResult<{
-    votesFor: number;
-    votesAgainst: number;
-    quorum: number;
-    quorumRequired: number;
-    totalVoters: number;
-  }>
-> {
-  return apiClient.get(`${GOVERNANCE_BASE}/proposals/${proposalId}/stats`);
-}
-
-/**
  * Check if wallet has already voted on proposal
  */
 export async function hasVoted(

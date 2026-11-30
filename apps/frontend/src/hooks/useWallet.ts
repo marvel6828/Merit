@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo } from 'react';
-import { BrainStormClient } from '@brain-storm/sdk';
+import { MeritClient } from '@merit/sdk';
 
 import { useWallet as useCoreWallet, type WalletContextValue } from '@/lib/wallet';
 import { config } from '@/lib/config';
@@ -48,11 +48,11 @@ export function createWalletService(adapter: WalletAdapter): WalletService {
 }
 
 /**
- * Default adapter backed by @brain-storm/sdk.
+ * Default adapter backed by @merit/sdk.
  * The client is constructed lazily so the config module is the single source of truth.
  */
-export function createSdkWalletAdapter(client?: BrainStormClient): WalletAdapter {
-  const getClient = () => client ?? new BrainStormClient({ baseURL: config.apiUrl });
+export function createSdkWalletAdapter(client?: MeritClient): WalletAdapter {
+  const getClient = () => client ?? new MeritClient({ baseURL: config.apiUrl });
 
   return {
     async connect() {
@@ -89,12 +89,12 @@ export interface UseWalletOptions {
   /** Optional adapter override for tests */
   adapter?: WalletAdapter;
   /** Optional SDK client override for tests */
-  client?: BrainStormClient;
+  client?: MeritClient;
 }
 
 /**
  * Unified useWallet hook providing Stellar wallet connection state,
- * network selection, signing, and balance operations backed by @brain-storm/sdk.
+ * network selection, signing, and balance operations backed by @merit/sdk.
  */
 export function useWallet(options: UseWalletOptions = {}): ExtendedWalletValue {
   const { adapter, client } = options;

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the snapshot tests for the Brain-Storm design-system UI components.
+This document describes the snapshot tests for the Merit design-system UI components.
 
 ## Files
 

@@ -1,4 +1,4 @@
-# Brain-Storm Rust formatting configuration
+# Merit Rust formatting configuration
 # Enforces consistent code style across all contracts crates.
 # Run: cargo fmt --all -- --check (CI), cargo fmt --all (local)
 

@@ -1,4 +1,4 @@
-# Production overrides — apply with: helm upgrade --install brain-storm . -f values-prod.yaml
+# Production overrides — apply with: helm upgrade --install merit . -f values-prod.yaml
 backend:
   image:
     tag: '1.0.0'
@@ -28,18 +28,18 @@ postgresql:
 
 ingress:
   hosts:
-    - host: brain-storm.example.com
+    - host: merit.example.com
       paths:
         - path: /
           pathType: Prefix
           service: frontend
-    - host: api.brain-storm.example.com
+    - host: api.merit.example.com
       paths:
         - path: /
           pathType: Prefix
           service: backend
   tls:
-    - secretName: brain-storm-prod-tls
+    - secretName: merit-prod-tls
       hosts:
-        - brain-storm.example.com
-        - api.brain-storm.example.com
+        - merit.example.com
+        - api.merit.example.com

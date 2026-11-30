@@ -136,7 +136,7 @@ fn test_set_and_get_metadata() {
     client.set_metadata(
         &admin,
         &cert_id,
-        &String::from_str(&env, "Brain Storm Institute"),
+        &String::from_str(&env, "Merit Institute"),
         &String::from_str(&env, "Rust,WebAssembly,Blockchain"),
         &String::from_str(&env, "Distinction"),
         &0_u64,
@@ -144,7 +144,7 @@ fn test_set_and_get_metadata() {
 
     let meta = client.get_metadata(&cert_id).unwrap();
     assert_eq!(meta.certificate_id, cert_id);
-    assert_eq!(meta.issuer_name, String::from_str(&env, "Brain Storm Institute"));
+    assert_eq!(meta.issuer_name, String::from_str(&env, "Merit Institute"));
     assert_eq!(meta.grade, String::from_str(&env, "Distinction"));
     assert_eq!(meta.expiry_timestamp, 0);
 }

@@ -57,8 +57,8 @@ echo ""
 # 2. Database Connectivity
 echo "2️⃣  Database Connectivity"
 echo "------------------------"
-run_test "PostgreSQL Connection" "psql -h $DB_HOST -p $DB_PORT -U brain-storm -d brain-storm -c 'SELECT 1' 2>/dev/null"
-run_test "Database Migrations" "psql -h $DB_HOST -p $DB_PORT -U brain-storm -d brain-storm -c 'SELECT COUNT(*) FROM schema_migrations' 2>/dev/null"
+run_test "PostgreSQL Connection" "psql -h $DB_HOST -p $DB_PORT -U merit -d merit -c 'SELECT 1' 2>/dev/null"
+run_test "Database Migrations" "psql -h $DB_HOST -p $DB_PORT -U merit -d merit -c 'SELECT COUNT(*) FROM schema_migrations' 2>/dev/null"
 echo ""
 
 # 3. Cache Connectivity
@@ -88,7 +88,7 @@ echo ""
 echo "6️⃣  Performance Checks"
 echo "---------------------"
 run_test "API Response Time < 1s" "curl -w '%{time_total}' -o /dev/null -s $API_URL/v1/courses | awk '{if (\$1 < 1) exit 0; else exit 1}'"
-run_test "Database Query Performance" "psql -h $DB_HOST -p $DB_PORT -U brain-storm -d brain-storm -c 'EXPLAIN ANALYZE SELECT COUNT(*) FROM users' 2>/dev/null | grep -q 'Seq Scan'"
+run_test "Database Query Performance" "psql -h $DB_HOST -p $DB_PORT -U merit -d merit -c 'EXPLAIN ANALYZE SELECT COUNT(*) FROM users' 2>/dev/null | grep -q 'Seq Scan'"
 echo ""
 
 # 7. Infrastructure Resources
@@ -97,7 +97,7 @@ echo "----------------------------"
 if command -v aws &> /dev/null; then
   run_test "AWS RDS Instance Status" "aws rds describe-db-clusters --region $AWS_REGION --query 'DBClusters[0].Status' | grep -q available"
   run_test "AWS ElastiCache Status" "aws elasticache describe-replication-groups --region $AWS_REGION --query 'ReplicationGroups[0].Status' | grep -q available"
-  run_test "AWS ECS Services Running" "aws ecs describe-services --cluster brain-storm --services backend frontend --region $AWS_REGION --query 'services[0].runningCount' | grep -q '[1-9]'"
+  run_test "AWS ECS Services Running" "aws ecs describe-services --cluster merit --services backend frontend --region $AWS_REGION --query 'services[0].runningCount' | grep -q '[1-9]'"
 else
   echo "⚠️  AWS CLI not available, skipping AWS checks"
 fi
@@ -118,8 +118,8 @@ echo ""
 echo "9️⃣  Logging and Monitoring"
 echo "-------------------------"
 if command -v aws &> /dev/null; then
-  run_test "CloudWatch Logs Enabled" "aws logs describe-log-groups --region $AWS_REGION --query 'logGroups[0].logGroupName' | grep -q brain-storm"
-  run_test "CloudWatch Alarms Configured" "aws cloudwatch describe-alarms --region $AWS_REGION --query 'MetricAlarms[0].AlarmName' | grep -q brain-storm"
+  run_test "CloudWatch Logs Enabled" "aws logs describe-log-groups --region $AWS_REGION --query 'logGroups[0].logGroupName' | grep -q merit"
+  run_test "CloudWatch Alarms Configured" "aws cloudwatch describe-alarms --region $AWS_REGION --query 'MetricAlarms[0].AlarmName' | grep -q merit"
 else
   echo "⚠️  AWS CLI not available, skipping monitoring checks"
 fi

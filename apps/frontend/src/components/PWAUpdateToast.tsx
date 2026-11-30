@@ -42,7 +42,7 @@ export function PWAUpdateToast() {
         <div>
           <p className="font-semibold text-sm">Update Available</p>
           <p className="text-xs text-blue-100 mt-1">
-            A new version of Brain-Storm is ready to use.
+            A new version of Merit is ready to use.
           </p>
         </div>
         <div className="flex gap-2 flex-shrink-0">

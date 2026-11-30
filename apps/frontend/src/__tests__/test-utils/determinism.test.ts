@@ -5,7 +5,7 @@ import {
   SeededRandom,
   installDeterminism,
   withDeterminism,
-} from '@brain-storm/types/test-utils';
+} from '@merit/types/test-utils';
 import { describe, expect, it } from 'vitest';
 
 describe('shared determinism utilities (frontend)', () => {

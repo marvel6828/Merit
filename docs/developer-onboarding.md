@@ -1,6 +1,6 @@
 # Developer Onboarding Guide
 
-Welcome to Brain-Storm! This comprehensive guide takes you from setup to your first contribution.
+Welcome to Merit! This comprehensive guide takes you from setup to your first contribution.
 
 ---
 
@@ -47,8 +47,8 @@ stellar --version
 ### 1. Clone & Install Dependencies
 
 ```bash
-git clone https://github.com/BrainTease/Brain-Storm.git
-cd Brain-Storm
+git clone https://github.com/BrainTease/Brain-Storm.git Merit
+cd Merit
 npm install
 ```
 
@@ -64,7 +64,7 @@ cp .env.example .env
 ```env
 DATABASE_HOST=localhost
 DATABASE_PORT=5432
-DATABASE_NAME=brain_storm_dev
+DATABASE_NAME=merit_dev
 DATABASE_USERNAME=postgres
 DATABASE_PASSWORD=your_password
 JWT_SECRET=your-secret-key-min-32-chars
@@ -77,7 +77,7 @@ NEXT_PUBLIC_API_URL=http://localhost:3000
 
 ```bash
 # Create database
-createdb brain_storm_dev
+createdb merit_dev
 
 # Run migrations
 npm run db:migrate
@@ -182,7 +182,7 @@ cargo build --target wasm32-unknown-unknown
 ## Project Structure Overview
 
 ```
-brain-storm/
+merit/
 ├── apps/
 │   ├── backend/                    # NestJS REST API
 │   │   ├── src/
@@ -336,7 +336,7 @@ npm run dev:backend -- --debug
 **Inspect database:**
 
 ```bash
-psql -h localhost -U postgres -d brain_storm_dev
+psql -h localhost -U postgres -d merit_dev
 ```
 
 **Common queries:**

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Generate test coverage report for all Brain-Storm contracts.
+# Generate test coverage report for all Merit contracts.
 # Requires: cargo-llvm-cov (install with: cargo install cargo-llvm-cov)
 #
 # Usage:

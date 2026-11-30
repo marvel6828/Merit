@@ -1,6 +1,6 @@
 # Health Check Module
 
-This module provides comprehensive health checking capabilities for the Brain-Storm backend API, designed for load balancers, container orchestrators, and monitoring systems.
+This module provides comprehensive health checking capabilities for the Merit backend API, designed for load balancers, container orchestrators, and monitoring systems.
 
 ## Features
 
@@ -103,7 +103,7 @@ DATABASE_HOST=localhost
 DATABASE_PORT=5432
 DATABASE_USER=your_user
 DATABASE_PASSWORD=your_password
-DATABASE_NAME=brain-storm
+DATABASE_NAME=merit
 
 # Redis configuration (used by cache manager health check)
 REDIS_URL=redis://localhost:6379
@@ -114,19 +114,19 @@ REDIS_URL=redis://localhost:6379
 ### NGINX
 
 ```nginx
-upstream brain_storm_backend {
+upstream merit_backend {
     server backend1:3000;
     server backend2:3000;
 }
 
 server {
     location / {
-        proxy_pass http://brain_storm_backend;
+        proxy_pass http://merit_backend;
     }
 
     location /health {
         access_log off;
-        proxy_pass http://brain_storm_backend;
+        proxy_pass http://merit_backend;
         proxy_connect_timeout 1s;
         proxy_read_timeout 1s;
     }
@@ -136,7 +136,7 @@ server {
 ### HAProxy
 
 ```
-backend brain_storm_backend
+backend merit_backend
     balance roundrobin
     option httpchk GET /health
     http-check expect status 200
@@ -151,7 +151,7 @@ backend brain_storm_backend
 ```yaml
 services:
   backend:
-    image: brain-storm-backend
+    image: merit-backend
     healthcheck:
       test: ['CMD', 'curl', '-f', 'http://localhost:3000/health']
       interval: 30s
@@ -166,13 +166,13 @@ services:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: brain-storm-backend
+  name: merit-backend
 spec:
   template:
     spec:
       containers:
         - name: backend
-          image: brain-storm-backend
+          image: merit-backend
           ports:
             - containerPort: 3000
           livenessProbe:
@@ -223,7 +223,7 @@ The health endpoint can be scraped by Prometheus for monitoring:
 ```yaml
 # prometheus.yml
 scrape_configs:
-  - job_name: 'brain-storm-health'
+  - job_name: 'merit-health'
     metrics_path: '/health'
     static_configs:
       - targets: ['backend:3000']

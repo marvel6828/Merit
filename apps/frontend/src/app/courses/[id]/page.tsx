@@ -30,9 +30,9 @@ async function getCourse(id: string): Promise<Course | null> {
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const course = await getCourse(params.id);
-  if (!course) return { title: 'Course Not Found | Brain-Storm', robots: { index: false } };
+  if (!course) return { title: 'Course Not Found | Merit', robots: { index: false } };
 
-  const title = `${course.title} | Brain-Storm`;
+  const title = `${course.title} | Merit`;
   const description =
     course.description?.slice(0, 160) || 'Learn blockchain development on Stellar.';
   const canonical = `${SITE_URL}/courses/${course.id}`;
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     title,
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical, siteName: 'Brain-Storm', type: 'article' },
+    openGraph: { title, description, url: canonical, siteName: 'Merit', type: 'article' },
     twitter: { card: 'summary', title, description },
   };
 }

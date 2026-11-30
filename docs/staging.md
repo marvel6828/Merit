@@ -15,9 +15,9 @@ docker compose -f docker-compose.staging.yml up -d
 
 # Run migrations
 DATABASE_HOST=localhost \
-DATABASE_USER=brain-storm-staging \
+DATABASE_USER=merit-staging \
 DATABASE_PASSWORD=<password> \
-DATABASE_NAME=brain-storm-staging \
+DATABASE_NAME=merit-staging \
 npm run migration:run --workspace=apps/backend
 
 # (Optional) Seed with sample data
@@ -86,6 +86,6 @@ API_URL=$STAGING_URL ./scripts/load-tests/run-all-tests.sh
 | --------------- | ----------------------- | ------------------ |
 | Stellar network | Testnet                 | Mainnet            |
 | Resource limits | Reduced                 | Full               |
-| Database        | `brain-storm-staging`   | `brain-storm`      |
+| Database        | `merit-staging`   | `merit`      |
 | Auto-deploy     | On push to main/develop | On release publish |
 | Data            | Seeded test data        | Real user data     |

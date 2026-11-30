@@ -105,7 +105,7 @@ jobs:
           username: ${{ secrets.STAGING_SSH_USER }}
           key: ${{ secrets.STAGING_SSH_KEY }}
           script: |
-            cd /opt/brain-storm
+            cd /opt/merit
             export STAGING_BACKEND_IMAGE=${{ needs.build-and-push.outputs.backend-tag }}
             export STAGING_FRONTEND_IMAGE=${{ needs.build-and-push.outputs.frontend-tag }}
             docker compose -f docker-compose.staging.yml pull
@@ -140,7 +140,7 @@ jobs:
           DATABASE_PORT: ${{ secrets.STAGING_DB_PORT }}
           DATABASE_USER: ${{ secrets.STAGING_DB_USER }}
           DATABASE_PASSWORD: ${{ secrets.STAGING_DB_PASSWORD }}
-          DATABASE_NAME: brain-storm-staging
+          DATABASE_NAME: merit-staging
 
   seed-staging:
     name: Seed Staging Data
@@ -168,7 +168,7 @@ jobs:
           DATABASE_PORT: ${{ secrets.STAGING_DB_PORT }}
           DATABASE_USER: ${{ secrets.STAGING_DB_USER }}
           DATABASE_PASSWORD: ${{ secrets.STAGING_DB_PASSWORD }}
-          DATABASE_NAME: brain-storm-staging
+          DATABASE_NAME: merit-staging
 
   staging-health-check:
     name: Staging Health Check

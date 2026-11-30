@@ -19,10 +19,10 @@
     "allowImportingTsExtensions": true,
     "moduleResolution": "node",
     "paths": {
-      "@brain-storm/types/*": ["../../packages/types/src/*"],
-      "@brain-storm/types": ["../../packages/types/src"],
-      "@brain-storm/sdk/*": ["../../packages/sdk/src/*"],
-      "@brain-storm/sdk": ["../../packages/sdk/src"]
+      "@merit/types/*": ["../../packages/types/src/*"],
+      "@merit/types": ["../../packages/types/src"],
+      "@merit/sdk/*": ["../../packages/sdk/src/*"],
+      "@merit/sdk": ["../../packages/sdk/src"]
     }
   },
   "include": ["src/**/*", "types/**/*"],

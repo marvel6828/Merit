@@ -1,4 +1,4 @@
-# @brain-storm/mobile
+# @merit/mobile
 
 **Shared mobile library** consumed by the Expo app in `packages/mobile-app`.
 
@@ -13,4 +13,4 @@ This is **not** the Expo application. The app lives in
 
 ## Tests
 ```bash
-npm test --workspace=@brain-storm/mobile
+npm test --workspace=@merit/mobile

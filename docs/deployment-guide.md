@@ -1,6 +1,6 @@
 # Deployment Guide
 
-Complete step-by-step procedures for deploying Brain-Storm to production, staging, and development environments.
+Complete step-by-step procedures for deploying Merit to production, staging, and development environments.
 
 ---
 
@@ -88,16 +88,16 @@ Complete **every item** before deploying to production.
 ./scripts/deploy.sh staging token
 
 # 3. Deploy backend
-docker build -t brain-storm-backend:staging apps/backend/
-docker push brain-storm-backend:staging
-kubectl set image deployment/backend backend=brain-storm-backend:staging -n staging
+docker build -t merit-backend:staging apps/backend/
+docker push merit-backend:staging
+kubectl set image deployment/backend backend=merit-backend:staging -n staging
 
 # 4. Run database migrations
 kubectl exec -it deployment/backend -n staging -- npm run db:migrate
 
 # 5. Deploy frontend
 npm run build:frontend
-aws s3 sync apps/frontend/.next s3://brain-storm-staging-frontend/
+aws s3 sync apps/frontend/.next s3://merit-staging-frontend/
 
 # 6. Verify deployment
 ./scripts/verify-deployment.sh staging
@@ -128,11 +128,11 @@ git push origin v1.2.0
 
 # 5. Deploy backend (blue-green)
 # Blue-green deployment ensures zero downtime
-docker build -t brain-storm-backend:v1.2.0 apps/backend/
-docker push brain-storm-backend:v1.2.0
+docker build -t merit-backend:v1.2.0 apps/backend/
+docker push merit-backend:v1.2.0
 
 # Deploy to green environment
-kubectl set image deployment/backend-green backend=brain-storm-backend:v1.2.0 -n production
+kubectl set image deployment/backend-green backend=merit-backend:v1.2.0 -n production
 
 # Wait for green to be healthy
 kubectl wait --for=condition=ready pod -l app=backend-green -n production --timeout=300s
@@ -145,7 +145,7 @@ kubectl exec -it deployment/backend-green -n production -- npm run db:migrate
 
 # 7. Deploy frontend
 npm run build:frontend
-aws s3 sync apps/frontend/.next s3://brain-storm-production-frontend/
+aws s3 sync apps/frontend/.next s3://merit-production-frontend/
 aws cloudfront create-invalidation --distribution-id E123ABC --paths "/*"
 
 # 8. Verify deployment
@@ -233,7 +233,7 @@ kubectl scale deployment/backend --replicas=0 -n production
 ./scripts/backup/restore-database.sh production backup-2024-05-29.sql.gz
 
 # 3. Verify restore
-psql -h $DATABASE_HOST -U $DATABASE_USER -d brain_storm -c "SELECT COUNT(*) FROM users;"
+psql -h $DATABASE_HOST -U $DATABASE_USER -d merit -c "SELECT COUNT(*) FROM users;"
 
 # 4. Restart application
 kubectl scale deployment/backend --replicas=3 -n production
@@ -259,7 +259,7 @@ curl https://api.brainstorm.dev/v1/health/db
 curl https://api.brainstorm.dev/v1/health/stellar
 
 # 4. Frontend loads
-curl https://brainstorm.dev/ | grep -q "Brain-Storm"
+curl https://brainstorm.dev/ | grep -q "Merit"
 ```
 
 ### Functional Checks (5-15 minutes)
@@ -360,7 +360,7 @@ npm run db:migration:revert
 npm run db:migrate
 
 # Verify data integrity
-psql -h $DATABASE_HOST -U $DATABASE_USER -d brain_storm -c "SELECT COUNT(*) FROM users;"
+psql -h $DATABASE_HOST -U $DATABASE_USER -d merit -c "SELECT COUNT(*) FROM users;"
 ```
 
 ### Issue: Smart Contract Deployment Fails

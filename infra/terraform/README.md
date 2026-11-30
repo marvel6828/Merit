@@ -1,6 +1,6 @@
-# Brain Storm - Terraform Infrastructure
+# Merit - Terraform Infrastructure
 
-This directory contains Terraform configurations for deploying Brain Storm to AWS using infrastructure as code.
+This directory contains Terraform configurations for deploying Merit to AWS using infrastructure as code.
 
 ## Architecture
 

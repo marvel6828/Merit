@@ -2,7 +2,7 @@
  * Frontend tests using shared fixtures — migrated per issue #1193.
  *
  * This file replaces inline hard-coded test data with factories from
- * @brain-storm/types/test-utils.  The factories produce consistent, unique
+ * @merit/types/test-utils.  The factories produce consistent, unique
  * objects matching the canonical shared-type shapes, preventing drift between
  * frontend and backend when types change.
  *
@@ -43,7 +43,7 @@ import {
   CredentialFactory,
   ProgressFactory,
   PaymentFactory,
-} from '@brain-storm/types/test-utils';
+} from '@merit/types/test-utils';
 
 // ---------------------------------------------------------------------------
 // 1. UserFactory — used to seed auth-store user objects

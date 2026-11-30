@@ -16,13 +16,13 @@ extern crate std;
 
 use soroban_sdk::{contract, contractimpl, Address, Env, Symbol, Vec};
 
-use brain_storm_shared::access;
-use brain_storm_shared::events;
-use brain_storm_shared::pagination::{paginate, MAX_PAGE_SIZE};
+use merit_shared::access;
+use merit_shared::events;
+use merit_shared::pagination::{paginate, MAX_PAGE_SIZE};
 
 mod types;
 pub use types::*;
-use brain_storm_shared::pausable;
+use merit_shared::pausable;
 
 #[contract]
 pub struct RegistryContract;

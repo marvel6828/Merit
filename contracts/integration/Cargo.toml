@@ -1,15 +1,15 @@
 [package]
-name = "brain-storm-integration"
+name = "merit-integration"
 version = "0.1.0"
 edition = "2021"
 
 [dev-dependencies]
 soroban-sdk = { version = "21.0.0", features = ["testutils"] }
-brain-storm-analytics = { path = "../analytics" }
-brain-storm-grants = { path = "../grants" }
-brain-storm-token = { path = "../token" }
-brain-storm-shared = { path = "../shared" }
-brain-storm-escrow = { path = "../escrow" }
+merit-analytics = { path = "../analytics" }
+merit-grants = { path = "../grants" }
+merit-token = { path = "../token" }
+merit-shared = { path = "../shared" }
+merit-escrow = { path = "../escrow" }
 market = { path = "../market" }
 
 [lints]

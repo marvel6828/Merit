@@ -1,4 +1,4 @@
-import type { Exercise } from '@brain-storm/types';
+import type { Exercise } from '@merit/types';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';

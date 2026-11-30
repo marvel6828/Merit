@@ -1,6 +1,6 @@
 # Internationalization (i18n) Guide
 
-Guide for adding and maintaining translations in the Brain-Storm frontend.
+Guide for adding and maintaining translations in the Merit frontend.
 
 ---
 
@@ -16,7 +16,7 @@ Guide for adding and maintaining translations in the Brain-Storm frontend.
 
 ## 1. next-intl Setup and Usage
 
-Brain-Storm uses [next-intl](https://next-intl.dev) (`^4.8.3`) for all frontend translations.
+Merit uses [next-intl](https://next-intl.dev) (`^4.8.3`) for all frontend translations.
 
 ### How It Fits Together
 
@@ -261,7 +261,7 @@ npm run test:e2e --workspace=apps/frontend
 
 ## 4. RTL Language Support
 
-Brain-Storm now supports RTL (right-to-left) languages, with Arabic (`ar`) currently implemented. This section documents the RTL implementation and how to extend it for additional RTL languages like Hebrew (`he`) or Farsi (`fa`).
+Merit now supports RTL (right-to-left) languages, with Arabic (`ar`) currently implemented. This section documents the RTL implementation and how to extend it for additional RTL languages like Hebrew (`he`) or Farsi (`fa`).
 
 ### HTML Direction Attribute
 

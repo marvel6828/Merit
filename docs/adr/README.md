@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADRs)
 
-This directory contains Architecture Decision Records (ADRs) documenting significant technical decisions made in the Brain-Storm project.
+This directory contains Architecture Decision Records (ADRs) documenting significant technical decisions made in the Merit project.
 
 ## What is an ADR?
 
@@ -25,7 +25,7 @@ We use the [MADR (Markdown Any Decision Records)](https://adr.github.io/madr/) t
 | [ADR-002](./ADR-002-nestjs-over-express.md)                    | Use NestJS over Express                                                | Accepted |
 | [ADR-003](./ADR-003-nextjs-app-router.md)                      | Use Next.js App Router                                                 | Accepted |
 | [ADR-004](./ADR-004-soroban-persistent-storage-credentials.md) | Use Soroban Persistent Storage for Credentials                         | Accepted |
-| [ADR-005](./ADR-005-token-economics.md)                        | Brain-Storm Token (BST) Economics                                      | Accepted |
+| [ADR-005](./ADR-005-token-economics.md)                        | Merit Token (BST) Economics                                      | Accepted |
 | [ADR-006](./ADR-006-contract-per-domain-architecture.md)       | Contract-Per-Domain Architecture (vs. a Monolithic Contract)           | Accepted |
 | [ADR-007](./ADR-007-shared-crate-for-common-code.md)           | `contracts/shared` for Common Contract Code                            | Accepted |
 | [ADR-008](./ADR-008-registry-integration-separation.md)        | `registry` and `integration` Are Different Kinds of Crates             | Accepted |

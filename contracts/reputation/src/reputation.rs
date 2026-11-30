@@ -3,7 +3,7 @@
 
 use soroban_sdk::{contracttype, symbol_short, Address, Env, Symbol};
 
-use brain_storm_shared::access;
+use merit_shared::access;
 
 use crate::{DataKey, DecayConfig, ReputationRecord};
 

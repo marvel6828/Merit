@@ -10,7 +10,7 @@
 
 use soroban_sdk::{contract, contractimpl, contracttype, Address, BytesN, Env};
 
-use brain_storm_shared::{access, events, validation};
+use merit_shared::{access, events, validation};
 
 // ── Storage keys ──────────────────────────────────────────────────────────────
 
@@ -57,7 +57,7 @@ pub struct Dispute {
 
 // ── Events ────────────────────────────────────────────────────────────────────
 // Event topics are standardized via the shared events helpers; see
-// `brain_storm_shared::events` for the canonical domain/action schema.
+// `merit_shared::events` for the canonical domain/action schema.
 const EVT_DOMAIN: &str = "dispute";
 const EVT_OPENED: &str = "opened";
 const EVT_EVIDENCE: &str = "evidence";

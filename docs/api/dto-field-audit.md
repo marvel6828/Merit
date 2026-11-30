@@ -38,8 +38,8 @@ deprecate there).
 | Field | Frontend/SDK usage | Decision |
 |---|---|---|
 | `averageRating` | `src/components/reviews/ReviewList.tsx` | Keep |
-| `requiresKyc` | `src/components/admin/AdminDashboard.tsx`, `src/lib/admin-api.ts` | Keep |
-| `scheduledAt` | `src/lib/admin-api.ts` (schedule flows) | Keep |
+| `requiresKyc` | `src/components/admin/AdminDashboard.tsx` | Keep |
+| `scheduledAt` | `apps/backend/src/courses` (schedule flows) | Keep |
 | Remaining fields (`title`, `description`, `level`, `durationHours`, `status`, `instructorId`, `publishedAt`, `createdAt`, `updatedAt`) | Core course listing/detail UI | Keep |
 
 Already-stripped internal fields (`isDeleted`, `deletedAt`, `isPublished`,

@@ -138,7 +138,7 @@ fn test_set_and_get_metadata_round_trips() {
     let (env, client, admin) = setup();
     let (_, cert_id) = mint_one(&env, &client, &admin);
 
-    let issuer = String::from_str(&env, "Brain-Storm Academy");
+    let issuer = String::from_str(&env, "Merit Academy");
     let skills = String::from_str(&env, "Rust,Soroban");
     let grade = String::from_str(&env, "A");
 
@@ -175,7 +175,7 @@ fn test_is_valid_returns_false_when_expired() {
     let (env, client, admin) = setup();
     let (_, cert_id) = mint_one(&env, &client, &admin);
 
-    let issuer = String::from_str(&env, "Brain-Storm Academy");
+    let issuer = String::from_str(&env, "Merit Academy");
     let skills = String::from_str(&env, "Rust");
     let grade = String::from_str(&env, "A");
 
@@ -193,7 +193,7 @@ fn test_is_valid_returns_true_when_expiry_is_zero() {
     let (env, client, admin) = setup();
     let (_, cert_id) = mint_one(&env, &client, &admin);
 
-    let issuer = String::from_str(&env, "Brain-Storm Academy");
+    let issuer = String::from_str(&env, "Merit Academy");
     let skills = String::from_str(&env, "Rust");
     let grade = String::from_str(&env, "A");
 

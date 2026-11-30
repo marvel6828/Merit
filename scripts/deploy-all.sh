@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy all Brain-Storm contracts to a given network.
+# Deploy all Merit contracts to a given network.
 # Usage: ./scripts/deploy-all.sh [testnet|mainnet]
 set -euo pipefail
 

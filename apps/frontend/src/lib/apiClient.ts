@@ -19,7 +19,7 @@ import type {
   PaginatedResponse,
   PaginationQuery,
   QueryOptions,
-} from '@brain-storm/types';
+} from '@merit/types';
 
 import api from './api';
 

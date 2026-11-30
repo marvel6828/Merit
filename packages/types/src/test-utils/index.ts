@@ -1,7 +1,7 @@
 /**
  * @module test-utils
  *
- * Shared test factory helpers for the Brain-Storm monorepo.
+ * Shared test factory helpers for the Merit monorepo.
  *
  * All factories are pure functions — they generate self-consistent in-memory
  * objects that match the canonical shapes defined in packages/types.  Each
@@ -9,7 +9,7 @@
  * fields while keeping the rest randomised.
  *
  * Usage:
- *   import { UserFactory, CourseFactory, EnrollmentFactory, QuizFactory } from '@brain-storm/types/test-utils';
+ *   import { UserFactory, CourseFactory, EnrollmentFactory, QuizFactory } from '@merit/types/test-utils';
  *
  *   const user = UserFactory.create({ role: 'instructor' });
  *   const users = UserFactory.createMany(5);

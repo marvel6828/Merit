@@ -2,7 +2,7 @@
 
 > Closes **#1194** — backend resilience via Chaos Mesh experiments.
 
-This document explains how to run chaos experiments against the Brain-Storm backend to verify that it degrades gracefully when dependencies fail.
+This document explains how to run chaos experiments against the Merit backend to verify that it degrades gracefully when dependencies fail.
 
 ---
 
@@ -28,7 +28,7 @@ Before running integration-mode chaos tests you need:
 | Kubernetes cluster (v1.18+) | Chaos Mesh requires a K8s cluster |
 | [Helm 3](https://helm.sh/) | Install Chaos Mesh |
 | `kubectl` configured | Apply experiments |
-| Brain-Storm running in staging | Accessible at `CHAOS_BACKEND_URL` |
+| Merit running in staging | Accessible at `CHAOS_BACKEND_URL` |
 
 ---
 
@@ -64,9 +64,9 @@ All experiments live in `infra/chaos-mesh/`.
 | File | Experiment | What it simulates |
 |------|-----------|------------------|
 | `chaos-experiments.yaml` | NetworkChaos, PodChaos, StressChaos | Network latency, pod kills, CPU stress |
-| `db-latency-experiment.yaml` | `brain-storm-db-latency` | 500 ms ± 100 ms latency on DB connections |
-| `db-latency-experiment.yaml` | `brain-storm-redis-kill` | Redis pod killed for 90 s |
-| `db-latency-experiment.yaml` | `brain-storm-stellar-partition` | 100% packet loss to Stellar Horizon |
+| `db-latency-experiment.yaml` | `merit-db-latency` | 500 ms ± 100 ms latency on DB connections |
+| `db-latency-experiment.yaml` | `merit-redis-kill` | Redis pod killed for 90 s |
+| `db-latency-experiment.yaml` | `merit-stellar-partition` | 100% packet loss to Stellar Horizon |
 
 ### 2a. Database latency injection
 
@@ -150,7 +150,7 @@ kubectl apply -f infra/chaos-mesh/db-latency-experiment.yaml \
   -l experiment=db-latency
 
 # 2. Run the integration tests against the staging backend
-CHAOS_TEST=true CHAOS_BACKEND_URL=https://staging.brain-storm.example.com \
+CHAOS_TEST=true CHAOS_BACKEND_URL=https://staging.merit.example.com \
   cd apps/backend && npm test -- --testPathPattern=chaos-resilience
 
 # 3. Tear down the experiment
@@ -177,9 +177,9 @@ All criteria from issue #1194:
 ### Backend unresponsive after chaos
 
 ```bash
-kubectl get pods -l app=brain-storm-backend
-kubectl logs -l app=brain-storm-backend --tail=100
-kubectl rollout restart deployment/brain-storm-backend
+kubectl get pods -l app=merit-backend
+kubectl logs -l app=merit-backend --tail=100
+kubectl rollout restart deployment/merit-backend
 ```
 
 ### Database connection not recovering
@@ -187,7 +187,7 @@ kubectl rollout restart deployment/brain-storm-backend
 ```bash
 # Check the NetworkChaos resource is deleted
 kubectl get networkchaos
-kubectl delete networkchaos brain-storm-db-latency
+kubectl delete networkchaos merit-db-latency
 
 # Verify the DB pod
 kubectl get pods -l app=postgres
@@ -204,7 +204,7 @@ kubectl rollout restart deployment/redis
 ### Stellar Horizon partition still active
 
 ```bash
-kubectl delete networkchaos brain-storm-stellar-partition
+kubectl delete networkchaos merit-stellar-partition
 ```
 
 ---

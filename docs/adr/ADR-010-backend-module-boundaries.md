@@ -4,7 +4,7 @@
 
 **Date:** 2026-10-16
 
-**Author(s):** Brain-Storm Architecture Team
+**Author(s):** Merit Architecture Team
 
 ---
 
@@ -116,4 +116,4 @@ Any other feature-to-feature import is a violation of this ADR.
 
 | Date       | Author                 | Change           |
 | ---------- | ---------------------- | ---------------- |
-| 2026-10-16 | Brain-Storm Architecture Team | Initial proposal |
+| 2026-10-16 | Merit Architecture Team | Initial proposal |

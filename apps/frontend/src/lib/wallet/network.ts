@@ -4,10 +4,10 @@
  * Horizon URLs, network passphrases and explorer links were previously derived
  * independently in `walletApi`, `walletAdapters` and `TransactionModal`, which
  * meant three places to update when a network was added. The passphrase and
- * Horizon URL themselves now come from `@brain-storm/sdk`'s
+ * Horizon URL themselves now come from `@merit/sdk`'s
  * `STELLAR_NETWORK_CONFIGS`, so this module and the SDK can't drift apart.
  */
-import { getStellarNetworkConfig, type StellarNetwork } from '@brain-storm/sdk';
+import { getStellarNetworkConfig, type StellarNetwork } from '@merit/sdk';
 
 import { getConfig } from '@/config';
 

@@ -2,7 +2,7 @@ global:
   resolve_timeout: 5m
   slack_api_url: '${SLACK_WEBHOOK_URL}'
   smtp_smarthost: '${SMTP_HOST:localhost:587}'
-  smtp_from: 'alerts@brain-storm.example.com'
+  smtp_from: 'alerts@merit.example.com'
   smtp_auth_username: '${SMTP_USERNAME}'
   smtp_auth_password: '${SMTP_PASSWORD}'
   pagerduty_url: 'https://events.pagerduty.com/v2/enqueue'

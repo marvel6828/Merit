@@ -67,13 +67,13 @@ Other crates already had high coverage or had tests added inline.
 
 ```bash
 # Run all tests for the market contract
-cargo test -p brain-storm-market
+cargo test -p merit-market
 
 # Run only the new coverage tests
-cargo test -p brain-storm-market tests_coverage
+cargo test -p merit-market tests_coverage
 
 # Run with verbose output
-cargo test -p brain-storm-market -- --nocapture
+cargo test -p merit-market -- --nocapture
 ```
 
 ---

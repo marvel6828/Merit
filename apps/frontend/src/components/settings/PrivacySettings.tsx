@@ -22,7 +22,7 @@ export function PrivacySettings() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `brain-storm-data-export-${user?.username ?? 'user'}.json`;
+      a.download = `merit-data-export-${user?.username ?? 'user'}.json`;
       a.click();
       URL.revokeObjectURL(url);
       setExportReady(true);

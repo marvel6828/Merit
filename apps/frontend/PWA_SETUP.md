@@ -1,6 +1,6 @@
 # PWA (Progressive Web App) Setup
 
-This document describes the PWA implementation for Brain-Storm, enabling offline access to enrolled course content and installability.
+This document describes the PWA implementation for Merit, enabling offline access to enrolled course content and installability.
 
 ## Implementation Overview
 
@@ -11,7 +11,6 @@ This document describes the PWA implementation for Brain-Storm, enabling offline
 3. **src/hooks/usePWA.ts** - React hook for PWA functionality
 4. **src/components/PWAInstallPrompt.tsx** - Install prompt UI component
 5. **src/components/PWAUpdateToast.tsx** - Update notification UI component
-6. **src/components/OfflineIndicator.tsx** - Offline status indicator component
 
 ### Configuration Changes
 
@@ -23,7 +22,6 @@ This document describes the PWA implementation for Brain-Storm, enabling offline
 
 - Added PWA meta tags (theme color, mobile app capable)
 - Added manifest link
-- Integrated PWA components (install prompt, update toast, offline indicator)
 
 ### Features
 
@@ -49,12 +47,6 @@ This document describes the PWA implementation for Brain-Storm, enabling offline
 - Can apply updates immediately or defer
 - Automatic page reload after update applied
 
-#### 4. Offline Indicator
-
-- Visual indicator when network is offline
-- Shows warning banner at top of page
-- Automatically disappears when connection restored
-
 ## Caching Strategies
 
 ### Service Worker Cache Strategy
@@ -69,10 +61,10 @@ This document describes the PWA implementation for Brain-Storm, enabling offline
 
 ### Cache Names
 
-- `brain-storm-v1` - Static assets (HTML, JS, CSS)
-- `brain-storm-runtime-v1` - API responses and dynamic content
-- `brain-storm-fonts-v1` - Font files
-- `brain-storm-images-v1` - Image files
+- `merit-v1` - Static assets (HTML, JS, CSS)
+- `merit-runtime-v1` - API responses and dynamic content
+- `merit-fonts-v1` - Font files
+- `merit-images-v1` - Image files
 
 ## Required Assets
 

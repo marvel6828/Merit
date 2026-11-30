@@ -1,7 +1,7 @@
 /**
  * transaction-signing.test.ts — Issue #1018
  *
- * Unit tests for the Brain-Storm SDK transaction-signing helpers.
+ * Unit tests for the Merit SDK transaction-signing helpers.
  *
  * All Stellar SDK responses are mocked; no live network calls are made.
  * The test suite covers:

@@ -38,7 +38,7 @@ const nextConfig = {
   optimizeFonts: true,
   experimental: {
     optimizePackageImports: [
-      '@brain-storm/types',
+      '@merit/types',
       'next-intl',
       'next-themes',
       'zustand',

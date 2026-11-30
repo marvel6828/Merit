@@ -35,7 +35,7 @@ const MONTH_DAY_OPTIONS = {
   day: 'numeric' as const,
 };
 
-// `toDate` now lives in @brain-storm/utils; re-exported for existing callers (#1543).
+// `toDate` now lives in @merit/utils; re-exported for existing callers (#1543).
 export { toDate };
 
 /**

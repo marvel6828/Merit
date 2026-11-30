@@ -1,6 +1,6 @@
 # Database Migration CI/CD Guide
 
-This document describes the automated database migration pipeline for Brain-Storm.
+This document describes the automated database migration pipeline for Merit.
 
 ## Overview
 

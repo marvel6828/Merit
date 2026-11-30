@@ -7,7 +7,7 @@
 #![cfg(test)]
 
 use crate::{LiquidityPoolContract, LiquidityPoolContractClient};
-use brain_storm_shared::test_helpers::{generate_address, TestContext};
+use merit_shared::test_helpers::{generate_address, TestContext};
 use proptest::prelude::*;
 use soroban_sdk::{symbol_short, Env};
 

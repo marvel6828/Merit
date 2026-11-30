@@ -1,6 +1,6 @@
 # Visual Regression Baselines
 
-This document tracks the visual regression test baselines for the Brain-Storm platform.
+This document tracks the visual regression test baselines for the Merit platform.
 
 ## Baseline Structure
 
@@ -157,7 +157,7 @@ Track significant baseline updates here:
 
 ### 2026-06-29 - Initial Baselines
 
-- **Author**: Brain-Storm QA Team
+- **Author**: Merit QA Team
 - **Reason**: Initial visual regression test coverage
 - **Components**: Buttons, Course Cards, Modals, Navbar
 - **Pages**: Homepage, Courses, Dashboard, Profile
@@ -297,10 +297,10 @@ Track these metrics for baseline health:
 
 - [Playwright Screenshots Documentation](https://playwright.dev/docs/test-snapshots)
 - [Visual Testing Best Practices](https://www.browserstack.com/guide/visual-regression-testing)
-- [Brain-Storm Visual Testing Workflow](./WORKFLOW.md)
+- [Merit Visual Testing Workflow](./WORKFLOW.md)
 
 ---
 
 **Last Updated**: 2026-06-29  
-**Maintainer**: Brain-Storm QA Team  
+**Maintainer**: Merit QA Team
 **Review Schedule**: Monthly

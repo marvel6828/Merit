@@ -102,7 +102,7 @@ BREAKING CHANGE: All endpoints now require /v2 prefix
 ```
 fix(contracts-token): prevent double-mint on concurrent requests
 
-Apply reentrancy guard from brain-storm-shared to mint() entrypoint
+Apply reentrancy guard from merit-shared to mint() entrypoint
 ```
 
 ## Enforcement

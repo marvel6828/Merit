@@ -1,4 +1,4 @@
-# Brain-Storm Smart Contract Security Audit
+# Merit Smart Contract Security Audit
 
 ## Overview
 

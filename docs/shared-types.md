@@ -2,7 +2,7 @@
 
 ## Overview
 
-Centralized TypeScript type definitions for Brain-Storm frontend and backend.
+Centralized TypeScript type definitions for Merit frontend and backend.
 
 ## Location
 
@@ -71,7 +71,7 @@ interface Credential {
 ### Frontend
 
 ```typescript
-import { User, Course, Enrollment } from '@brain-storm/types';
+import { User, Course, Enrollment } from '@merit/types';
 
 const user: User = {
   /* ... */
@@ -81,7 +81,7 @@ const user: User = {
 ### Backend
 
 ```typescript
-import { User, Course, Enrollment } from '@brain-storm/types';
+import { User, Course, Enrollment } from '@merit/types';
 
 @Entity()
 export class UserEntity implements User {
@@ -94,4 +94,4 @@ export class UserEntity implements User {
 1. Define in `packages/types/src/index.ts`
 2. Export from index
 3. Update documentation
-4. Rebuild: `npm run build -w @brain-storm/types`
+4. Rebuild: `npm run build -w @merit/types`

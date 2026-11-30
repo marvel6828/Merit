@@ -2,7 +2,7 @@
 
 ## Overview
 
-Brain-Storm uses NestJS's built-in dependency injection system combined with a custom DI container for advanced scenarios.
+Merit uses NestJS's built-in dependency injection system combined with a custom DI container for advanced scenarios.
 
 ## NestJS Built-in DI
 

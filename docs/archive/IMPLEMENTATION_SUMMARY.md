@@ -2,7 +2,7 @@
 
 ## Overview
 
-Successfully implemented automated CI/CD infrastructure for Brain-Storm with comprehensive load testing and infrastructure validation capabilities.
+Successfully implemented automated CI/CD infrastructure for Merit with comprehensive load testing and infrastructure validation capabilities.
 
 **Branch**: `feat/561-562-ci-cd-automation`
 **Commits**: 2 commits

@@ -34,7 +34,7 @@ resource "aws_appautoscaling_target" "ecs" {
 resource "aws_appautoscaling_policy" "cpu" {
   for_each = local.services
 
-  name               = "${var.environment}-brain-storm-${each.key}-cpu-scaling"
+  name               = "${var.environment}-merit-${each.key}-cpu-scaling"
   policy_type        = "TargetTrackingScaling"
   resource_id        = aws_appautoscaling_target.ecs[each.key].resource_id
   scalable_dimension = aws_appautoscaling_target.ecs[each.key].scalable_dimension
@@ -55,7 +55,7 @@ resource "aws_appautoscaling_policy" "cpu" {
 resource "aws_appautoscaling_policy" "memory" {
   for_each = local.services
 
-  name               = "${var.environment}-brain-storm-${each.key}-memory-scaling"
+  name               = "${var.environment}-merit-${each.key}-memory-scaling"
   policy_type        = "TargetTrackingScaling"
   resource_id        = aws_appautoscaling_target.ecs[each.key].resource_id
   scalable_dimension = aws_appautoscaling_target.ecs[each.key].scalable_dimension
@@ -74,7 +74,7 @@ resource "aws_appautoscaling_policy" "memory" {
 # ─── CloudWatch Alarms for Scaling Events ─────────────────────────────────────
 
 resource "aws_cloudwatch_metric_alarm" "backend_high_cpu" {
-  alarm_name          = "${var.environment}-brain-storm-backend-high-cpu"
+  alarm_name          = "${var.environment}-merit-backend-high-cpu"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 2
   metric_name         = "CPUUtilization"
@@ -95,7 +95,7 @@ resource "aws_cloudwatch_metric_alarm" "backend_high_cpu" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "frontend_high_cpu" {
-  alarm_name          = "${var.environment}-brain-storm-frontend-high-cpu"
+  alarm_name          = "${var.environment}-merit-frontend-high-cpu"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 2
   metric_name         = "CPUUtilization"

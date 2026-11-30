@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document summarizes the implementation of four critical contract refactoring and security issues across the Brain-Storm Soroban contracts. All changes have been committed to branch `feature/838-839-840-841-contracts-refactor`.
+This document summarizes the implementation of four critical contract refactoring and security issues across the Merit Soroban contracts. All changes have been committed to branch `feature/838-839-840-841-contracts-refactor`.
 
 ---
 

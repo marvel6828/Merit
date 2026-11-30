@@ -1,14 +1,14 @@
 {{/*
 Expand the name of the chart.
 */}}
-{{- define "brain-storm.name" -}}
+{{- define "merit.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
 {{/*
 Create a default fully qualified app name.
 */}}
-{{- define "brain-storm.fullname" -}}
+{{- define "merit.fullname" -}}
 {{- if .Values.fullnameOverride }}
 {{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
 {{- else }}
@@ -24,16 +24,16 @@ Create a default fully qualified app name.
 {{/*
 Create chart label.
 */}}
-{{- define "brain-storm.chart" -}}
+{{- define "merit.chart" -}}
 {{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
 {{/*
 Common labels.
 */}}
-{{- define "brain-storm.labels" -}}
-helm.sh/chart: {{ include "brain-storm.chart" . }}
-{{ include "brain-storm.selectorLabels" . }}
+{{- define "merit.labels" -}}
+helm.sh/chart: {{ include "merit.chart" . }}
+{{ include "merit.selectorLabels" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
@@ -43,17 +43,17 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{/*
 Selector labels.
 */}}
-{{- define "brain-storm.selectorLabels" -}}
-app.kubernetes.io/name: {{ include "brain-storm.name" . }}
+{{- define "merit.selectorLabels" -}}
+app.kubernetes.io/name: {{ include "merit.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
 Service account name.
 */}}
-{{- define "brain-storm.serviceAccountName" -}}
+{{- define "merit.serviceAccountName" -}}
 {{- if .Values.serviceAccount.create }}
-{{- default (include "brain-storm.fullname" .) .Values.serviceAccount.name }}
+{{- default (include "merit.fullname" .) .Values.serviceAccount.name }}
 {{- else }}
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
@@ -62,7 +62,7 @@ Service account name.
 {{/*
 PostgreSQL hostname — internal subchart or external.
 */}}
-{{- define "brain-storm.postgresHost" -}}
+{{- define "merit.postgresHost" -}}
 {{- if .Values.postgresql.enabled }}
 {{- printf "%s-postgresql" .Release.Name }}
 {{- else }}
@@ -73,7 +73,7 @@ PostgreSQL hostname — internal subchart or external.
 {{/*
 Redis hostname — internal subchart or external.
 */}}
-{{- define "brain-storm.redisHost" -}}
+{{- define "merit.redisHost" -}}
 {{- if .Values.redis.enabled }}
 {{- printf "%s-redis-master" .Release.Name }}
 {{- else }}

@@ -1,8 +1,8 @@
-# Brain-Storm Scripts Documentation
+# Merit Scripts Documentation
 
 ## Overview
 
-This directory contains build, deployment, and contract interaction scripts for the Brain-Storm platform.
+This directory contains build, deployment, and contract interaction scripts for the Merit platform.
 
 ## Scripts
 
@@ -26,15 +26,15 @@ Builds all Soroban smart contracts in the `contracts/` directory.
 **Output:**
 
 ```
-Building Brain-Storm smart contracts...
+Building Merit smart contracts...
 Building analytics...
 Building token...
 Building shared...
 
 Build complete. WASM files and sizes:
-  target/wasm32-unknown-unknown/release/brain_storm_analytics.wasm (123K)
-  target/wasm32-unknown-unknown/release/brain_storm_token.wasm (456K)
-  target/wasm32-unknown-unknown/release/brain_storm_shared.wasm (78K)
+  target/wasm32-unknown-unknown/release/merit_analytics.wasm (123K)
+  target/wasm32-unknown-unknown/release/merit_token.wasm (456K)
+  target/wasm32-unknown-unknown/release/merit_shared.wasm (78K)
 ```
 
 ### deploy.sh

@@ -18,7 +18,7 @@ let globalDataSource: DataSource;
 beforeAll(async () => {
   // Start PostgreSQL container
   globalContainer = await new PostgreSqlContainer('postgres:16-alpine')
-    .withDatabase('brain-storm-test')
+    .withDatabase('merit-test')
     .withUsername('test-user')
     .withPassword('test-password')
     .withExposedPorts(5432)

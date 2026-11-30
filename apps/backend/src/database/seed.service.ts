@@ -341,7 +341,7 @@ export class SeedService {
           '- Concept 3 building on previous knowledge\n\n' +
           '## Code Example\n\n' +
           '```typescript\n' +
-          "const example = 'Hello, Brain-Storm!';\n" +
+          "const example = 'Hello, Merit!';\n" +
           'console.log(example);\n' +
           '```\n\n' +
           '## Summary\n\n' +

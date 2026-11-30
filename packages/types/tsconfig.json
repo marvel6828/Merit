@@ -16,10 +16,10 @@
     "forceConsistentCasingInFileNames": true,
     "baseUrl": ".",
     "paths": {
-      "@brain-storm/types": ["./src"],
-      "@brain-storm/types/*": ["./src/*"],
-      "@brain-storm/sdk": ["../sdk/src"],
-      "@brain-storm/sdk/*": ["../sdk/src/*"]
+      "@merit/types": ["./src"],
+      "@merit/types/*": ["./src/*"],
+      "@merit/sdk": ["../sdk/src"],
+      "@merit/sdk/*": ["../sdk/src/*"]
     }
   },
   "include": ["src"],

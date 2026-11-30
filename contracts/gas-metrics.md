@@ -62,8 +62,8 @@ avoids a second borrow for the subsequent `.set()` call in the same stack frame.
 
 Soroban host benchmarks (testnet reference, `soroban-env-host` v22):
 - Each redundant `storage().instance()` call: ~150–200 cpu_insns overhead
-- Functions patched: 7 (Brain-Storm) + 4 (Fund-My-Cause, see Fund-My-Cause gas-metrics.md)
-- Redundant calls eliminated: ~13 (Brain-Storm) + ~16 (Fund-My-Cause) = ~29 total
+- Functions patched: 7 (Merit) + 4 (Fund-My-Cause, see Fund-My-Cause gas-metrics.md)
+- Redundant calls eliminated: ~13 (Merit) + ~16 (Fund-My-Cause) = ~29 total
 - Estimated saving: ~4 350–5 800 cpu_insns across all affected entry points
 
 Actual numbers will appear in the benchmark suite after `cargo bench` is run
@@ -77,11 +77,11 @@ measured values once benchmarks are available.
 ```sh
 # Build both contracts
 cargo build --release --target wasm32-unknown-unknown \
-  -p brain-storm-governance \
-  -p brain-storm-scholarship-fund
+  -p merit-governance \
+  -p merit-scholarship-fund
 
 # (Optional) Run criterion benchmarks if a bench target is configured
-# cargo bench -p brain-storm-governance
+# cargo bench -p merit-governance
 ```
 
 ---
@@ -184,7 +184,7 @@ environments without a metered host.
 cargo test --workspace --features gas-budget gas_budget
 
 # Run for a single contract (example: buyback)
-cargo test -p brain-storm-buyback --features gas-budget gas_budget
+cargo test -p merit-buyback --features gas-budget gas_budget
 
 # Run the full workspace test suite (includes gas-budget tests)
 cargo test --workspace

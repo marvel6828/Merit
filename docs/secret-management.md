@@ -2,17 +2,17 @@
 
 ## Overview
 
-Brain-Storm stores all sensitive credentials in **AWS Secrets Manager**. Every access is logged and every rotation event is persisted in the database for audit purposes. A break-glass emergency-access procedure is available for production incidents.
+Merit stores all sensitive credentials in **AWS Secrets Manager**. Every access is logged and every rotation event is persisted in the database for audit purposes. A break-glass emergency-access procedure is available for production incidents.
 
 ## Secrets stored
 
 | Path                                    | Description                  |
 | --------------------------------------- | ---------------------------- |
-| `/{env}/brain-storm/db-password`        | RDS master password          |
-| `/{env}/brain-storm/jwt-secret`         | JWT signing secret           |
-| `/{env}/brain-storm/stellar-secret-key` | Stellar signing key          |
-| `/{env}/brain-storm/smtp-password`      | SMTP authentication password |
-| `/{env}/brain-storm/admin-api-key`      | Admin API key                |
+| `/{env}/merit/db-password`        | RDS master password          |
+| `/{env}/merit/jwt-secret`         | JWT signing secret           |
+| `/{env}/merit/stellar-secret-key` | Stellar signing key          |
+| `/{env}/merit/smtp-password`      | SMTP authentication password |
+| `/{env}/merit/admin-api-key`      | Admin API key                |
 
 ## Runtime Injection
 
@@ -92,7 +92,7 @@ POST /v1/secrets/aws/:name/backup
 Authorization: Bearer <admin-jwt>
 ```
 
-The backup payload (metadata + encrypted value) is returned and should be stored in the S3 backup bucket (`{env}-brain-storm-secret-backup-{account_id}`) created by the Terraform module. Bucket versioning, KMS encryption at rest, and a 365-day retention lifecycle are pre-configured.
+The backup payload (metadata + encrypted value) is returned and should be stored in the S3 backup bucket (`{env}-merit-secret-backup-{account_id}`) created by the Terraform module. Bucket versioning, KMS encryption at rest, and a 365-day retention lifecycle are pre-configured.
 
 ## Emergency access (break-glass)
 
@@ -110,7 +110,7 @@ Every emergency-access call:
 
 1. Emits a `WARN` log line with user, secret name, and reason.
 2. Writes an `emergency_access` entry to `secret_access_logs`.
-3. Triggers a CloudWatch alarm (`{env}-brain-storm-emergency-secret-access`) which fires an SNS notification to the security team.
+3. Triggers a CloudWatch alarm (`{env}-merit-emergency-secret-access`) which fires an SNS notification to the security team.
 
 After any emergency-access event, the affected secret **must** be rotated within 24 hours.
 
@@ -121,8 +121,8 @@ The `infra/terraform/modules/secrets` module provisions:
 - AWS Secrets Manager secrets for DB password, JWT secret, and Stellar key.
 - Automatic 90-day rotation (production only, requires a rotation Lambda ARN).
 - An S3 backup bucket with versioning, KMS encryption, and lifecycle rules.
-- A CloudWatch log group (`/brain-storm/{env}/secret-access`, 365-day retention).
-- A break-glass IAM policy (`{env}-brain-storm-secret-emergency-access`).
+- A CloudWatch log group (`/merit/{env}/secret-access`, 365-day retention).
+- A break-glass IAM policy (`{env}-merit-secret-emergency-access`).
 - A CloudWatch alarm that fires when the emergency policy is used.
 
 To deploy:

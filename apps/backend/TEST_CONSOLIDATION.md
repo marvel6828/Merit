@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the consolidated test scripts for grants and certificates modules in the Brain-Storm backend.
+This document describes the consolidated test scripts for grants and certificates modules in the Merit backend.
 
 ## Test Scripts
 

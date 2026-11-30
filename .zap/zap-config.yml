@@ -1,9 +1,9 @@
-# Brain-Storm OWASP ZAP Configuration
+# Merit OWASP ZAP Configuration
 # Used by dast.yml workflow for dynamic scanning against staging
 
 env:
   contexts:
-    - name: Brain-Storm API
+    - name: Merit API
       url: 'https://staging.brainstorm.app'
       includePaths:
         - '/api/v1/.*'
@@ -76,5 +76,5 @@ jobs:
     parameters:
       template: traditional-html
       reportDir: '${ZAP_REPORT_DIR}'
-      reportTitle: 'Brain-Storm DAST Scan Report'
+      reportTitle: 'Merit DAST Scan Report'
       reportDescription: 'Automated OWASP ZAP scan against staging environment'

@@ -1,6 +1,6 @@
 # Smart Contract Interaction Guide
 
-This guide covers how to interact with the Brain-Storm Soroban smart contracts deployed on the Stellar network. It targets backend (NestJS/TypeScript) and frontend (Next.js/TypeScript) developers, as well as Rust developers writing cross-contract calls.
+This guide covers how to interact with the Merit Soroban smart contracts deployed on the Stellar network. It targets backend (NestJS/TypeScript) and frontend (Next.js/TypeScript) developers, as well as Rust developers writing cross-contract calls.
 
 ---
 
@@ -201,7 +201,7 @@ SEP-0041 compatible fungible token. Max supply: 1 billion BST (stored with 7 dec
 | Function                                                       | Auth Required  | Description                   |
 | -------------------------------------------------------------- | -------------- | ----------------------------- |
 | `initialize(admin)`                                            | admin          | One-time setup                |
-| `name()`                                                       | none           | Returns `"Brain-Storm Token"` |
+| `name()`                                                       | none           | Returns `"Merit Token"` |
 | `symbol()`                                                     | none           | Returns `"BST"`               |
 | `decimals()`                                                   | none           | Returns `7`                   |
 | `balance(addr)`                                                | none           | Token balance for address     |

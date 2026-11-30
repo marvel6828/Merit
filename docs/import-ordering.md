@@ -14,9 +14,9 @@ import React from 'react';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 // Second: Internal packages
-import { UserService } from '@brain-storm/services';
-import { User, ApiResponse } from '@brain-storm/types';
-import { formatDate } from '@brain-storm/utils';
+import { UserService } from '@merit/services';
+import { User, ApiResponse } from '@merit/types';
+import { formatDate } from '@merit/utils';
 // Third: Relative imports (parent)
 import { helper } from '../utils/helper';
 import { config } from '../config';
@@ -27,9 +27,9 @@ import './styles.css';
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
 
-import { UserService } from '@brain-storm/services';
-import { User } from '@brain-storm/types';
-import { formatDate } from '@brain-storm/utils';
+import { UserService } from '@merit/services';
+import { User } from '@merit/types';
+import { formatDate } from '@merit/utils';
 
 import { helper } from '../utils/helper';
 import { config } from '../config';
@@ -39,13 +39,13 @@ import { userStyles } from './styles';
 import { helper } from '../utils/helper';
 import React from 'react';
 import { UserCard } from './UserCard';
-import { UserService } from '@brain-storm/services';
+import { UserService } from '@merit/services';
 'simple-import-sort/imports': [
   'error',
   {
     groups: [
       ['^@?\\w'],
-      ['^@brain-storm/'],
+      ['^@merit/'],
       ['^\\.\\.(?!/?$)', '^\\.\\./?$'],
       ['^\\./(?=.*/)(?!/?$)', '^\\.(?!/?$)', '^\\./?$'],
     ],

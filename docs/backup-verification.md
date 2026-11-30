@@ -1,6 +1,6 @@
 # Automated Backup Verification
 
-This document describes the automated backup verification system for Brain-Storm.
+This document describes the automated backup verification system for Merit.
 
 ## Overview
 
@@ -230,10 +230,10 @@ Create webhook at: https://api.slack.com/messaging/webhooks
 
 ```bash
 # Run verification daily at 2 AM
-0 2 * * * /workspaces/Brain-Storm/scripts/backup/verify-backup-integrity.sh /var/backups/database/dev dev >> /var/log/backup-verification.log 2>&1
+0 2 * * * /workspaces/Merit/scripts/backup/verify-backup-integrity.sh /var/backups/database/dev dev >> /var/log/backup-verification.log 2>&1
 
 # Run alerts every 6 hours
-0 */6 * * * /workspaces/Brain-Storm/scripts/backup/backup-alerts.sh dev ops@brain-storm.dev >> /var/log/backup-alerts.log 2>&1
+0 */6 * * * /workspaces/Merit/scripts/backup/backup-alerts.sh dev ops@brain-storm.dev >> /var/log/backup-alerts.log 2>&1
 ```
 
 ### GitHub Actions Workflow

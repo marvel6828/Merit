@@ -16,7 +16,7 @@ filebeat.inputs:
   - type: log
     enabled: true
     paths:
-      - /var/log/brain-storm/*.log
+      - /var/log/merit/*.log
     fields:
       source: app-logs
     multiline:
@@ -35,7 +35,7 @@ processors:
   - add_fields:
       target: ''
       fields:
-        project: brain-storm
+        project: merit
 
 output.logstash:
   hosts: ['logstash:5044']

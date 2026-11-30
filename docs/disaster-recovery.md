@@ -22,7 +22,7 @@
 
 - **RDB snapshots**: every 6 hours, retained for 7 days.
 - **Multi-AZ replication**: automatic failover to replica within ~30 seconds.
-- **Export to S3**: daily export of RDB snapshot to `{env}-brain-storm-redis-backup-{account_id}`.
+- **Export to S3**: daily export of RDB snapshot to `{env}-merit-redis-backup-{account_id}`.
 
 ### Application secrets
 
@@ -50,7 +50,7 @@ All backups must be verified before they are considered valid:
 
 1. **Automated probe (daily)**: `verify-backup.sh` restores the most recent database backup to a dedicated `verify` RDS instance and runs schema + row-count checks.
 2. **Full restore drill (monthly)**: a complete restore to a staging clone is performed and application smoke tests are executed against it.
-3. **Results**: verification outcomes are logged to CloudWatch (`/brain-storm/{env}/backup-verification`) and alert on failure.
+3. **Results**: verification outcomes are logged to CloudWatch (`/merit/{env}/backup-verification`) and alert on failure.
 
 ## Recovery runbooks
 

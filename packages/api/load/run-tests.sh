@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Load Test Runner for Brain-Storm API
+# Load Test Runner for Merit API
 # Consolidated k6 test orchestration
 #
 # Usage:
@@ -58,7 +58,7 @@ fi
 # Create results directory
 mkdir -p "$RESULTS_DIR"
 
-print_header "🚀 Brain-Storm Load Tests - Consolidated Runner"
+print_header "🚀 Merit Load Tests - Consolidated Runner"
 print_info "API URL: $API_URL"
 print_info "Profile: $PROFILE"
 print_info "Results Directory: $RESULTS_DIR"

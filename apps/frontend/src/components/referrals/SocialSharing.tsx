@@ -10,7 +10,7 @@ interface SocialSharingProps {
 
 export function SocialSharing({
   referralUrl = 'https://brain-storm.app/signup?ref=YOUR_CODE',
-  message = 'Join me on Brain-Storm! Learn blockchain development with verifiable credentials. Sign up now!',
+  message = 'Join me on Merit! Learn blockchain development with verifiable credentials. Sign up now!',
 }: SocialSharingProps) {
   const [copied, setCopied] = useState(false);
 

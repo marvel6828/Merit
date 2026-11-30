@@ -1,6 +1,6 @@
 # Accessibility Testing Guide
 
-Complete guide for writing and running accessibility tests in the Brain-Storm platform.
+Complete guide for writing and running accessibility tests in the Merit platform.
 
 ## Quick Start
 
@@ -573,4 +573,4 @@ await page.waitForFunction(() => {
 ---
 
 **Last Updated**: 2026-06-29  
-**Maintainer**: Brain-Storm QA Team
+**Maintainer**: Merit QA Team

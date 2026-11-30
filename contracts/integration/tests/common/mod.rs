@@ -1,7 +1,7 @@
 use soroban_sdk::{testutils::Address as _, Address, Env};
 
-use brain_storm_escrow::{EscrowContract, EscrowContractClient};
-use brain_storm_token::{TokenContract, TokenContractClient};
+use merit_escrow::{EscrowContract, EscrowContractClient};
+use merit_token::{TokenContract, TokenContractClient};
 use market::{MarketContract, MarketContractClient};
 
 pub struct ContractFixture<'a> {
@@ -29,7 +29,7 @@ impl<'a> ContractFixture<'a> {
         token
             .initialize(
                 &admin,
-                &soroban_sdk::String::from_str(&env, "BrainStorm Token"),
+                &soroban_sdk::String::from_str(&env, "Merit Token"),
                 &soroban_sdk::String::from_str(&env, "BST"),
                 &7,
                 &10_000,

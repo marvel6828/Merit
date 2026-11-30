@@ -5,10 +5,10 @@
 
 use soroban_sdk::{symbol_short, vec, Address, Env, Symbol, Vec};
 
-use brain_storm_shared::access;
-use brain_storm_shared::pagination::paginate;
-use brain_storm_shared::ttl::bump_persistent;
-use brain_storm_shared::validation::validate_progress_threshold;
+use merit_shared::access;
+use merit_shared::pagination::paginate;
+use merit_shared::ttl::bump_persistent;
+use merit_shared::validation::validate_progress_threshold;
 
 use crate::types::{
     CompletionStats, DataKey, MilestoneRecord, ProgressRecord, TimeBasedStats, TopPerformer,

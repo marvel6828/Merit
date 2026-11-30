@@ -4,19 +4,19 @@
 
 **Date:** 2026-08-26
 
-**Author(s):** Brain-Storm Architecture Team
+**Author(s):** Merit Architecture Team
 
 ---
 
 ## Context
 
-The Brain-Storm monorepo ships a TypeScript/JavaScript surface alongside the Soroban contracts described in [ADR-0001](./0001-contract-module-boundaries.md) and [ADR-006](./ADR-006-contract-per-domain-architecture.md). Those ADRs govern `contracts/`; this ADR governs the npm workspace under `packages/` and `apps/`.
+The Merit monorepo ships a TypeScript/JavaScript surface alongside the Soroban contracts described in [ADR-0001](./0001-contract-module-boundaries.md) and [ADR-006](./ADR-006-contract-per-domain-architecture.md). Those ADRs govern `contracts/`; this ADR governs the npm workspace under `packages/` and `apps/`.
 
-Historically the JavaScript side of the repo grew in two directions at once: a *mobile* code path and a *mobile-app* code path. `packages/mobile` was extracted as a reusable React Native SDK (secure storage, offline cache, wallet, notifications), while `packages/mobile-app` was created as the Expo application that renders screens and navigation. The two were never registered in the root `package.json` `workspaces` array, so `@brain-storm/mobile` could not be resolved by `@brain-storm/mobile-app` even though the latter declared it as a dependency, and `packages/app` shipped source files with no `package.json` at all.
+Historically the JavaScript side of the repo grew in two directions at once: a *mobile* code path and a *mobile-app* code path. `packages/mobile` was extracted as a reusable React Native SDK (secure storage, offline cache, wallet, notifications), while `packages/mobile-app` was created as the Expo application that renders screens and navigation. The two were never registered in the root `package.json` `workspaces` array, so `@merit/mobile` could not be resolved by `@merit/mobile-app` even though the latter declared it as a dependency, and `packages/app` shipped source files with no `package.json` at all.
 
 The consequences were concrete:
 
-- `npm ls @brain-storm/mobile` reported an empty tree; the workspace link did not exist.
+- `npm ls @merit/mobile` reported an empty tree; the workspace link did not exist.
 - `npm audit --workspace=packages/mobile` and `--workspace=packages/mobile-app` failed with `No workspaces found`.
 - `packages/app` was invisible to npm, to TypeScript project resolution, and to dependency auditing.
 - The lock file could not represent the intended dependency graph, so the installed tree and the declared tree drifted apart.
@@ -33,25 +33,25 @@ We establish an explicit boundary model for the JavaScript monorepo. Every packa
 
 | Package                | npm name                | Responsibility                                                                                     | Layer    |
 | ---------------------- | ----------------------- | -------------------------------------------------------------------------------------------------- | -------- |
-| `packages/types`       | `@brain-storm/types`    | Shared TypeScript types and Zod schemas. No runtime I/O, no framework dependency.                     | Layer 0  |
-| `packages/sdk`         | `@brain-storm/sdk`      | Generated TypeScript client for the backend OpenAPI spec. Transport only.                            | Layer 1  |
-| `packages/api`         | `@brain-storm/api`      | Express API service — response envelope and user routes.                                              | Layer 2  |
-| `packages/app`         | `@brain-storm/app`      | Shared application logic: Stellar transaction parsing and payment UI components.                     | Layer 1  |
-| `packages/mobile`      | `@brain-storm/mobile`   | Reusable React Native SDK: secure auth, offline cache, wallet, notifications. Library, not an app.    | Layer 1  |
-| `packages/mobile-app`  | `@brain-storm/mobile-app` | Expo application: navigation, screens, app shell. Consumes `mobile` and `types`.                   | Layer 2  |
+| `packages/types`       | `@merit/types`    | Shared TypeScript types and Zod schemas. No runtime I/O, no framework dependency.                     | Layer 0  |
+| `packages/sdk`         | `@merit/sdk`      | Generated TypeScript client for the backend OpenAPI spec. Transport only.                            | Layer 1  |
+| `packages/api`         | `@merit/api`      | Express API service — response envelope and user routes.                                              | Layer 2  |
+| `packages/app`         | `@merit/app`      | Shared application logic: Stellar transaction parsing and payment UI components.                     | Layer 1  |
+| `packages/mobile`      | `@merit/mobile`   | Reusable React Native SDK: secure auth, offline cache, wallet, notifications. Library, not an app.    | Layer 1  |
+| `packages/mobile-app`  | `@merit/mobile-app` | Expo application: navigation, screens, app shell. Consumes `mobile` and `types`.                   | Layer 2  |
 
 ### 2. `mobile` vs `mobile-app` — The Distinction
 
 `packages/mobile` and `packages/mobile-app` are **not** duplicates and are **not** candidates for
 consolidation. The distinction is library versus application:
 
-- **`packages/mobile` (`@brain-storm/mobile`)** contains no screens, no navigation, and no Expo app
+- **`packages/mobile` (`@merit/mobile`)** contains no screens, no navigation, and no Expo app
   configuration. It exports a framework-agnostic API surface (`auth`, `cache`, `wallet`,
   `notifications`) that any React Native host can consume. It has **no** dependency on
-  `@brain-storm/mobile-app`, and it must never depend on it.
-- **`packages/mobile-app` (`@brain-storm/mobile-app`)** is the Expo entry point. It owns
+  `@merit/mobile-app`, and it must never depend on it.
+- **`packages/mobile-app` (`@merit/mobile-app`)** is the Expo entry point. It owns
   `App.tsx`, `app.json`, navigation graphs, and screen components, and it consumes
-  `@brain-storm/mobile` as a library dependency.
+  `@merit/mobile` as a library dependency.
 
 The dependency edge is one-way: `mobile-app → mobile → types`. There is no cycle, and no
 duplicated source of truth between the two packages. A future consolidation of the two would
@@ -104,7 +104,7 @@ registered workspace is treated as drift and must be regenerated rather than han
 
 ### Positive
 
-- **Installable dependency graph.** `packages/mobile-app` resolves `@brain-storm/mobile` to the
+- **Installable dependency graph.** `packages/mobile-app` resolves `@merit/mobile` to the
   local workspace, so the two packages are linked instead of silently missing.
 - **Auditable packages.** `npm audit --workspace=packages/mobile` and
   `--workspace=packages/mobile-app` now run, which is what surfaced the `packages/app` gap.

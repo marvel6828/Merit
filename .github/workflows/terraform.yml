@@ -35,7 +35,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          role-session-name: GitHubActions-BrainStorm-Terraform
+          role-session-name: GitHubActions-Merit-Terraform
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Setup Terraform

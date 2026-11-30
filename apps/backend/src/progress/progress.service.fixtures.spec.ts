@@ -3,11 +3,11 @@
  *
  * Replaces the inline mock objects in progress.service.spec.ts with
  * ProgressFactory, UserFactory, and CourseFactory from the shared
- * @brain-storm/types/test-utils module.
+ * @merit/types/test-utils module.
  *
  * Closes #1193.
  */
-import { ProgressFactory, UserFactory, CourseFactory } from '@brain-storm/types/test-utils';
+import { ProgressFactory, UserFactory, CourseFactory } from '@merit/types/test-utils';
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 

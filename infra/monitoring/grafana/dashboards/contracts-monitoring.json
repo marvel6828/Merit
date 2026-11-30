@@ -1,7 +1,7 @@
 {
   "id": null,
-  "uid": "brain-storm-contracts",
-  "title": "Brain-Storm — Contract Monitoring",
+  "uid": "merit-contracts",
+  "title": "Merit — Contract Monitoring",
   "description": "Event monitoring, transaction tracking, performance metrics and anomaly detection for all Soroban smart contracts.",
   "tags": ["contracts", "soroban", "stellar"],
   "timezone": "browser",

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ################################################################################
-# Brain-Storm Infrastructure Cost Optimization Report Generator
+# Merit Infrastructure Cost Optimization Report Generator
 #
 # This script generates a comprehensive cost optimization report including:
 # - Current cost analysis
@@ -51,7 +51,7 @@ generate_header() {
   local date=$(date '+%Y-%m-%d %H:%M:%S')
   
   cat > "$REPORT_FILE" << EOF
-# Brain-Storm Infrastructure Cost Optimization Report
+# Merit Infrastructure Cost Optimization Report
 
 **Generated**: $date
 **Environment**: $ENVIRONMENT
@@ -61,7 +61,7 @@ generate_header() {
 
 ## Executive Summary
 
-This report provides a comprehensive analysis of infrastructure costs and optimization opportunities for the Brain-Storm project in the $ENVIRONMENT environment.
+This report provides a comprehensive analysis of infrastructure costs and optimization opportunities for the Merit project in the $ENVIRONMENT environment.
 
 **Key Metrics**:
 - Report Generated: $date
@@ -440,7 +440,7 @@ generate_summary() {
 - **Report Generated**: $(date '+%Y-%m-%d %H:%M:%S')
 - **Data Collection Period**: Last 30 days
 - **Next Review**: $(date -d '+30 days' '+%Y-%m-%d')
-- **Prepared By**: Brain-Storm FinOps Team
+- **Prepared By**: Merit FinOps Team
 - **Environment**: $ENVIRONMENT
 - **Status**: DRAFT - Ready for Review
 

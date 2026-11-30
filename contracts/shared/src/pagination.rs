@@ -7,7 +7,7 @@
 //! # Usage
 //!
 //! ```rust,ignore
-//! use brain_storm_shared::pagination::paginate;
+//! use merit_shared::pagination::paginate;
 //!
 //! let page = paginate(&env, &my_vec, offset, limit);
 //! ```

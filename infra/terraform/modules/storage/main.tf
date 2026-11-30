@@ -1,10 +1,10 @@
 # ─── S3 bucket for asset/CDN storage ──────────────────────────────────────────
 
 resource "aws_s3_bucket" "assets" {
-  bucket = "${var.environment}-brain-storm-assets-${var.account_id}"
+  bucket = "${var.environment}-merit-assets-${var.account_id}"
 
   tags = {
-    Name        = "${var.environment}-brain-storm-assets"
+    Name        = "${var.environment}-merit-assets"
     Environment = var.environment
   }
 }
@@ -62,10 +62,10 @@ resource "aws_s3_bucket_cors_configuration" "assets" {
 # ─── S3 bucket for DB backups ──────────────────────────────────────────────────
 
 resource "aws_s3_bucket" "backups" {
-  bucket = "${var.environment}-brain-storm-backups-${var.account_id}"
+  bucket = "${var.environment}-merit-backups-${var.account_id}"
 
   tags = {
-    Name        = "${var.environment}-brain-storm-backups"
+    Name        = "${var.environment}-merit-backups"
     Environment = var.environment
   }
 }

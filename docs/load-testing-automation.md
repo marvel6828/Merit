@@ -1,6 +1,6 @@
 # Automated Load Testing Guide
 
-This document describes the automated load testing infrastructure for Brain-Storm, including baseline comparison, performance alerts, and CI/CD integration.
+This document describes the automated load testing infrastructure for Merit, including baseline comparison, performance alerts, and CI/CD integration.
 
 ## Overview
 
@@ -417,7 +417,7 @@ Load test logs stored in:
 curl http://localhost:3000/health
 
 # Check database
-psql -h localhost -U brain-storm -d brain-storm -c "SELECT 1"
+psql -h localhost -U merit -d merit -c "SELECT 1"
 
 # Check rate limiting
 curl -I http://localhost:3000/v1/courses

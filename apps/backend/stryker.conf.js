@@ -1,7 +1,7 @@
 // @ts-check
 /** @type {import('@stryker-mutator/api').StrykerOptions} */
 const config = {
-  _comment: 'Mutation testing configuration for Brain-Storm backend core modules',
+  _comment: 'Mutation testing configuration for Merit backend core modules',
   packageManager: 'npm',
   reporters: ['html', 'clear-text', 'progress', 'json'],
   htmlReporter: {

@@ -1,6 +1,6 @@
 resource "aws_secretsmanager_secret" "db_password" {
-  name                    = "/${var.environment}/brain-storm/db-password"
-  description             = "Brain-Storm RDS master password"
+  name                    = "/${var.environment}/merit/db-password"
+  description             = "Merit RDS master password"
   recovery_window_in_days = var.recovery_window_days
 
   tags = {
@@ -15,8 +15,8 @@ resource "aws_secretsmanager_secret_version" "db_password" {
 }
 
 resource "aws_secretsmanager_secret" "jwt_secret" {
-  name                    = "/${var.environment}/brain-storm/jwt-secret"
-  description             = "Brain-Storm JWT signing secret"
+  name                    = "/${var.environment}/merit/jwt-secret"
+  description             = "Merit JWT signing secret"
   recovery_window_in_days = var.recovery_window_days
 
   tags = {
@@ -31,8 +31,8 @@ resource "aws_secretsmanager_secret_version" "jwt_secret" {
 }
 
 resource "aws_secretsmanager_secret" "stellar_key" {
-  name                    = "/${var.environment}/brain-storm/stellar-secret-key"
-  description             = "Brain-Storm Stellar signing key"
+  name                    = "/${var.environment}/merit/stellar-secret-key"
+  description             = "Merit Stellar signing key"
   recovery_window_in_days = var.recovery_window_days
 
   tags = {
@@ -48,8 +48,8 @@ resource "aws_secretsmanager_secret_version" "stellar_key" {
 
 resource "aws_secretsmanager_secret" "smtp_password" {
   count                   = var.smtp_password != "" ? 1 : 0
-  name                    = "/${var.environment}/brain-storm/smtp-password"
-  description             = "Brain-Storm SMTP authentication password"
+  name                    = "/${var.environment}/merit/smtp-password"
+  description             = "Merit SMTP authentication password"
   recovery_window_in_days = var.recovery_window_days
   tags = { Environment = var.environment, ManagedBy = "terraform" }
 }
@@ -62,8 +62,8 @@ resource "aws_secretsmanager_secret_version" "smtp_password" {
 
 resource "aws_secretsmanager_secret" "admin_api_key" {
   count                   = var.admin_api_key != "" ? 1 : 0
-  name                    = "/${var.environment}/brain-storm/admin-api-key"
-  description             = "Brain-Storm admin API key"
+  name                    = "/${var.environment}/merit/admin-api-key"
+  description             = "Merit admin API key"
   recovery_window_in_days = var.recovery_window_days
   tags = { Environment = var.environment, ManagedBy = "terraform" }
 }
@@ -87,7 +87,7 @@ resource "aws_secretsmanager_secret_rotation" "db_password" {
 
 # CloudWatch log group for secret access audit trail
 resource "aws_cloudwatch_log_group" "secret_access" {
-  name              = "/brain-storm/${var.environment}/secret-access"
+  name              = "/merit/${var.environment}/secret-access"
   retention_in_days = 365
 
   tags = {
@@ -98,7 +98,7 @@ resource "aws_cloudwatch_log_group" "secret_access" {
 
 # S3 bucket for secret backups
 resource "aws_s3_bucket" "secret_backup" {
-  bucket = "${var.environment}-brain-storm-secret-backup-${var.account_id}"
+  bucket = "${var.environment}-merit-secret-backup-${var.account_id}"
 
   tags = {
     Environment = var.environment
@@ -151,8 +151,8 @@ resource "aws_s3_bucket_lifecycle_configuration" "secret_backup" {
 
 # IAM policy for emergency access (break-glass)
 resource "aws_iam_policy" "secret_emergency_access" {
-  name        = "${var.environment}-brain-storm-secret-emergency-access"
-  description = "Break-glass emergency read access to all Brain-Storm secrets"
+  name        = "${var.environment}-merit-secret-emergency-access"
+  description = "Break-glass emergency read access to all Merit secrets"
 
   policy = jsonencode({
     Version = "2012-10-17"
@@ -186,7 +186,7 @@ resource "aws_iam_policy" "secret_emergency_access" {
 
 # CloudTrail-based alerting for emergency policy usage
 resource "aws_cloudwatch_metric_alarm" "emergency_access_used" {
-  alarm_name          = "${var.environment}-brain-storm-emergency-secret-access"
+  alarm_name          = "${var.environment}-merit-emergency-secret-access"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 1
   metric_name         = "CallCount"

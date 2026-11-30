@@ -1,6 +1,6 @@
 # Troubleshooting Guide
 
-Common issues and solutions for developers and operators running Brain-Storm.
+Common issues and solutions for developers and operators running Merit.
 
 ---
 
@@ -20,7 +20,7 @@ DATABASE_HOST=localhost   # use 'postgres' inside Docker
 DATABASE_PORT=5432
 DATABASE_USERNAME=postgres
 DATABASE_PASSWORD=postgres
-DATABASE_NAME=brain-storm
+DATABASE_NAME=merit
 ```
 
 ### `Error: connect ECONNREFUSED 127.0.0.1:6379`
@@ -349,7 +349,7 @@ The Stellar wallet extension is not installed or not responding.
 
 ```bash
 # Backend
-DEBUG=brain-storm:* npm run dev:backend
+DEBUG=merit:* npm run dev:backend
 
 # Frontend
 DEBUG=* npm run dev:frontend
@@ -367,7 +367,7 @@ Use browser DevTools (F12) → Network tab:
 
 ```bash
 # Connect to PostgreSQL
-psql -h localhost -U postgres -d brain-storm
+psql -h localhost -U postgres -d merit
 
 # Check recent queries
 SELECT query, calls, mean_time FROM pg_stat_statements

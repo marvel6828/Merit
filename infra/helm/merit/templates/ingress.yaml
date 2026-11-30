@@ -2,9 +2,9 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ include "brain-storm.fullname" . }}
+  name: {{ include "merit.fullname" . }}
   labels:
-    {{- include "brain-storm.labels" . | nindent 4 }}
+    {{- include "merit.labels" . | nindent 4 }}
   {{- with .Values.ingress.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
@@ -27,7 +27,7 @@ spec:
             pathType: {{ .pathType }}
             backend:
               service:
-                name: {{ include "brain-storm.fullname" $ }}-{{ .service }}
+                name: {{ include "merit.fullname" $ }}-{{ .service }}
                 port:
                   name: http
           {{- end }}

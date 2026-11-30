@@ -5,11 +5,11 @@ mod queries;
 mod types;
 pub use types::*;
 
-use brain_storm_shared::access;
-use brain_storm_shared::ttl;
-use brain_storm_shared::validation;
+use merit_shared::access;
+use merit_shared::ttl;
+use merit_shared::validation;
 #[cfg(test)]
-use brain_storm_shared::constants::{MAX_ENTRY_TTL, MIN_PERSISTENT_ENTRY_TTL, MIN_TEMP_ENTRY_TTL};
+use merit_shared::constants::{MAX_ENTRY_TTL, MIN_PERSISTENT_ENTRY_TTL, MIN_TEMP_ENTRY_TTL};
 
 // =============================================================================
 // Contract

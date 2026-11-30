@@ -110,7 +110,7 @@ jobs:
       - name: Deploy contract
         id: deploy
         run: |
-          WASM_FILE="target/wasm32-unknown-unknown/release/brain_storm_${{ matrix.contract }}.wasm"
+          WASM_FILE="target/wasm32-unknown-unknown/release/merit_${{ matrix.contract }}.wasm"
 
           if [ ! -f "$WASM_FILE" ]; then
             echo "❌ WASM file not found: $WASM_FILE"

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Successfully implemented and committed all four contract refactoring issues to improve code quality, safety, and maintainability across the Brain-Storm Soroban contract suite.
+Successfully implemented and committed all four contract refactoring issues to improve code quality, safety, and maintainability across the Merit Soroban contract suite.
 
 ---
 

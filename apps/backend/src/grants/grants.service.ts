@@ -1,4 +1,4 @@
-import type { PaginatedGrants } from '@brain-storm/types';
+import type { PaginatedGrants } from '@merit/types';
 /**
  * #809 — Grants: Persistence Layer
  *
@@ -14,7 +14,7 @@ import { CreateGrantDto, UpdateGrantDto, PaginateGrantsDto } from './dto/grant.d
 import { Grant } from './grant.entity';
 import { GrantsBusinessService } from './grants-business.service';
 
-export type { PaginatedGrants } from '@brain-storm/types';
+export type { PaginatedGrants } from '@merit/types';
 
 @Injectable()
 export class GrantsService {
