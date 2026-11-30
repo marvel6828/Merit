@@ -1,6 +1,6 @@
 {
   "name": "merit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Merit - Blockchain Education Platform on Stellar",
   "workspaces": [
